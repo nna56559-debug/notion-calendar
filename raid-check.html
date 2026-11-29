@@ -69,15 +69,15 @@
     --raid-tag-active-fg: #D4597E;
     --heart-fill: #F4EFF2;
     --heart-stroke: #D6C8CE;
-    --heart-shadow: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.14));
+    --heart-shadow: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.12));
 
-    /* 난이도별 하트 컬러: 노말/1단계=노랑, 하드/2단계=빨강, 나이트메어/3단계=보라 */
-    --tier-normal-fill: #F6C84C;
-    --tier-normal-stroke: #D8A41E;
-    --tier-hard-fill: #EE6B6E;
-    --tier-hard-stroke: #C94548;
-    --tier-nightmare-fill: #A879E8;
-    --tier-nightmare-stroke: #7F4CC9;
+    /* 스크린샷 난이도 칩 컬러 매칭 */
+    --tier-normal-fill: #FBF0C9;
+    --tier-normal-stroke: #E5CE7D;
+    --tier-hard-fill: #FADDE2;
+    --tier-hard-stroke: #E8AEB9;
+    --tier-nightmare-fill: #E7E0F7;
+    --tier-nightmare-stroke: #C5B6EB;
 
     --cat-btn-bg: #FFFFFF;
     --cat-btn-hover-bg: #FDF5F7;
@@ -141,12 +141,12 @@
       --heart-stroke: #6E4F5E;
       --heart-shadow: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.35));
 
-      --tier-normal-fill: #F7CE5B;
-      --tier-normal-stroke: #FFE28A;
-      --tier-hard-fill: #F2797C;
-      --tier-hard-stroke: #FFB0B2;
-      --tier-nightmare-fill: #B88CF2;
-      --tier-nightmare-stroke: #DEC6FF;
+      --tier-normal-fill: #EBD89A;
+      --tier-normal-stroke: #FFF0BE;
+      --tier-hard-fill: #F2B8C4;
+      --tier-hard-stroke: #FFE0E6;
+      --tier-nightmare-fill: #CFC4F2;
+      --tier-nightmare-stroke: #ECE6FF;
 
       --cat-btn-bg: #26242E;
       --cat-btn-hover-bg: #332B38;
@@ -210,12 +210,12 @@
     --heart-stroke: #6E4F5E;
     --heart-shadow: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.35));
 
-    --tier-normal-fill: #F7CE5B;
-    --tier-normal-stroke: #FFE28A;
-    --tier-hard-fill: #F2797C;
-    --tier-hard-stroke: #FFB0B2;
-    --tier-nightmare-fill: #B88CF2;
-    --tier-nightmare-stroke: #DEC6FF;
+    --tier-normal-fill: #EBD89A;
+    --tier-normal-stroke: #FFF0BE;
+    --tier-hard-fill: #F2B8C4;
+    --tier-hard-stroke: #FFE0E6;
+    --tier-nightmare-fill: #CFC4F2;
+    --tier-nightmare-stroke: #ECE6FF;
 
     --cat-btn-bg: #26242E;
     --cat-btn-hover-bg: #332B38;
@@ -550,7 +550,6 @@
     transition: all 0.18s ease;
   }
 
-  /* 난이도별 체크 시 색상: 노말/1단계=노랑, 하드/2단계=빨강, 나이트메어/3단계=보라 */
   .heart-slot.tier-normal.checked .heart-svg {
     fill: var(--tier-normal-fill);
     stroke: var(--tier-normal-stroke);
@@ -709,7 +708,7 @@
     { code: "3노",  minLv: 1680, group: "3막" }
   ];
 
-  // 노말/1단계 = 노랑, 하드/2단계 = 빨강, 나이트메어/3단계 = 보라
+  // 노말/1단계 = 연노랑, 하드/2단계 = 연핑크/빨강, 나이트메어/3단계 = 연보라
   function getDifficultyClass(code) {
     const str = String(code || "").trim();
     if (!str || str === "-") return "tier-normal";
