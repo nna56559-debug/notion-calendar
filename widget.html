@@ -52,8 +52,12 @@
     --chip-active-bg: #F6B4CA;
     --chip-active-border: #F6B4CA;
     --chip-active-fg: #FFFFFF;
-    --tooltip-bg: #3D363A;
-    --tooltip-fg: #FFFFFF;
+    --tooltip-ring: #FFFFFF;
+    --tooltip-fg: #3D363A;
+    --tooltip-purple-bg: #EAE2FA;
+    --tooltip-yellow-bg: #FAF0CC;
+    --tooltip-pink-bg: #FADCE2;
+    --tooltip-default-bg: #FBECEF;
     --scroll-thumb: #F5D5DE;
     --empty-fg: #B8AFA9;
     --ev-bg: #FFFFFF;
@@ -63,9 +67,9 @@
     --ev-pink-bg: #FBECEB;
     --ev-title-fg: #3D3836;
     --arrow-fg: #B8AFA9;
-    --time-bg: rgba(255,255,255,0.92);
+    --time-bg: #FFFFFF;
     --time-fg: #7C7470;
-    --chk-bg: rgba(255,255,255,0.92);
+    --chk-bg: #FFFFFF;
     --chk-border: #E5A4B8;
     --diff-bg: #E4D8F8;
     --diff-fg: #684E94;
@@ -136,8 +140,12 @@
       --chip-active-bg: #D96B8A;
       --chip-active-border: #D96B8A;
       --chip-active-fg: #FFFFFF;
-      --tooltip-bg: #2E293D;
+      --tooltip-ring: #24232B;
       --tooltip-fg: #F7F4FC;
+      --tooltip-purple-bg: #3A3154;
+      --tooltip-yellow-bg: #453B22;
+      --tooltip-pink-bg: #4A2832;
+      --tooltip-default-bg: #4A2832;
       --scroll-thumb: #4B3846;
       --empty-fg: #878296;
       --ev-bg: #24232B;
@@ -147,7 +155,7 @@
       --ev-pink-bg: #332229;
       --ev-title-fg: #F4F2F8;
       --arrow-fg: #9A95A8;
-      --time-bg: rgba(27,26,32,0.88);
+      --time-bg: #1B1A20;
       --time-fg: #D5CFE0;
       --chk-bg: #2A232B;
       --chk-border: #784D5C;
@@ -220,8 +228,12 @@
     --chip-active-bg: #D96B8A;
     --chip-active-border: #D96B8A;
     --chip-active-fg: #FFFFFF;
-    --tooltip-bg: #2E293D;
+    --tooltip-ring: #24232B;
     --tooltip-fg: #F7F4FC;
+    --tooltip-purple-bg: #3A3154;
+    --tooltip-yellow-bg: #453B22;
+    --tooltip-pink-bg: #4A2832;
+    --tooltip-default-bg: #4A2832;
     --scroll-thumb: #4B3846;
     --empty-fg: #878296;
     --ev-bg: #24232B;
@@ -231,7 +243,7 @@
     --ev-pink-bg: #332229;
     --ev-title-fg: #F4F2F8;
     --arrow-fg: #9A95A8;
-    --time-bg: rgba(27,26,32,0.88);
+    --time-bg: #1B1A20;
     --time-fg: #D5CFE0;
     --chk-bg: #2A232B;
     --chk-border: #784D5C;
@@ -274,11 +286,11 @@
     background: var(--page-bg);
   }
 
-  /* 가로 넓힘 + 세로 축소 */
+  /* 2번 대시보드 중앙 컬럼 비율에 맞춘 가로/세로 사이즈 */
   .widget-shell {
     width: 100%;
-    max-width: 560px;
-    height: 560px;
+    max-width: 520px;
+    height: 550px;
     display: flex;
     flex-direction: column;
     gap: 8px;
@@ -358,11 +370,11 @@
     padding: 1px 0;
   }
 
-  /* 2. 메인 카드 (세로 축소 + 가로 확장) */
+  /* 2. 메인 카드 */
   .main-card {
     flex: 1 1 0;
     min-height: 0;
-    padding: 14px 22px 12px;
+    padding: 14px 20px 12px;
     display: flex;
     flex-direction: column;
     overflow: hidden;
@@ -415,7 +427,7 @@
   .day-wrap {
     width: 100%;
     height: 100%;
-    max-width: 56px;
+    max-width: 54px;
     max-height: 42px;
     position: relative;
     display: flex;
@@ -471,44 +483,35 @@
   }
   .dot.empty { background: transparent; }
 
-  /* 일정 있는 날짜 호버 말풍선 */
+  /* 3번 사진 스타일 말풍선 + 난이도 배경색 */
   .hover-tooltip {
+    --bubble-bg: var(--tooltip-default-bg);
     position: fixed;
     z-index: 9999;
     pointer-events: none;
-    background: var(--tooltip-bg);
+    background: var(--bubble-bg);
     color: var(--tooltip-fg);
-    font-size: 11px;
-    font-weight: 700;
-    line-height: 1.4;
-    padding: 6px 10px;
-    border-radius: 10px;
-    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.22);
+    border: 3.5px solid var(--tooltip-ring);
+    font-size: 11.5px;
+    font-weight: 800;
+    line-height: 1.35;
+    padding: 7px 14px;
+    border-radius: 16px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
     max-width: 260px;
     white-space: normal;
     word-break: keep-all;
+    text-align: center;
     opacity: 0;
-    transform: translate(-50%, -100%) translateY(-4px);
-    transition: opacity 0.12s ease, transform 0.12s ease;
+    transform: translate(-50%, -100%) translateY(4px);
+    transition: opacity 0.14s ease, transform 0.14s ease, background-color 0.14s ease;
   }
+  .hover-tooltip.tone-purple { --bubble-bg: var(--tooltip-purple-bg); }
+  .hover-tooltip.tone-yellow { --bubble-bg: var(--tooltip-yellow-bg); }
+  .hover-tooltip.tone-pink { --bubble-bg: var(--tooltip-pink-bg); }
   .hover-tooltip.visible {
     opacity: 1;
-    transform: translate(-50%, -100%) translateY(-8px);
-  }
-  .hover-tooltip::after {
-    content: "";
-    position: absolute;
-    top: 100%;
-    left: 50%;
-    transform: translateX(-50%);
-    border-width: 5px;
-    border-style: solid;
-    border-color: var(--tooltip-bg) transparent transparent transparent;
-  }
-  .tooltip-line {
-    display: flex;
-    align-items: center;
-    gap: 5px;
+    transform: translate(-50%, -100%) translateY(-4px);
   }
   .tooltip-line + .tooltip-line {
     margin-top: 2px;
@@ -551,7 +554,7 @@
   }
   .nav-btn:hover { background: var(--nav-hover-bg); color: var(--nav-hover-fg); }
 
-  /* 화면 전환 뷰: 태그 필터 일정 / 날짜 일정 / 명단 상세 */
+  /* 화면 전환 뷰 */
   .sub-view {
     display: none;
     flex-direction: column;
@@ -633,12 +636,12 @@
     padding: 20px 0;
   }
 
-  /* 레이드 카드: 상단(날짜 YY.MM.DD + 시간) / 하단(레이드명 + 체크박스 + 태그) */
+  /* 1번 카드 구성: 상단(날짜 YY.MM.DD + 시간) / 중단(제목 › + 체크박스) / 하단(난이도 + 숙련도) */
   .ev-item {
     background: var(--ev-bg);
     border: 1.5px solid var(--ev-border);
-    border-radius: 13px;
-    padding: 9px 13px;
+    border-radius: 15px;
+    padding: 11px 14px;
     cursor: pointer;
     transition: all 0.15s ease;
     flex-shrink: 0;
@@ -656,22 +659,22 @@
     display: flex;
     align-items: center;
     gap: 6px;
-    margin-bottom: 4px;
+    margin-bottom: 6px;
   }
   .ev-date-badge {
-    font-size: 10px;
+    font-size: 10.5px;
     font-weight: 800;
     color: var(--detail-date-fg);
     background: var(--time-bg);
-    padding: 1.5px 7px;
+    padding: 2px 8px;
     border-radius: 999px;
   }
   .ev-time-badge {
-    font-size: 10px;
+    font-size: 10.5px;
     font-weight: 700;
     color: var(--time-fg);
     background: var(--time-bg);
-    padding: 1.5px 7px;
+    padding: 2px 8px;
     border-radius: 999px;
   }
 
@@ -680,33 +683,33 @@
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    margin-bottom: 6px;
+    margin-bottom: 8px;
   }
   .ev-title-area { display: flex; align-items: center; gap: 5px; flex: 1; min-width: 0; }
-  .ev-title { font-size: 12.5px; font-weight: 800; color: var(--ev-title-fg); line-height: 1.3; word-break: keep-all; }
-  .arrow-hint { font-size: 12px; font-weight: 800; color: var(--arrow-fg); }
+  .ev-title { font-size: 13px; font-weight: 800; color: var(--ev-title-fg); line-height: 1.3; word-break: keep-all; }
+  .arrow-hint { font-size: 12.5px; font-weight: 800; color: var(--arrow-fg); }
   .ev-item:hover .arrow-hint { color: #E57A9B; }
 
   .clear-check {
-    width: 17px; height: 17px; border-radius: 5px;
+    width: 18px; height: 18px; border-radius: 5px;
     border: 1.5px solid var(--chk-border); background: var(--chk-bg);
     display: flex; align-items: center; justify-content: center;
     cursor: pointer; transition: all 0.15s ease; flex-shrink: 0;
   }
   .clear-check:hover { border-color: #D96B8A; }
   .clear-check.checked { background: #F6B4CA; border-color: #F6B4CA; }
-  .clear-check svg { width: 10px; height: 10px; stroke: #FFFFFF; stroke-width: 2.8; fill: none; opacity: 0; }
+  .clear-check svg { width: 11px; height: 11px; stroke: #FFFFFF; stroke-width: 2.8; fill: none; opacity: 0; }
   .clear-check.checked svg { opacity: 1; }
 
-  .ev-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
-  .tag-diff { font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 6px; background: var(--diff-bg); color: var(--diff-fg); }
+  .ev-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+  .tag-diff { font-size: 10.5px; font-weight: 700; padding: 3px 9px; border-radius: 7px; background: var(--diff-bg); color: var(--diff-fg); }
   .tag-diff.normal { background: var(--diff-norm-bg); color: var(--diff-norm-fg); }
   .tag-diff.hard { background: var(--diff-hard-bg); color: var(--diff-hard-fg); }
 
   .prof-select {
-    font-family: inherit; font-size: 10px; font-weight: 700;
+    font-family: inherit; font-size: 10.5px; font-weight: 700;
     background: var(--prof-bg); color: var(--prof-fg);
-    border: none; border-radius: 6px; padding: 2px 7px; cursor: pointer; outline: none;
+    border: none; border-radius: 7px; padding: 3px 8px; cursor: pointer; outline: none;
   }
   .prof-select.st-bansuk { background: var(--prof-bansuk-bg); color: var(--prof-bansuk-fg); }
   .prof-select.st-clgyeong { background: var(--prof-clgyeong-bg); color: var(--prof-clgyeong-fg); }
@@ -794,7 +797,7 @@
     </div>
   </div>
 
-  <!-- 메인 고정 카드 (가로 넓힘 / 세로 축소) -->
+  <!-- 메인 고정 카드 -->
   <div class="card main-card">
     <!-- 뷰 1: 캘린더 -->
     <div class="cal-view" id="calView">
@@ -829,7 +832,7 @@
   </div>
 </div>
 
-<!-- 일정 있는 날짜 호버 말풍선 -->
+<!-- 3번 사진 스타일 호버 말풍선 -->
 <div class="hover-tooltip" id="hoverTooltip"></div>
 
 <script>
@@ -863,7 +866,7 @@
     return `${y}-${m}-${day}`;
   }
 
-  // YYYY-MM-DD -> YY.MM.DD (예: 2026-11-23 -> 26.11.23)
+  // YYYY-MM-DD -> YY.MM.DD (예: 2026-11-10 -> 26.11.10)
   function formatShortDate(dateStr) {
     if (!dateStr) return "";
     const parts = String(dateStr).split("-");
@@ -890,6 +893,14 @@
     const colonSplit = raw.split(":")[0].trim();
     const cleaned = colonSplit.replace(/\s*(노말|하드|나이트메어|1단계|2단계|3단계).*$/i, "").trim();
     return cleaned || raw;
+  }
+
+  function getTooltipToneClass(diff) {
+    const d = String(diff || "");
+    if (d.includes("나이트") || d.includes("3단계")) return "tone-purple";
+    if (d.includes("노말") || d.includes("1단계")) return "tone-yellow";
+    if (d.includes("하드") || d.includes("2단계")) return "tone-pink";
+    return "tone-pink";
   }
 
   function updateResetTimer() {
@@ -936,7 +947,6 @@
     syncViews();
   }
 
-  // 모바일 <-> PC 기기 간 상태 반영을 위해 탭 활성화 및 주기적 동기화 수행
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "visible") {
       loadEvents({ silent: true });
@@ -944,16 +954,26 @@
   });
   setInterval(() => loadEvents({ silent: true }), 25000);
 
+  function escapeHtml(str) {
+    return String(str || "")
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;");
+  }
+
   function showDateTooltip(wrapEl, dayEvents) {
     if (!dayEvents || dayEvents.length === 0) {
       hideDateTooltip();
       return;
     }
+
+    const primaryEv = dayEvents[0];
+    const toneClass = getTooltipToneClass(primaryEv.difficulty);
+    tooltipEl.className = `hover-tooltip ${toneClass}`;
+
     tooltipEl.innerHTML = dayEvents
-      .map((ev) => {
-        const doneMark = isClearedStatus(ev.status) ? "✓ " : "• ";
-        return `<div class="tooltip-line"><span>${doneMark}${escapeHtml(ev.title)}</span></div>`;
-      })
+      .map((ev) => `<div class="tooltip-line">${escapeHtml(ev.title)}</div>`)
       .join("");
 
     const rect = wrapEl.getBoundingClientRect();
@@ -964,14 +984,6 @@
 
   function hideDateTooltip() {
     tooltipEl.classList.remove("visible");
-  }
-
-  function escapeHtml(str) {
-    return String(str || "")
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
   }
 
   function getActiveUncheckedTags() {
@@ -1343,7 +1355,7 @@
         renderSubView();
       };
 
-      // 1줄: 날짜(YY.MM.DD) + 시간 (레이드 이름 위쪽)
+      // 1줄: 날짜(YY.MM.DD) + 시간
       const metaTop = document.createElement("div");
       metaTop.className = "ev-meta-top";
 
@@ -1433,7 +1445,7 @@
       mainRow.appendChild(checkBtn);
       card.appendChild(mainRow);
 
-      // 3줄: 난이도 & 숙련도 태그
+      // 3줄: 난이도 + 숙련도
       const tags = document.createElement("div");
       tags.className = "ev-tags";
 
