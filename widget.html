@@ -25,7 +25,7 @@
     --card-border: #F9E5E9;
     --card-shadow: 0 4px 18px rgba(244, 182, 198, 0.12);
     --month-fg: #AED9EB;
-    --wk-fg: #94CBE4;
+    --wk-fg: #AED9EB;
     --wknd-fg: #E5A5B4;
     --sel-bg: #FDF0F4;
     --sel-outline: #F49BB8;
@@ -47,7 +47,7 @@
     --back-border: #F6DCE2;
     --back-fg: #D96B8A;
 
-    /* 난이도 공통 팔레트 (태그 / 카드 / 말풍선) */
+    /* 난이도 공통 팔레트 (태그 / 카드 / 말풍선 라인) */
     --lv-purple-bg: #EAE2FA;
     --lv-purple-border: #D5C6F5;
     --lv-purple-fg: #684E94;
@@ -67,9 +67,9 @@
     --chip-active-border: #F6B4CA;
     --chip-active-fg: #FFFFFF;
 
-    --tooltip-ring: #FFFFFF;
+    --tooltip-bg: #FFFFFF;
+    --tooltip-ring: #F8E3E9;
     --tooltip-fg: #3D363A;
-    --tooltip-default-bg: #FBECEF;
 
     --scroll-thumb: #F5D5DE;
     --empty-fg: #B8AFA9;
@@ -163,9 +163,9 @@
       --chip-active-border: #D96B8A;
       --chip-active-fg: #FFFFFF;
 
-      --tooltip-ring: #24232B;
-      --tooltip-fg: #F7F4FC;
-      --tooltip-default-bg: #382732;
+      --tooltip-bg: #FFFFFF;
+      --tooltip-ring: #383342;
+      --tooltip-fg: #2B2629;
 
       --scroll-thumb: #4B3846;
       --empty-fg: #878296;
@@ -259,9 +259,9 @@
     --chip-active-border: #D96B8A;
     --chip-active-fg: #FFFFFF;
 
-    --tooltip-ring: #24232B;
-    --tooltip-fg: #F7F4FC;
-    --tooltip-default-bg: #382732;
+    --tooltip-bg: #FFFFFF;
+    --tooltip-ring: #383342;
+    --tooltip-fg: #2B2629;
 
     --scroll-thumb: #4B3846;
     --empty-fg: #878296;
@@ -311,7 +311,6 @@
     background: var(--page-bg);
   }
 
-  /* 세로 크기 살짝 확장 (550px -> 605px) */
   .widget-shell {
     width: 100%;
     max-width: 520px;
@@ -524,45 +523,43 @@
   }
   .dot.empty { background: transparent; }
 
-  /* 호버 말풍선 + 난이도 배경색 */
+  /* 호버 말풍선: 흰색 배경 + 외곽선 + 난이도별 라인 색깔 */
   .hover-tooltip {
-    --bubble-bg: var(--tooltip-default-bg);
     position: fixed;
     z-index: 9999;
     pointer-events: none;
-    background: var(--bubble-bg);
+    background: var(--tooltip-bg);
     color: var(--tooltip-fg);
-    border: 3.5px solid var(--tooltip-ring);
+    border: 2px solid var(--tooltip-ring);
     font-size: 11.5px;
     font-weight: 800;
     line-height: 1.35;
-    padding: 7px 14px;
+    padding: 8px 10px;
     border-radius: 16px;
-    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.14);
-    max-width: 290px;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.14);
+    max-width: 300px;
     white-space: normal;
     word-break: keep-all;
     text-align: center;
     opacity: 0;
     transform: translate(-50%, -100%) translateY(4px);
-    transition: opacity 0.14s ease, transform 0.14s ease, background-color 0.14s ease;
+    transition: opacity 0.14s ease, transform 0.14s ease;
   }
-  .hover-tooltip.tone-purple { --bubble-bg: var(--lv-purple-bg); }
-  .hover-tooltip.tone-yellow { --bubble-bg: var(--lv-yellow-bg); }
-  .hover-tooltip.tone-pink { --bubble-bg: var(--lv-pink-bg); }
   .hover-tooltip.visible {
     opacity: 1;
     transform: translate(-50%, -100%) translateY(-4px);
   }
   .tooltip-line {
-    padding: 1.5px 6px;
-    border-radius: 8px;
+    padding: 4px 10px;
+    border-radius: 10px;
+    background: #F9F5F7;
+    color: var(--tooltip-fg);
   }
   .tooltip-line.lv-purple { background: var(--lv-purple-bg); color: var(--lv-purple-fg); }
   .tooltip-line.lv-yellow { background: var(--lv-yellow-bg); color: var(--lv-yellow-fg); }
   .tooltip-line.lv-pink { background: var(--lv-pink-bg); color: var(--lv-pink-fg); }
   .tooltip-line + .tooltip-line {
-    margin-top: 3px;
+    margin-top: 4px;
   }
 
   .cal-footer {
@@ -837,7 +834,7 @@
   <div class="card tag-box-card">
     <div class="tag-box-top">
       <div class="tag-box-label">RAID TAGS</div>
-      <div class="sync-status" id="syncStatus">동기화됨</div>
+      <div class="sync-status" id="syncStatus">연동됨</div>
     </div>
     <div class="raid-tags-bar" id="raidTagsBar">
       <span class="tag-empty-hint">일정 불러오는 중...</span>
@@ -846,13 +843,13 @@
 
   <!-- 메인 고정 카드 -->
   <div class="card main-card">
-    <!-- 뷰 1: 캘린더 (일요일 시작) -->
+    <!-- 뷰 1: 캘린더 (일요일 시작 영문 요일 S M T W T F S) -->
     <div class="cal-view" id="calView">
       <div class="cal-header">
         <div class="month-title" id="monthTitle">November</div>
       </div>
       <div class="weekdays">
-        <span class="wknd">일</span><span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span class="wknd">토</span>
+        <span class="wknd">S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span class="wknd">S</span>
       </div>
       <div class="days" id="daysGrid"></div>
       <div class="cal-footer">
@@ -879,7 +876,7 @@
   </div>
 </div>
 
-<!-- 호버 말풍선 -->
+<!-- 흰색 호버 말풍선 -->
 <div class="hover-tooltip" id="hoverTooltip"></div>
 
 <script>
@@ -902,7 +899,9 @@
   let selectedRaidTag = null;
   let activeRaidId = null;
   let returnModeFromRoster = "date";
-  let isMutating = false;
+
+  // 페이지별 로컬 변경 잠금
+  const pendingMutations = new Map();
 
   const tooltipEl = document.getElementById("hoverTooltip");
 
@@ -926,7 +925,9 @@
   }
 
   function isClearedStatus(status) {
-    return status === "🚀출발" || status === "출발" || status === "출발 완료" || status === "완료" || status === "클리어";
+    if (typeof status === "boolean") return status;
+    const s = String(status || "").trim();
+    return s === "🚀출발" || s === "출발" || s === "출발 완료" || s === "완료" || s === "클리어" || s === "true";
   }
 
   function extractRaidTag(title) {
@@ -941,7 +942,6 @@
     return cleaned || raw;
   }
 
-  // 난이도 판별: "purple" | "yellow" | "pink" | ""
   function detectDifficultyTier(ev) {
     const combined = `${ev?.difficulty || ""} ${ev?.title || ""}`;
     if (combined.includes("나이트") || combined.includes("3단계")) return "purple";
@@ -973,14 +973,6 @@
     return "";
   }
 
-  function getTooltipToneClass(ev) {
-    const tier = detectDifficultyTier(ev);
-    if (tier === "purple") return "tone-purple";
-    if (tier === "yellow") return "tone-yellow";
-    if (tier === "pink") return "tone-pink";
-    return "";
-  }
-
   function updateResetTimer() {
     const now = new Date();
     const kstNow = new Date(now.getTime() + (now.getTimezoneOffset() + 540) * 60000);
@@ -1008,14 +1000,30 @@
     if (el) el.textContent = text;
   }
 
+  function mergeServerEventsWithPending(serverList) {
+    const now = Date.now();
+    return serverList.map((ev) => {
+      const pending = pendingMutations.get(ev.pageId);
+      if (!pending) return ev;
+      if (now - pending.ts > 6000) {
+        pendingMutations.delete(ev.pageId);
+        return ev;
+      }
+      return {
+        ...ev,
+        ...(pending.status !== undefined ? { status: pending.status } : {}),
+        ...(pending.proficiency !== undefined ? { proficiency: pending.proficiency } : {})
+      };
+    });
+  }
+
   async function loadEvents({ silent = false } = {}) {
-    if (isMutating && silent) return;
     if (!silent) setSyncText("동기화 중...");
     try {
-      const res = await fetch(`${API_URL}?t=${Date.now()}`, { cache: "no-store" });
+      const res = await fetch(`${API_URL}?_=${Date.now()}`, { cache: "no-store" });
       const data = await res.json();
-      if (Array.isArray(data) && !isMutating) {
-        allEvents = data;
+      if (Array.isArray(data)) {
+        allEvents = mergeServerEventsWithPending(data);
       }
       setSyncText("연동됨");
     } catch (e) {
@@ -1030,7 +1038,7 @@
       loadEvents({ silent: true });
     }
   });
-  setInterval(() => loadEvents({ silent: true }), 25000);
+  setInterval(() => loadEvents({ silent: true }), 15000);
 
   function escapeHtml(str) {
     return String(str || "")
@@ -1046,9 +1054,7 @@
       return;
     }
 
-    const toneClass = dayEvents.length === 1 ? getTooltipToneClass(dayEvents[0]) : "";
-    tooltipEl.className = `hover-tooltip ${toneClass}`;
-
+    tooltipEl.className = "hover-tooltip";
     tooltipEl.innerHTML = dayEvents
       .map((ev) => {
         const lvClass = getLevelColorClass(ev);
@@ -1066,7 +1072,7 @@
     tooltipEl.classList.remove("visible");
   }
 
-  // 미체크 등록 일정의 태그와 대표 난이도 색상을 함께 수집
+  // 상단 RAID TAGS에만 미체크 일정 기준으로 태그 생성
   function getActiveUncheckedTags() {
     const tagMap = new Map();
     allEvents.forEach((ev) => {
@@ -1088,12 +1094,6 @@
     bar.innerHTML = "";
 
     const activeTags = getActiveUncheckedTags();
-    const activeNames = activeTags.map((item) => item.tag);
-
-    if (viewMode === "tag" && selectedRaidTag && !activeNames.includes(selectedRaidTag)) {
-      selectedRaidTag = null;
-      viewMode = "calendar";
-    }
 
     if (activeTags.length === 0) {
       const hint = document.createElement("span");
@@ -1397,9 +1397,8 @@
     if (viewMode === "tag") {
       titleEl.textContent = `# ${selectedRaidTag}`;
       titleEl.title = selectedRaidTag;
-      listEvents = allEvents.filter(
-        (e) => !isClearedStatus(e.status) && extractRaidTag(e.title) === selectedRaidTag
-      );
+      // 화면 목록에서는 체크 여부와 상관없이 해당 태그 일정이 유지되어 태그에서만 빠지도록 함
+      listEvents = allEvents.filter((e) => extractRaidTag(e.title) === selectedRaidTag);
     } else {
       titleEl.textContent = formatShortDate(selectedDate);
       titleEl.title = selectedDate;
@@ -1411,7 +1410,7 @@
     if (listEvents.length === 0) {
       contentEl.innerHTML = `<div class="empty-msg">${
         viewMode === "tag"
-          ? `'${selectedRaidTag}' 미체크 일정이 없어요`
+          ? `'${selectedRaidTag}' 일정이 없어요`
           : "선택한 날짜에 일정이 없어요"
       }</div>`;
       return;
@@ -1475,21 +1474,17 @@
       checkBtn.onclick = async (e) => {
         e.stopPropagation();
         const nextCleared = !isClearedStatus(ev.status);
-        const nextStatus = nextCleared ? "🚀출발" : "출발 전";
+        const nextStatus = nextCleared ? "🚀출발" : "";
         ev.status = nextStatus;
 
-        if (nextCleared && viewMode === "tag") {
-          const remaining = allEvents.filter(
-            (item) => !isClearedStatus(item.status) && extractRaidTag(item.title) === selectedRaidTag
-          );
-          if (remaining.length === 0) {
-            selectedRaidTag = null;
-            viewMode = "calendar";
-          }
-        }
+        pendingMutations.set(ev.pageId, {
+          status: nextStatus,
+          ts: Date.now()
+        });
 
-        syncViews();
-        isMutating = true;
+        // 체크해도 현재 화면(태그/날짜 목록)은 유지하고 상단 RAID TAGS에서만 즉시 갱신
+        renderRaidTags();
+        renderSubView();
         setSyncText("저장 중...");
 
         try {
@@ -1505,11 +1500,6 @@
           setSyncText("연동됨");
         } catch (err) {
           setSyncText("저장 오류");
-        } finally {
-          setTimeout(() => {
-            isMutating = false;
-            loadEvents({ silent: true });
-          }, 1200);
         }
       };
 
@@ -1542,7 +1532,11 @@
         e.stopPropagation();
         ev.proficiency = sel.value;
         sel.className = `prof-select ${getProfClass(sel.value)}`;
-        isMutating = true;
+        pendingMutations.set(ev.pageId, {
+          ...(pendingMutations.get(ev.pageId) || {}),
+          proficiency: sel.value,
+          ts: Date.now()
+        });
         setSyncText("저장 중...");
         try {
           await fetch(API_URL, {
@@ -1553,11 +1547,6 @@
           setSyncText("연동됨");
         } catch (err) {
           setSyncText("저장 오류");
-        } finally {
-          setTimeout(() => {
-            isMutating = false;
-            loadEvents({ silent: true });
-          }, 1200);
         }
       };
       tags.appendChild(sel);
