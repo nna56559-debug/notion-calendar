@@ -328,37 +328,17 @@
     box-shadow: var(--card-shadow);
   }
 
-  /* 1. 캘린더 위 별도 태그 칸 */
+  /* 1. 캘린더 위 깔끔한 태그 박스 (헤더 문구 제거) */
   .tag-box-card {
-    padding: 10px 14px;
+    padding: 11px 14px;
     flex-shrink: 0;
-  }
-
-  .tag-box-top {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 6px;
-  }
-
-  .tag-box-label {
-    font-size: 9.5px;
-    font-weight: 800;
-    color: var(--muted-fg);
-    letter-spacing: 0.3px;
-  }
-
-  .sync-status {
-    font-size: 9px;
-    font-weight: 700;
-    color: var(--muted-fg);
   }
 
   .raid-tags-bar {
     display: flex;
     flex-wrap: wrap;
     gap: 6px;
-    max-height: 54px;
+    max-height: 58px;
     overflow-y: auto;
     padding-right: 2px;
   }
@@ -830,12 +810,8 @@
 </head>
 <body>
 <div class="widget-shell">
-  <!-- 캘린더 위 별도 태그 칸 (미체크 등록 일정 태그만 표시) -->
+  <!-- 상단 태그 칸 (미체크 레이드 태그만 표시, 상단 라벨/상태 문구 제거) -->
   <div class="card tag-box-card">
-    <div class="tag-box-top">
-      <div class="tag-box-label">RAID TAGS</div>
-      <div class="sync-status" id="syncStatus">연동됨</div>
-    </div>
     <div class="raid-tags-bar" id="raidTagsBar">
       <span class="tag-empty-hint">일정 불러오는 중...</span>
     </div>
@@ -926,8 +902,17 @@
 
   function isClearedStatus(status) {
     if (typeof status === "boolean") return status;
+    if (typeof status === "number") return status === 1;
     const s = String(status || "").trim();
-    return s === "🚀출발" || s === "출발" || s === "출발 완료" || s === "완료" || s === "클리어" || s === "true";
+    if (!s || s === "출발 전" || s === "미완료" || s === "false" || s === "0") return false;
+    return (
+      s.includes("출발") ||
+      s.includes("완료") ||
+      s.includes("클리어") ||
+      s.includes("체크") ||
+      s === "true" ||
+      s === "1"
+    );
   }
 
   function extractRaidTag(title) {
@@ -995,50 +980,43 @@
   updateResetTimer();
   setInterval(updateResetTimer, 30000);
 
-  function setSyncText(text) {
-    const el = document.getElementById("syncStatus");
-    if (el) el.textContent = text;
-  }
-
   function mergeServerEventsWithPending(serverList) {
     const now = Date.now();
     return serverList.map((ev) => {
       const pending = pendingMutations.get(ev.pageId);
       if (!pending) return ev;
-      if (now - pending.ts > 6000) {
+      if (now - pending.ts > 10000) {
         pendingMutations.delete(ev.pageId);
         return ev;
       }
       return {
         ...ev,
         ...(pending.status !== undefined ? { status: pending.status } : {}),
+        ...(pending.cleared !== undefined ? { cleared: pending.cleared } : {}),
         ...(pending.proficiency !== undefined ? { proficiency: pending.proficiency } : {})
       };
     });
   }
 
-  async function loadEvents({ silent = false } = {}) {
-    if (!silent) setSyncText("동기화 중...");
+  async function loadEvents() {
     try {
       const res = await fetch(`${API_URL}?_=${Date.now()}`, { cache: "no-store" });
       const data = await res.json();
       if (Array.isArray(data)) {
         allEvents = mergeServerEventsWithPending(data);
       }
-      setSyncText("연동됨");
     } catch (e) {
       if (!Array.isArray(allEvents)) allEvents = [];
-      setSyncText("오프라인");
     }
     syncViews();
   }
 
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "visible") {
-      loadEvents({ silent: true });
+      loadEvents();
     }
   });
-  setInterval(() => loadEvents({ silent: true }), 15000);
+  setInterval(() => loadEvents(), 15000);
 
   function escapeHtml(str) {
     return String(str || "")
@@ -1072,11 +1050,16 @@
     tooltipEl.classList.remove("visible");
   }
 
-  // 상단 RAID TAGS에만 미체크 일정 기준으로 태그 생성
+  function isEventCleared(ev) {
+    if (ev && typeof ev.cleared === "boolean") return ev.cleared;
+    return isClearedStatus(ev?.status);
+  }
+
+  // 체크되지 않은 일정이 1개 이상 남아 있는 태그만 상단 태그 바에 표시
   function getActiveUncheckedTags() {
     const tagMap = new Map();
     allEvents.forEach((ev) => {
-      if (isClearedStatus(ev.status)) return;
+      if (isEventCleared(ev)) return;
       const tag = extractRaidTag(ev.title);
       if (!tag) return;
       const lvClass = getLevelColorClass(ev);
@@ -1397,7 +1380,6 @@
     if (viewMode === "tag") {
       titleEl.textContent = `# ${selectedRaidTag}`;
       titleEl.title = selectedRaidTag;
-      // 화면 목록에서는 체크 여부와 상관없이 해당 태그 일정이 유지되어 태그에서만 빠지도록 함
       listEvents = allEvents.filter((e) => extractRaidTag(e.title) === selectedRaidTag);
     } else {
       titleEl.textContent = formatShortDate(selectedDate);
@@ -1417,7 +1399,7 @@
     }
 
     listEvents.forEach((ev) => {
-      const cleared = isClearedStatus(ev.status);
+      const cleared = isEventCleared(ev);
       const card = document.createElement("div");
       card.className = `ev-item ${getCardBgClass(ev)}${cleared ? " cleared" : ""}`;
 
@@ -1473,19 +1455,20 @@
       checkBtn.innerHTML = `<svg viewBox="0 0 16 16"><polyline points="3.5 8.5 6.8 11.8 12.8 4.5"></polyline></svg>`;
       checkBtn.onclick = async (e) => {
         e.stopPropagation();
-        const nextCleared = !isClearedStatus(ev.status);
+        const nextCleared = !isEventCleared(ev);
         const nextStatus = nextCleared ? "🚀출발" : "";
+        ev.cleared = nextCleared;
         ev.status = nextStatus;
 
         pendingMutations.set(ev.pageId, {
+          cleared: nextCleared,
           status: nextStatus,
           ts: Date.now()
         });
 
-        // 체크해도 현재 화면(태그/날짜 목록)은 유지하고 상단 RAID TAGS에서만 즉시 갱신
+        // 현재 목록 화면은 유지하고 상단 태그 바에서만 즉시 제외/복구
         renderRaidTags();
         renderSubView();
-        setSyncText("저장 중...");
 
         try {
           await fetch(API_URL, {
@@ -1497,9 +1480,8 @@
               status: nextStatus
             })
           });
-          setSyncText("연동됨");
         } catch (err) {
-          setSyncText("저장 오류");
+          // 네트워크 오류 시에도 로컬 상태 유지
         }
       };
 
@@ -1537,16 +1519,14 @@
           proficiency: sel.value,
           ts: Date.now()
         });
-        setSyncText("저장 중...");
         try {
           await fetch(API_URL, {
             method: "POST",
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ pageId: ev.pageId, proficiency: sel.value })
           });
-          setSyncText("연동됨");
         } catch (err) {
-          setSyncText("저장 오류");
+          // 네트워크 오류 시에도 로컬 상태 유지
         }
       };
       tags.appendChild(sel);
