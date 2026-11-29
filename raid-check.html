@@ -436,8 +436,9 @@
     display: none;
     flex-direction: column;
     gap: 3px;
+    width: max-content;
     min-width: 196px;
-    max-width: 260px;
+    max-width: min(290px, calc(100vw - 24px));
     max-height: 230px;
     overflow-y: auto;
     background: var(--pop-bg);
@@ -500,7 +501,8 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 6px;
+    gap: 8px;
+    white-space: nowrap;
     transition: all 0.12s ease;
   }
   .picker-item:hover {
@@ -511,10 +513,15 @@
     background: var(--badge-bg);
     color: var(--badge-fg);
   }
+  .picker-name {
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
   .picker-sub {
     font-size: 9.5px;
     font-weight: 700;
     color: var(--pop-item-sub);
+    white-space: nowrap;
     flex-shrink: 0;
   }
 
@@ -1288,10 +1295,10 @@
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "picker-item";
-        const raidsPreview = (ch.raidNames || []).map(getRaidFullName).join(" · ");
+        const raidsShort = (ch.raidNames || []).map(n => n || "-").join(" · ");
         btn.innerHTML = `
-          <span>${ch.name}</span>
-          <span class="picker-sub">${raidsPreview}</span>
+          <span class="picker-name">${ch.name}</span>
+          <span class="picker-sub">${raidsShort}</span>
         `;
         btn.onclick = () => {
           pickerState.step = "slot";
@@ -1342,7 +1349,7 @@
         btn.type = "button";
         btn.className = "picker-item";
         btn.innerHTML = `
-          <span>${sIdx + 1}번째 슬롯</span>
+          <span class="picker-name">${sIdx + 1}번째 슬롯</span>
           <span class="picker-sub">${getRaidFullName(raidNames[sIdx])}</span>
         `;
         btn.onclick = () => {
@@ -1389,7 +1396,7 @@
         btn.type = "button";
         btn.className = "picker-item" + (code === currentRaid ? " active" : "");
         btn.innerHTML = `
-          <span>${fullName}</span>
+          <span class="picker-name">${fullName}</span>
           <span class="picker-sub">${code === currentRaid ? "현재" : ""}</span>
         `;
         btn.onclick = () => {
