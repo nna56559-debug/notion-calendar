@@ -36,6 +36,12 @@
     --back-bg: #FFF5F7;
     --back-border: #F6DCE2;
     --back-fg: #D96B8A;
+    --chip-bg: #FDF7F9;
+    --chip-border: #F3DCE2;
+    --chip-fg: #7B6F72;
+    --chip-active-bg: #F6B4CA;
+    --chip-active-border: #F6B4CA;
+    --chip-active-fg: #FFFFFF;
     --scroll-thumb: #F5D5DE;
     --empty-fg: #B8AFA9;
     --ev-bg: #FFFFFF;
@@ -112,6 +118,12 @@
       --back-bg: #2E2028;
       --back-border: #4D3340;
       --back-fg: #F5A3BC;
+      --chip-bg: #25222E;
+      --chip-border: #3F384D;
+      --chip-fg: #D5CFE0;
+      --chip-active-bg: #D96B8A;
+      --chip-active-border: #D96B8A;
+      --chip-active-fg: #FFFFFF;
       --scroll-thumb: #4B3846;
       --empty-fg: #878296;
       --ev-bg: #24232B;
@@ -188,6 +200,12 @@
     --back-bg: #2E2028;
     --back-border: #4D3340;
     --back-fg: #F5A3BC;
+    --chip-bg: #25222E;
+    --chip-border: #3F384D;
+    --chip-fg: #D5CFE0;
+    --chip-active-bg: #D96B8A;
+    --chip-active-border: #D96B8A;
+    --chip-active-fg: #FFFFFF;
     --scroll-thumb: #4B3846;
     --empty-fg: #878296;
     --ev-bg: #24232B;
@@ -240,15 +258,15 @@
     background: var(--page-bg);
   }
 
-  /* 2단 레이아웃: 캘린더 / 우측 카드(일정 목록 ↔ 명단 전환) */
+  /* 2단 레이아웃: 표시되는 만큼 캘린더와 우측 카드가 자연스럽게 확장 */
   .wrap {
     width: 100%;
-    max-width: 740px;
+    max-width: 760px;
     display: flex;
     flex-wrap: wrap;
     gap: 14px;
     justify-content: center;
-    align-items: flex-start;
+    align-items: stretch;
   }
 
   .card {
@@ -257,15 +275,21 @@
     border-radius: 24px;
     padding: 20px 18px 16px;
     box-shadow: var(--card-shadow);
-  }
-  .cal-card { flex: 0 1 280px; width: 280px; }
-  .right-card {
-    flex: 1 1 390px;
-    max-width: 430px;
-    height: 360px;
     display: flex;
     flex-direction: column;
-    overflow: hidden;
+  }
+
+  .cal-card {
+    flex: 0 1 290px;
+    width: 290px;
+    min-height: 360px;
+  }
+
+  .right-card {
+    flex: 1 1 400px;
+    max-width: 450px;
+    min-height: 360px;
+    height: auto;
   }
 
   /* 달력 상단 월 타이틀 */
@@ -278,7 +302,6 @@
   .weekdays span.wknd { color: var(--wknd-fg); }
   .days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 7px 3px; text-align: center; place-items: center; }
 
-  /* 선택 분홍 테두리 간격 */
   .day-wrap {
     position: relative;
     display: flex;
@@ -305,10 +328,7 @@
   .day.muted { color: var(--muted-fg); font-weight: 500; }
   .day.weekend { color: var(--weekend-fg); }
 
-  /* 일정 있는 날 (밀키 베이비핑크) */
   .day.has-event { background: #F6B4CA !important; color: #FFFFFF !important; font-weight: 700; }
-
-  /* 당일 날짜 (파우더리 하늘색) */
   .day.today {
     background: #B0DFEF !important;
     color: #FFFFFF !important;
@@ -321,7 +341,6 @@
     font-weight: 800;
   }
 
-  /* 링 안쪽 하단 하늘색 점 */
   .dot {
     width: 3.5px; height: 3.5px;
     border-radius: 50%;
@@ -330,15 +349,16 @@
   }
   .dot.empty { background: transparent; }
 
-  /* 디데이 숫자 정중앙 + 우측 화살표 */
   .cal-footer {
     position: relative;
     display: flex;
     align-items: center;
     justify-content: flex-end;
     height: 20px;
-    margin-top: 14px;
-    padding: 0 2px;
+    margin-top: auto;
+    padding-top: 14px;
+    padding-left: 2px;
+    padding-right: 2px;
   }
   .reset-label {
     position: absolute;
@@ -362,7 +382,7 @@
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 12px;
+    margin-bottom: 8px;
     padding: 0 2px;
     gap: 8px;
     flex-shrink: 0;
@@ -371,7 +391,39 @@
   .detail-date { font-size: 12.5px; font-weight: 800; color: var(--detail-date-fg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
   .count-badge { font-size: 10px; font-weight: 700; color: var(--count-fg); background: var(--count-bg); padding: 2px 8px; border-radius: 999px; border: 1px solid var(--count-border); flex-shrink: 0; }
 
-  /* 뒤로가기(← 목록) 버튼 */
+  /* 레이드 별 태그 바 */
+  .raid-tags-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+    margin-bottom: 10px;
+    padding: 0 2px;
+    flex-shrink: 0;
+  }
+  .raid-chip {
+    border: 1px solid var(--chip-border);
+    background: var(--chip-bg);
+    color: var(--chip-fg);
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 3px 9px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.14s ease;
+    line-height: 1.25;
+  }
+  .raid-chip:hover {
+    border-color: #F49BB8;
+    color: #D96B8A;
+  }
+  .raid-chip.active {
+    background: var(--chip-active-bg);
+    border-color: var(--chip-active-border);
+    color: var(--chip-active-fg);
+    font-weight: 800;
+  }
+
   .back-btn {
     border: 1px solid var(--back-border);
     background: var(--back-bg);
@@ -391,23 +443,15 @@
     display: flex;
     flex-direction: column;
     flex: 1;
-    min-height: 0;
-    overflow: hidden;
   }
 
-  /* 뷰 1: 레이드 일정 리스트 (내부 스크롤) */
+  /* 뷰 1: 레이드 일정 리스트 (표시만큼 높이 확장) */
   .event-list {
     display: flex;
     flex-direction: column;
     gap: 9px;
     flex: 1;
-    min-height: 0;
-    overflow-y: auto;
-    padding-right: 3px;
   }
-  .event-list::-webkit-scrollbar { width: 4px; }
-  .event-list::-webkit-scrollbar-track { background: transparent; }
-  .event-list::-webkit-scrollbar-thumb { background: var(--scroll-thumb); border-radius: 99px; }
 
   .empty-msg { flex: 1; display: flex; align-items: center; justify-content: center; font-size: 11.5px; color: var(--empty-fg); text-align: center; padding: 20px 0; }
 
@@ -436,9 +480,9 @@
   .ev-item:hover .arrow-hint { color: #E57A9B; }
 
   .ev-right { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
+  .ev-date-mini { font-size: 9.5px; font-weight: 700; color: var(--detail-date-fg); background: var(--time-bg); padding: 2px 6px; border-radius: 999px; }
   .ev-time { font-size: 10px; font-weight: 700; color: var(--time-fg); background: var(--time-bg); padding: 2px 7px; border-radius: 999px; }
 
-  /* 🚀출발 원클릭 체크박스 */
   .clear-check {
     width: 16px; height: 16px; border-radius: 5px;
     border: 1.5px solid var(--chk-border); background: var(--chk-bg);
@@ -464,19 +508,13 @@
   .prof-select.st-clgyeong { background: var(--prof-clgyeong-bg); color: var(--prof-clgyeong-fg); }
   .prof-select.st-try { background: var(--prof-try-bg); color: var(--prof-try-fg); }
 
-  /* 뷰 2: 명단 (딜러 왼쪽 · 서포터 오른쪽 2단 분할 + 내부 스크롤) */
+  /* 뷰 2: 명단 */
   .member-body {
     display: flex;
     flex-direction: column;
     gap: 8px;
     flex: 1;
-    min-height: 0;
-    overflow-y: auto;
-    padding-right: 3px;
   }
-  .member-body::-webkit-scrollbar { width: 4px; }
-  .member-body::-webkit-scrollbar-track { background: transparent; }
-  .member-body::-webkit-scrollbar-thumb { background: var(--scroll-thumb); border-radius: 99px; }
 
   .roles-grid {
     display: grid;
@@ -563,6 +601,7 @@
     .card {
       border-radius: 16px;
       padding: 12px 11px 11px;
+      min-height: auto;
     }
     .cal-card {
       flex: 1 1 100%;
@@ -573,7 +612,7 @@
       flex: 1 1 100%;
       width: 100%;
       max-width: 100%;
-      height: 290px;
+      height: auto;
     }
     .cal-header {
       margin-bottom: 8px;
@@ -590,7 +629,8 @@
       font-size: 10.5px;
     }
     .cal-footer {
-      margin-top: 8px;
+      margin-top: 10px;
+      padding-top: 8px;
     }
     .roles-grid {
       gap: 6px;
@@ -619,7 +659,7 @@
     </div>
   </div>
 
-  <!-- 2열: 레이드 일정 목록 ↔ 클릭 시 같은 자리에 명단 전환 -->
+  <!-- 2열: 레이드 태그 필터 + 일정 목록 ↔ 명단 전환 -->
   <div class="card right-card">
     <div class="detail-header">
       <div class="header-left">
@@ -628,6 +668,7 @@
       </div>
       <div class="count-badge" id="rightBadge">0건</div>
     </div>
+    <div class="raid-tags-bar" id="raidTagsBar"></div>
     <div id="rightContent">
       <div class="empty-msg">일정을 불러오는 중...</div>
     </div>
@@ -648,6 +689,7 @@
   let current = new Date();
   let todayStr = formatDate(new Date());
   let selectedDate = todayStr;
+  let selectedRaidTag = "전체";
   let activeRaidId = null;
 
   function formatDate(d) {
@@ -655,6 +697,18 @@
     const m = String(d.getMonth() + 1).padStart(2, "0");
     const day = String(d.getDate()).padStart(2, "0");
     return `${y}-${m}-${day}`;
+  }
+
+  function extractRaidTag(title) {
+    const raw = String(title || "").trim();
+    if (!raw) return "기타";
+    const bracketMatch = raw.match(/\[([^\]]+)\]/);
+    if (bracketMatch && bracketMatch[1].trim()) {
+      return bracketMatch[1].trim();
+    }
+    const colonSplit = raw.split(":")[0].trim();
+    const cleaned = colonSplit.replace(/\s*(노말|하드|나이트메어|1단계|2단계|3단계).*$/i, "").trim();
+    return cleaned || raw;
   }
 
   function updateResetTimer() {
@@ -686,8 +740,61 @@
     } catch (e) {
       allEvents = [];
     }
+    renderRaidTags();
     renderCalendar();
     renderRightPanel();
+  }
+
+  function renderRaidTags() {
+    const bar = document.getElementById("raidTagsBar");
+    bar.innerHTML = "";
+
+    const tagSet = new Set();
+    allEvents.forEach((ev) => {
+      const tag = extractRaidTag(ev.title);
+      if (tag) tagSet.add(tag);
+    });
+
+    const tags = ["전체", ...Array.from(tagSet)];
+    if (selectedRaidTag !== "전체" && !tagSet.has(selectedRaidTag)) {
+      selectedRaidTag = "전체";
+    }
+
+    tags.forEach((tag) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = `raid-chip${selectedRaidTag === tag ? " active" : ""}`;
+      btn.textContent = tag;
+      btn.onclick = () => {
+        selectedRaidTag = tag;
+        activeRaidId = null;
+
+        if (tag !== "전체") {
+          const matching = allEvents.filter((e) => extractRaidTag(e.title) === tag);
+          if (matching.length > 0 && !matching.some((e) => e.date === selectedDate)) {
+            const upcoming = matching.find((e) => e.date >= todayStr) || matching[0];
+            selectedDate = upcoming.date;
+            const [y, m] = upcoming.date.split("-").map(Number);
+            current = new Date(y, m - 1, 1);
+          }
+        }
+
+        renderRaidTags();
+        renderCalendar();
+        renderRightPanel();
+      };
+      bar.appendChild(btn);
+    });
+  }
+
+  function getFilteredEvents() {
+    return allEvents.filter((e) => {
+      const tagMatch = selectedRaidTag === "전체" || extractRaidTag(e.title) === selectedRaidTag;
+      if (selectedRaidTag !== "전체") {
+        return tagMatch;
+      }
+      return e.date === selectedDate;
+    });
   }
 
   function renderCalendar() {
@@ -703,7 +810,10 @@
     const daysInMonth = new Date(year, month + 1, 0).getDate();
     const prevMonthDays = new Date(year, month, 0).getDate();
 
-    const eventDates = new Set(allEvents.map(e => e.date));
+    const activePool = selectedRaidTag === "전체"
+      ? allEvents
+      : allEvents.filter((e) => extractRaidTag(e.title) === selectedRaidTag);
+    const eventDates = new Set(activePool.map((e) => e.date));
 
     for (let i = startOffset - 1; i >= 0; i--) {
       const wrap = document.createElement("div");
@@ -793,7 +903,7 @@
     const text = (raw || "").trim();
     if (!text) return null;
 
-    const lines = text.split(/\r?\n/).map(s => s.trim()).filter(Boolean);
+    const lines = text.split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
     const groups = { dealer: [], supporter: [] };
     let currentRole = "dealer";
     let curPerson = null;
@@ -829,7 +939,7 @@
           curPerson.spec = line;
         } else {
           flushPerson();
-          const parts = line.split("|").map(p => p.trim());
+          const parts = line.split("|").map((p) => p.trim());
           const isFriend = parts[0].includes("(지인)");
           const cleanHead = parts[0].replace("(지인)", "").trim();
           const words = cleanHead.split(/\s+/);
@@ -859,8 +969,8 @@
     const badgeEl = document.getElementById("rightBadge");
     const contentEl = document.getElementById("rightContent");
 
-    const dayEvents = allEvents.filter(e => e.date === selectedDate);
-    const activeEv = activeRaidId ? dayEvents.find(e => e.pageId === activeRaidId) : null;
+    const visibleEvents = getFilteredEvents();
+    const activeEv = activeRaidId ? allEvents.find((e) => e.pageId === activeRaidId) : null;
 
     if (activeEv) {
       backBtn.style.display = "inline-flex";
@@ -900,7 +1010,7 @@
             noneEl.textContent = "신청 없음";
             col.appendChild(noneEl);
           } else {
-            list.forEach(p => {
+            list.forEach((p) => {
               const pCard = document.createElement("div");
               pCard.className = "p-card";
 
@@ -957,19 +1067,23 @@
     }
 
     backBtn.style.display = "none";
-    titleEl.textContent = selectedDate;
-    titleEl.title = "";
-    badgeEl.textContent = `${dayEvents.length}건`;
+    titleEl.textContent = selectedRaidTag === "전체" ? selectedDate : `${selectedRaidTag}`;
+    titleEl.title = selectedRaidTag === "전체" ? "" : `${selectedRaidTag} 전체 일정`;
+    badgeEl.textContent = `${visibleEvents.length}건`;
 
-    if (dayEvents.length === 0) {
-      contentEl.innerHTML = `<div class="empty-msg">선택한 날짜에 일정이 없어요</div>`;
+    if (visibleEvents.length === 0) {
+      contentEl.innerHTML = `<div class="empty-msg">${
+        selectedRaidTag === "전체"
+          ? "선택한 날짜에 일정이 없어요"
+          : `'${selectedRaidTag}' 레이드 일정이 없어요`
+      }</div>`;
       return;
     }
 
     const listEl = document.createElement("div");
     listEl.className = "event-list";
 
-    dayEvents.forEach((ev) => {
+    visibleEvents.forEach((ev) => {
       const cleared = isClearedStatus(ev.status);
       const card = document.createElement("div");
       card.className = `ev-item ${getCardBgClass(ev.difficulty)}${cleared ? " cleared" : ""}`;
@@ -998,6 +1112,13 @@
 
       const rightBox = document.createElement("div");
       rightBox.className = "ev-right";
+
+      if (selectedRaidTag !== "전체" && ev.date) {
+        const dateBadge = document.createElement("span");
+        dateBadge.className = "ev-date-mini";
+        dateBadge.textContent = ev.date.slice(5);
+        rightBox.appendChild(dateBadge);
+      }
 
       if (ev.time) {
         const time = document.createElement("span");
@@ -1045,7 +1166,7 @@
       const sel = document.createElement("select");
       sel.className = `prof-select ${getProfClass(ev.proficiency)}`;
       const opts = PROF_OPTIONS.includes(ev.proficiency) ? PROF_OPTIONS : [ev.proficiency, ...PROF_OPTIONS];
-      opts.forEach(opt => {
+      opts.forEach((opt) => {
         const o = document.createElement("option");
         o.value = opt;
         o.textContent = opt;
@@ -1085,7 +1206,9 @@
     current = new Date(now.getFullYear(), now.getMonth(), 1);
     todayStr = formatDate(now);
     selectedDate = todayStr;
+    selectedRaidTag = "전체";
     activeRaidId = null;
+    renderRaidTags();
     renderCalendar();
     renderRightPanel();
     loadEvents();
