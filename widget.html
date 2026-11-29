@@ -509,7 +509,7 @@
     padding: 8px 10px;
     border-radius: 16px;
     box-shadow: 0 8px 22px rgba(0, 0, 0, 0.14);
-    max-width: 300px;
+    max-width: 320px;
     white-space: normal;
     word-break: keep-all;
     text-align: center;
@@ -526,6 +526,16 @@
     border-radius: 10px;
     background: #F9F5F7;
     color: var(--tooltip-fg);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+  }
+  .tooltip-time {
+    font-size: 10.5px;
+    font-weight: 800;
+    opacity: 0.9;
+    flex-shrink: 0;
   }
   .tooltip-line.lv-purple { background: var(--lv-purple-bg); color: var(--lv-purple-fg); }
   .tooltip-line.lv-yellow { background: var(--lv-yellow-bg); color: var(--lv-yellow-fg); }
@@ -1028,7 +1038,9 @@
     tooltipEl.innerHTML = dayEvents
       .map((ev) => {
         const lvClass = getLevelColorClass(ev);
-        return `<div class="tooltip-line ${lvClass}">${escapeHtml(ev.title)}</div>`;
+        const timeText = String(ev.time || "").trim();
+        const timeHtml = timeText ? `<span class="tooltip-time">${escapeHtml(timeText)}</span>` : "";
+        return `<div class="tooltip-line ${lvClass}">${timeHtml}<span>${escapeHtml(ev.title)}</span></div>`;
       })
       .join("");
 
