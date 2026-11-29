@@ -6,14 +6,24 @@
 <style>
   @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-  html, body { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif; background: transparent; width: 100%; overflow-x: hidden; }
-  body { display: flex; justify-content: center; align-items: flex-start; padding: 6px; }
+  html, body {
+    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: transparent;
+    width: 100%;
+    overflow-x: hidden;
+  }
+  body {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 8px;
+  }
 
   :root {
     --page-bg: transparent;
     --card-bg: #FFFFFF;
     --card-border: #F9E5E9;
-    --card-shadow: 0 4px 18px rgba(244, 182, 198, 0.1);
+    --card-shadow: 0 4px 18px rgba(244, 182, 198, 0.12);
     --month-fg: #AED9EB;
     --wk-fg: #AED9EB;
     --wknd-fg: #E5A5B4;
@@ -258,77 +268,169 @@
     background: var(--page-bg);
   }
 
-  /* 2단 레이아웃: 표시되는 만큼 캘린더와 우측 카드가 자연스럽게 확장 */
-  .wrap {
+  /* 고정 높이 단일 컬럼 위젯 컨테이너 */
+  .widget-shell {
     width: 100%;
-    max-width: 760px;
+    max-width: 440px;
+    height: 690px;
     display: flex;
-    flex-wrap: wrap;
-    gap: 14px;
-    justify-content: center;
-    align-items: stretch;
+    flex-direction: column;
+    gap: 10px;
+    overflow: hidden;
   }
 
   .card {
     background: var(--card-bg);
     border: 1.5px solid var(--card-border);
     border-radius: 24px;
-    padding: 20px 18px 16px;
     box-shadow: var(--card-shadow);
+  }
+
+  /* 1. 캘린더 위 별도 태그 칸 */
+  .tag-box-card {
+    padding: 11px 14px;
+    flex-shrink: 0;
+  }
+
+  .tag-box-label {
+    font-size: 10px;
+    font-weight: 800;
+    color: var(--muted-fg);
+    letter-spacing: 0.3px;
+    margin-bottom: 7px;
+  }
+
+  .raid-tags-bar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    max-height: 58px;
+    overflow-y: auto;
+    padding-right: 2px;
+  }
+  .raid-tags-bar::-webkit-scrollbar { width: 3px; }
+  .raid-tags-bar::-webkit-scrollbar-thumb { background: var(--scroll-thumb); border-radius: 99px; }
+
+  .raid-chip {
+    border: 1px solid var(--chip-border);
+    background: var(--chip-bg);
+    color: var(--chip-fg);
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    cursor: pointer;
+    transition: all 0.14s ease;
+    line-height: 1.2;
+  }
+  .raid-chip:hover {
+    border-color: #F49BB8;
+    color: #D96B8A;
+  }
+  .raid-chip.active {
+    background: var(--chip-active-bg);
+    border-color: var(--chip-active-border);
+    color: var(--chip-active-fg);
+    font-weight: 800;
+  }
+  .tag-empty-hint {
+    font-size: 11px;
+    color: var(--empty-fg);
+    padding: 2px 0;
+  }
+
+  /* 2. 큰 캘린더 카드 (남은 고정 높이 안에서 화면 전환도 함께 수용) */
+  .main-card {
+    flex: 1 1 0;
+    min-height: 0;
+    padding: 20px 20px 16px;
     display: flex;
     flex-direction: column;
+    overflow: hidden;
   }
 
-  .cal-card {
-    flex: 0 1 290px;
-    width: 290px;
-    min-height: 360px;
+  .cal-view {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
   }
 
-  .right-card {
-    flex: 1 1 400px;
-    max-width: 450px;
-    min-height: 360px;
-    height: auto;
+  .cal-header {
+    text-align: center;
+    margin-bottom: 14px;
+    flex-shrink: 0;
+  }
+  .month-title {
+    font-size: 24px;
+    font-weight: 800;
+    color: var(--month-fg);
+    letter-spacing: -0.4px;
   }
 
-  /* 달력 상단 월 타이틀 */
-  .cal-header { text-align: center; margin-bottom: 14px; }
-  .month-title { font-size: 18px; font-weight: 800; color: var(--month-fg); letter-spacing: -0.3px; }
-
-  /* 요일 및 날짜 간격 */
-  .weekdays { display: grid; grid-template-columns: repeat(7, 1fr); text-align: center; margin-bottom: 8px; }
-  .weekdays span { font-size: 10.5px; font-weight: 700; color: var(--wk-fg); }
+  .weekdays {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+    margin-bottom: 10px;
+    flex-shrink: 0;
+  }
+  .weekdays span {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--wk-fg);
+  }
   .weekdays span.wknd { color: var(--wknd-fg); }
-  .days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 7px 3px; text-align: center; place-items: center; }
+
+  .days {
+    flex: 1 1 0;
+    min-height: 0;
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    grid-auto-rows: 1fr;
+    gap: 6px 4px;
+    text-align: center;
+    place-items: center;
+  }
 
   .day-wrap {
+    width: 100%;
+    height: 100%;
+    max-width: 48px;
+    max-height: 54px;
     position: relative;
     display: flex;
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    padding: 3px 3px 4px;
-    border-radius: 12px;
+    border-radius: 14px;
     cursor: pointer;
     transition: all 0.15s ease;
   }
   .day-wrap.selected {
     background: var(--sel-bg);
-    outline: 2px solid var(--sel-outline);
+    outline: 2.5px solid var(--sel-outline);
     outline-offset: 0px;
   }
 
   .day {
-    width: 26px; height: 24px;
-    display: flex; align-items: center; justify-content: center;
-    font-size: 11px; font-weight: 600; color: var(--day-fg); border-radius: 8px; transition: all 0.15s ease;
+    width: 36px;
+    height: 34px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14.5px;
+    font-weight: 700;
+    color: var(--day-fg);
+    border-radius: 11px;
+    transition: all 0.15s ease;
   }
   .day-wrap:hover .day { background: var(--day-hover-bg); }
   .day.muted { color: var(--muted-fg); font-weight: 500; }
   .day.weekend { color: var(--weekend-fg); }
 
-  .day.has-event { background: #F6B4CA !important; color: #FFFFFF !important; font-weight: 700; }
+  .day.has-event { background: #F6B4CA !important; color: #FFFFFF !important; font-weight: 800; }
   .day.today {
     background: #B0DFEF !important;
     color: #FFFFFF !important;
@@ -342,10 +444,12 @@
   }
 
   .dot {
-    width: 3.5px; height: 3.5px;
+    width: 4.5px;
+    height: 4.5px;
     border-radius: 50%;
     background: var(--dot-fg);
     margin-top: 2px;
+    flex-shrink: 0;
   }
   .dot.empty { background: transparent; }
 
@@ -354,74 +458,79 @@
     display: flex;
     align-items: center;
     justify-content: flex-end;
-    height: 20px;
-    margin-top: auto;
-    padding-top: 14px;
-    padding-left: 2px;
-    padding-right: 2px;
+    height: 24px;
+    margin-top: 10px;
+    padding: 0 4px;
+    flex-shrink: 0;
   }
   .reset-label {
     position: absolute;
     left: 50%;
     transform: translateX(-50%);
-    font-size: 9.5px;
+    font-size: 11px;
     font-weight: 700;
     color: var(--reset-fg);
     letter-spacing: 0.4px;
     white-space: nowrap;
   }
-  .nav-btns { display: flex; align-items: center; gap: 6px; position: relative; z-index: 1; }
+  .nav-btns { display: flex; align-items: center; gap: 8px; position: relative; z-index: 1; }
   .nav-btn {
-    border: none; background: transparent; color: var(--nav-fg); font-size: 12px; font-weight: 700;
-    width: 18px; height: 18px; border-radius: 5px; cursor: pointer; display: flex; align-items: center; justify-content: center;
+    border: none;
+    background: transparent;
+    color: var(--nav-fg);
+    font-size: 15px;
+    font-weight: 700;
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
   .nav-btn:hover { background: var(--nav-hover-bg); color: var(--nav-hover-fg); }
 
-  /* 우측 카드 헤더 */
+  /* 화면 전환 뷰: 태그 필터 일정 / 날짜 일정 / 명단 상세 */
+  .sub-view {
+    display: none;
+    flex-direction: column;
+    height: 100%;
+    min-height: 0;
+  }
+  .sub-view.active {
+    display: flex;
+  }
+  .cal-view.hidden {
+    display: none;
+  }
+
   .detail-header {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    margin-bottom: 8px;
+    margin-bottom: 12px;
     padding: 0 2px;
     gap: 8px;
     flex-shrink: 0;
   }
-  .header-left { display: flex; align-items: center; gap: 7px; min-width: 0; flex: 1; }
-  .detail-date { font-size: 12.5px; font-weight: 800; color: var(--detail-date-fg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .count-badge { font-size: 10px; font-weight: 700; color: var(--count-fg); background: var(--count-bg); padding: 2px 8px; border-radius: 999px; border: 1px solid var(--count-border); flex-shrink: 0; }
-
-  /* 레이드 별 태그 바 */
-  .raid-tags-bar {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 5px;
-    margin-bottom: 10px;
-    padding: 0 2px;
-    flex-shrink: 0;
+  .header-left { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; }
+  .detail-date {
+    font-size: 14px;
+    font-weight: 800;
+    color: var(--detail-date-fg);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
-  .raid-chip {
-    border: 1px solid var(--chip-border);
-    background: var(--chip-bg);
-    color: var(--chip-fg);
-    font-family: inherit;
-    font-size: 10px;
+  .count-badge {
+    font-size: 11px;
     font-weight: 700;
+    color: var(--count-fg);
+    background: var(--count-bg);
     padding: 3px 9px;
     border-radius: 999px;
-    cursor: pointer;
-    transition: all 0.14s ease;
-    line-height: 1.25;
-  }
-  .raid-chip:hover {
-    border-color: #F49BB8;
-    color: #D96B8A;
-  }
-  .raid-chip.active {
-    background: var(--chip-active-bg);
-    border-color: var(--chip-active-border);
-    color: var(--chip-active-fg);
-    font-weight: 800;
+    border: 1px solid var(--count-border);
+    flex-shrink: 0;
   }
 
   .back-btn {
@@ -429,37 +538,45 @@
     background: var(--back-bg);
     color: var(--back-fg);
     font-family: inherit;
-    font-size: 10px;
+    font-size: 11px;
     font-weight: 800;
-    padding: 2.5px 8px;
-    border-radius: 8px;
+    padding: 4px 10px;
+    border-radius: 9px;
     cursor: pointer;
     flex-shrink: 0;
     transition: all 0.15s ease;
   }
   .back-btn:hover { background: #F6B4CA; color: #FFFFFF; border-color: #F6B4CA; }
 
-  #rightContent {
-    display: flex;
-    flex-direction: column;
-    flex: 1;
-  }
-
-  /* 뷰 1: 레이드 일정 리스트 (표시만큼 높이 확장) */
-  .event-list {
+  .scroll-area {
+    flex: 1 1 0;
+    min-height: 0;
+    overflow-y: auto;
+    padding-right: 4px;
     display: flex;
     flex-direction: column;
     gap: 9px;
-    flex: 1;
   }
+  .scroll-area::-webkit-scrollbar { width: 4px; }
+  .scroll-area::-webkit-scrollbar-track { background: transparent; }
+  .scroll-area::-webkit-scrollbar-thumb { background: var(--scroll-thumb); border-radius: 99px; }
 
-  .empty-msg { flex: 1; display: flex; align-items: center; justify-content: center; font-size: 11.5px; color: var(--empty-fg); text-align: center; padding: 20px 0; }
+  .empty-msg {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12.5px;
+    color: var(--empty-fg);
+    text-align: center;
+    padding: 20px 0;
+  }
 
   .ev-item {
     background: var(--ev-bg);
     border: 1.5px solid var(--ev-border);
     border-radius: 14px;
-    padding: 10px 12px;
+    padding: 11px 13px;
     cursor: pointer;
     transition: all 0.15s ease;
     flex-shrink: 0;
@@ -475,16 +592,30 @@
 
   .ev-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 7px; }
   .ev-title-area { display: flex; align-items: center; gap: 5px; flex: 1; min-width: 0; }
-  .ev-title { font-size: 12px; font-weight: 800; color: var(--ev-title-fg); line-height: 1.35; word-break: keep-all; }
-  .arrow-hint { font-size: 11px; font-weight: 800; color: var(--arrow-fg); }
+  .ev-title { font-size: 12.5px; font-weight: 800; color: var(--ev-title-fg); line-height: 1.35; word-break: keep-all; }
+  .arrow-hint { font-size: 12px; font-weight: 800; color: var(--arrow-fg); }
   .ev-item:hover .arrow-hint { color: #E57A9B; }
 
   .ev-right { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
-  .ev-date-mini { font-size: 9.5px; font-weight: 700; color: var(--detail-date-fg); background: var(--time-bg); padding: 2px 6px; border-radius: 999px; }
-  .ev-time { font-size: 10px; font-weight: 700; color: var(--time-fg); background: var(--time-bg); padding: 2px 7px; border-radius: 999px; }
+  .ev-date-mini {
+    font-size: 10px;
+    font-weight: 700;
+    color: var(--detail-date-fg);
+    background: var(--time-bg);
+    padding: 2px 7px;
+    border-radius: 999px;
+  }
+  .ev-time {
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--time-fg);
+    background: var(--time-bg);
+    padding: 2px 7px;
+    border-radius: 999px;
+  }
 
   .clear-check {
-    width: 16px; height: 16px; border-radius: 5px;
+    width: 17px; height: 17px; border-radius: 5px;
     border: 1.5px solid var(--chk-border); background: var(--chk-bg);
     display: flex; align-items: center; justify-content: center;
     cursor: pointer; transition: all 0.15s ease; flex-shrink: 0;
@@ -495,12 +626,12 @@
   .clear-check.checked svg { opacity: 1; }
 
   .ev-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; }
-  .tag-diff { font-size: 10px; font-weight: 700; padding: 2px 8px; border-radius: 6px; background: var(--diff-bg); color: var(--diff-fg); }
+  .tag-diff { font-size: 10.5px; font-weight: 700; padding: 2px 8px; border-radius: 6px; background: var(--diff-bg); color: var(--diff-fg); }
   .tag-diff.normal { background: var(--diff-norm-bg); color: var(--diff-norm-fg); }
   .tag-diff.hard { background: var(--diff-hard-bg); color: var(--diff-hard-fg); }
 
   .prof-select {
-    font-family: inherit; font-size: 10px; font-weight: 700;
+    font-family: inherit; font-size: 10.5px; font-weight: 700;
     background: var(--prof-bg); color: var(--prof-fg);
     border: none; border-radius: 6px; padding: 2px 7px; cursor: pointer; outline: none;
   }
@@ -508,32 +639,18 @@
   .prof-select.st-clgyeong { background: var(--prof-clgyeong-bg); color: var(--prof-clgyeong-fg); }
   .prof-select.st-try { background: var(--prof-try-bg); color: var(--prof-try-fg); }
 
-  /* 뷰 2: 명단 */
-  .member-body {
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-    flex: 1;
-  }
-
   .roles-grid {
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 9px;
     align-items: start;
   }
-
-  .role-col {
-    display: flex;
-    flex-direction: column;
-    min-width: 0;
-  }
-
+  .role-col { display: flex; flex-direction: column; min-width: 0; }
   .role-badge {
     display: inline-flex; align-items: center; gap: 4px;
     align-self: flex-start;
-    font-size: 9.5px; font-weight: 800;
-    padding: 2.5px 8px; border-radius: 7px; margin-bottom: 6px;
+    font-size: 10px; font-weight: 800;
+    padding: 3px 8px; border-radius: 7px; margin-bottom: 6px;
   }
   .role-badge.dealer { background: var(--dealer-bg); color: var(--dealer-fg); }
   .role-badge.supporter { background: var(--supp-bg); color: var(--supp-fg); }
@@ -542,17 +659,17 @@
     background: var(--p-card-bg);
     border: 1px solid var(--p-card-border);
     border-radius: 10px;
-    padding: 6px 8px;
-    margin-bottom: 5px;
+    padding: 7px 9px;
+    margin-bottom: 6px;
   }
   .p-card:last-child { margin-bottom: 0; }
-  .p-top { display: flex; align-items: center; justify-content: space-between; gap: 4px; margin-bottom: 1.5px; }
-  .p-name { font-size: 11px; font-weight: 800; color: var(--ev-title-fg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .p-friend { font-size: 8.5px; font-weight: 700; color: var(--p-friend-fg); background: var(--p-friend-bg); padding: 1px 5px; border-radius: 4px; flex-shrink: 0; }
-  .p-spec { font-size: 9.5px; font-weight: 600; color: var(--p-spec-fg); line-height: 1.3; word-break: keep-all; }
+  .p-top { display: flex; align-items: center; justify-content: space-between; gap: 4px; margin-bottom: 2px; }
+  .p-name { font-size: 11.5px; font-weight: 800; color: var(--ev-title-fg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .p-friend { font-size: 9px; font-weight: 700; color: var(--p-friend-fg); background: var(--p-friend-bg); padding: 1px 5px; border-radius: 4px; flex-shrink: 0; }
+  .p-spec { font-size: 10px; font-weight: 600; color: var(--p-spec-fg); line-height: 1.3; word-break: keep-all; }
   .p-memo {
     display: inline-block; margin-top: 4px;
-    font-size: 9px; font-weight: 700; color: var(--p-memo-fg);
+    font-size: 9.5px; font-weight: 700; color: var(--p-memo-fg);
     background: var(--p-memo-bg); padding: 2px 6px; border-radius: 5px;
     line-height: 1.25; word-break: break-all;
   }
@@ -561,8 +678,8 @@
     background: var(--col-empty-bg);
     border: 1px dashed var(--col-empty-border);
     border-radius: 10px;
-    padding: 10px 6px;
-    font-size: 10px;
+    padding: 12px 6px;
+    font-size: 10.5px;
     font-weight: 600;
     color: var(--empty-fg);
     text-align: center;
@@ -572,105 +689,66 @@
     background: var(--empty-apply-bg);
     border: 1px dashed var(--empty-apply-border);
     border-radius: 11px;
-    padding: 16px 10px;
-    font-size: 11px;
+    padding: 18px 10px;
+    font-size: 11.5px;
     font-weight: 600;
     color: var(--empty-apply-fg);
     text-align: center;
   }
   .general-memo {
-    margin-top: 2px;
     background: var(--gmemo-bg);
     border: 1px solid var(--gmemo-border);
     border-radius: 10px;
-    padding: 7px 10px;
-    font-size: 10px;
+    padding: 8px 10px;
+    font-size: 10.5px;
     color: var(--gmemo-fg);
     line-height: 1.4;
     white-space: pre-wrap;
     flex-shrink: 0;
   }
-
-  @media (max-width: 480px) {
-    body {
-      padding: 2px;
-    }
-    .wrap {
-      gap: 8px;
-    }
-    .card {
-      border-radius: 16px;
-      padding: 12px 11px 11px;
-      min-height: auto;
-    }
-    .cal-card {
-      flex: 1 1 100%;
-      width: 100%;
-      max-width: 100%;
-    }
-    .right-card {
-      flex: 1 1 100%;
-      width: 100%;
-      max-width: 100%;
-      height: auto;
-    }
-    .cal-header {
-      margin-bottom: 8px;
-    }
-    .month-title {
-      font-size: 15px;
-    }
-    .days {
-      gap: 4px 2px;
-    }
-    .day {
-      width: 24px;
-      height: 22px;
-      font-size: 10.5px;
-    }
-    .cal-footer {
-      margin-top: 10px;
-      padding-top: 8px;
-    }
-    .roles-grid {
-      gap: 6px;
-    }
-  }
 </style>
 </head>
 <body>
-<div class="wrap">
-  <!-- 1열: 캘린더 -->
-  <div class="card cal-card">
-    <div class="cal-header">
-      <div class="month-title" id="monthTitle">November</div>
-    </div>
-    <div class="weekdays">
-      <span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span class="wknd">S</span><span class="wknd">S</span>
-    </div>
-    <div class="days" id="daysGrid"></div>
-    <div class="cal-footer">
-      <span class="reset-label" id="resetTimer" title="매주 수요일 06:00 주간 초기화">D-1</span>
-      <div class="nav-btns">
-        <button class="nav-btn" id="prevBtn" title="이전 달">←</button>
-        <button class="nav-btn" id="refreshBtn" title="오늘 날짜로 복귀 및 새로고침">↻</button>
-        <button class="nav-btn" id="nextBtn" title="다음 달">→</button>
-      </div>
+<div class="widget-shell">
+  <!-- 캘린더 위 별도 태그 칸 (미체크 등록 일정 태그만 표시) -->
+  <div class="card tag-box-card">
+    <div class="tag-box-label">RAID TAGS</div>
+    <div class="raid-tags-bar" id="raidTagsBar">
+      <span class="tag-empty-hint">일정 불러오는 중...</span>
     </div>
   </div>
 
-  <!-- 2열: 레이드 태그 필터 + 일정 목록 ↔ 명단 전환 -->
-  <div class="card right-card">
-    <div class="detail-header">
-      <div class="header-left">
-        <button type="button" class="back-btn" id="backBtn" style="display:none;">← 목록</button>
-        <div class="detail-date" id="rightTitle">-</div>
+  <!-- 메인 고정 높이 카드 (캘린더 ↔ 태그/날짜 일정 목록 ↔ 명단 화면 전환) -->
+  <div class="card main-card">
+    <!-- 뷰 1: 큰 캘린더 -->
+    <div class="cal-view" id="calView">
+      <div class="cal-header">
+        <div class="month-title" id="monthTitle">November</div>
       </div>
-      <div class="count-badge" id="rightBadge">0건</div>
+      <div class="weekdays">
+        <span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span class="wknd">S</span><span class="wknd">S</span>
+      </div>
+      <div class="days" id="daysGrid"></div>
+      <div class="cal-footer">
+        <span class="reset-label" id="resetTimer" title="매주 수요일 06:00 주간 초기화">D-1</span>
+        <div class="nav-btns">
+          <button class="nav-btn" id="prevBtn" title="이전 달">←</button>
+          <button class="nav-btn" id="refreshBtn" title="오늘 날짜로 복귀 및 새로고침">↻</button>
+          <button class="nav-btn" id="nextBtn" title="다음 달">→</button>
+        </div>
+      </div>
     </div>
-    <div class="raid-tags-bar" id="raidTagsBar"></div>
-    <div id="rightContent">
-      <div class="empty-msg">일정을 불러오는 중...</div>
+
+    <!-- 뷰 2: 화면 전환된 일정 목록 / 명단 -->
+    <div class="sub-view" id="subView">
+      <div class="detail-header">
+        <div class="header-left">
+          <button type="button" class="back-btn" id="backBtn">← 달력</button>
+          <div class="detail-date" id="subTitle">-</div>
+        </div>
+        <div class="count-badge" id="subBadge">0건</div>
+      </div>
+      <div class="scroll-area" id="subContent"></div>
     </div>
   </div>
 </div>
@@ -689,8 +767,12 @@
   let current = new Date();
   let todayStr = formatDate(new Date());
   let selectedDate = todayStr;
-  let selectedRaidTag = "전체";
+
+  // viewMode: "calendar" | "tag" | "date" | "roster"
+  let viewMode = "calendar";
+  let selectedRaidTag = null;
   let activeRaidId = null;
+  let returnModeFromRoster = "date";
 
   function formatDate(d) {
     const y = d.getFullYear();
@@ -699,9 +781,13 @@
     return `${y}-${m}-${day}`;
   }
 
+  function isClearedStatus(status) {
+    return status === "🚀출발" || status === "출발" || status === "출발 완료" || status === "완료" || status === "클리어";
+  }
+
   function extractRaidTag(title) {
     const raw = String(title || "").trim();
-    if (!raw) return "기타";
+    if (!raw) return "";
     const bracketMatch = raw.match(/\[([^\]]+)\]/);
     if (bracketMatch && bracketMatch[1].trim()) {
       return bracketMatch[1].trim();
@@ -737,63 +823,55 @@
     try {
       const res = await fetch(API_URL);
       allEvents = await res.json();
+      if (!Array.isArray(allEvents)) allEvents = [];
     } catch (e) {
       allEvents = [];
     }
-    renderRaidTags();
-    renderCalendar();
-    renderRightPanel();
+    syncViews();
+  }
+
+  function getActiveUncheckedTags() {
+    const tagSet = new Set();
+    allEvents.forEach((ev) => {
+      if (isClearedStatus(ev.status)) return;
+      const tag = extractRaidTag(ev.title);
+      if (tag) tagSet.add(tag);
+    });
+    return Array.from(tagSet);
   }
 
   function renderRaidTags() {
     const bar = document.getElementById("raidTagsBar");
     bar.innerHTML = "";
 
-    const tagSet = new Set();
-    allEvents.forEach((ev) => {
-      const tag = extractRaidTag(ev.title);
-      if (tag) tagSet.add(tag);
-    });
+    const activeTags = getActiveUncheckedTags();
 
-    const tags = ["전체", ...Array.from(tagSet)];
-    if (selectedRaidTag !== "전체" && !tagSet.has(selectedRaidTag)) {
-      selectedRaidTag = "전체";
+    if (viewMode === "tag" && selectedRaidTag && !activeTags.includes(selectedRaidTag)) {
+      selectedRaidTag = null;
+      viewMode = "calendar";
     }
 
-    tags.forEach((tag) => {
+    if (activeTags.length === 0) {
+      const hint = document.createElement("span");
+      hint.className = "tag-empty-hint";
+      hint.textContent = "남은 미체크 일정 태그가 없어요";
+      bar.appendChild(hint);
+      return;
+    }
+
+    activeTags.forEach((tag) => {
       const btn = document.createElement("button");
       btn.type = "button";
-      btn.className = `raid-chip${selectedRaidTag === tag ? " active" : ""}`;
+      const isSelected = viewMode === "tag" && selectedRaidTag === tag;
+      btn.className = `raid-chip${isSelected ? " active" : ""}`;
       btn.textContent = tag;
       btn.onclick = () => {
         selectedRaidTag = tag;
         activeRaidId = null;
-
-        if (tag !== "전체") {
-          const matching = allEvents.filter((e) => extractRaidTag(e.title) === tag);
-          if (matching.length > 0 && !matching.some((e) => e.date === selectedDate)) {
-            const upcoming = matching.find((e) => e.date >= todayStr) || matching[0];
-            selectedDate = upcoming.date;
-            const [y, m] = upcoming.date.split("-").map(Number);
-            current = new Date(y, m - 1, 1);
-          }
-        }
-
-        renderRaidTags();
-        renderCalendar();
-        renderRightPanel();
+        viewMode = "tag";
+        syncViews();
       };
       bar.appendChild(btn);
-    });
-  }
-
-  function getFilteredEvents() {
-    return allEvents.filter((e) => {
-      const tagMatch = selectedRaidTag === "전체" || extractRaidTag(e.title) === selectedRaidTag;
-      if (selectedRaidTag !== "전체") {
-        return tagMatch;
-      }
-      return e.date === selectedDate;
     });
   }
 
@@ -810,10 +888,7 @@
     const daysInMonth = new Date(year, month + 1, 0).getDate();
     const prevMonthDays = new Date(year, month, 0).getDate();
 
-    const activePool = selectedRaidTag === "전체"
-      ? allEvents
-      : allEvents.filter((e) => extractRaidTag(e.title) === selectedRaidTag);
-    const eventDates = new Set(activePool.map((e) => e.date));
+    const eventDates = new Set(allEvents.map((e) => e.date));
 
     for (let i = startOffset - 1; i >= 0; i--) {
       const wrap = document.createElement("div");
@@ -851,9 +926,10 @@
 
       wrap.onclick = () => {
         selectedDate = dateStr;
+        selectedRaidTag = null;
         activeRaidId = null;
-        renderCalendar();
-        renderRightPanel();
+        viewMode = "date";
+        syncViews();
       };
       grid.appendChild(wrap);
     }
@@ -872,10 +948,6 @@
       wrap.appendChild(dot);
       grid.appendChild(wrap);
     }
-  }
-
-  function isClearedStatus(status) {
-    return status === "🚀출발" || status === "출발" || status === "출발 완료" || status === "완료" || status === "클리어";
   }
 
   function getCardBgClass(diff) {
@@ -963,23 +1035,35 @@
     return groups;
   }
 
-  function renderRightPanel() {
+  function renderSubView() {
+    const calView = document.getElementById("calView");
+    const subView = document.getElementById("subView");
     const backBtn = document.getElementById("backBtn");
-    const titleEl = document.getElementById("rightTitle");
-    const badgeEl = document.getElementById("rightBadge");
-    const contentEl = document.getElementById("rightContent");
+    const titleEl = document.getElementById("subTitle");
+    const badgeEl = document.getElementById("subBadge");
+    const contentEl = document.getElementById("subContent");
 
-    const visibleEvents = getFilteredEvents();
-    const activeEv = activeRaidId ? allEvents.find((e) => e.pageId === activeRaidId) : null;
+    if (viewMode === "calendar") {
+      calView.classList.remove("hidden");
+      subView.classList.remove("active");
+      return;
+    }
 
-    if (activeEv) {
-      backBtn.style.display = "inline-flex";
-      titleEl.textContent = "명단";
+    calView.classList.add("hidden");
+    subView.classList.add("active");
+    contentEl.innerHTML = "";
+
+    if (viewMode === "roster") {
+      const activeEv = allEvents.find((e) => e.pageId === activeRaidId);
+      if (!activeEv) {
+        viewMode = returnModeFromRoster;
+        renderSubView();
+        return;
+      }
+
+      backBtn.textContent = "← 뒤로";
+      titleEl.textContent = activeEv.title;
       titleEl.title = activeEv.title;
-      contentEl.innerHTML = "";
-
-      const bodyEl = document.createElement("div");
-      bodyEl.className = "member-body";
 
       const groups = parseParticipantGroups(activeEv.members);
       const totalCount = groups ? (groups.dealer.length + groups.supporter.length) : 0;
@@ -989,7 +1073,7 @@
         const emptyEl = document.createElement("div");
         emptyEl.className = "empty-apply";
         emptyEl.textContent = "신청없음";
-        bodyEl.appendChild(emptyEl);
+        contentEl.appendChild(emptyEl);
       } else {
         const grid = document.createElement("div");
         grid.className = "roles-grid";
@@ -1052,45 +1136,53 @@
 
         grid.appendChild(buildColumn("dealer", "⚔️ 딜러"));
         grid.appendChild(buildColumn("supporter", "💚 서포터"));
-        bodyEl.appendChild(grid);
+        contentEl.appendChild(grid);
       }
 
       if ((activeEv.memo || "").trim()) {
         const gMemo = document.createElement("div");
         gMemo.className = "general-memo";
         gMemo.textContent = activeEv.memo.trim();
-        bodyEl.appendChild(gMemo);
+        contentEl.appendChild(gMemo);
       }
-
-      contentEl.appendChild(bodyEl);
       return;
     }
 
-    backBtn.style.display = "none";
-    titleEl.textContent = selectedRaidTag === "전체" ? selectedDate : `${selectedRaidTag}`;
-    titleEl.title = selectedRaidTag === "전체" ? "" : `${selectedRaidTag} 전체 일정`;
-    badgeEl.textContent = `${visibleEvents.length}건`;
+    backBtn.textContent = "← 달력";
+    let listEvents = [];
+    if (viewMode === "tag") {
+      titleEl.textContent = `# ${selectedRaidTag}`;
+      titleEl.title = selectedRaidTag;
+      listEvents = allEvents.filter(
+        (e) => !isClearedStatus(e.status) && extractRaidTag(e.title) === selectedRaidTag
+      );
+    } else {
+      titleEl.textContent = selectedDate;
+      titleEl.title = selectedDate;
+      listEvents = allEvents.filter((e) => e.date === selectedDate);
+    }
 
-    if (visibleEvents.length === 0) {
+    badgeEl.textContent = `${listEvents.length}건`;
+
+    if (listEvents.length === 0) {
       contentEl.innerHTML = `<div class="empty-msg">${
-        selectedRaidTag === "전체"
-          ? "선택한 날짜에 일정이 없어요"
-          : `'${selectedRaidTag}' 레이드 일정이 없어요`
+        viewMode === "tag"
+          ? `'${selectedRaidTag}' 미체크 일정이 없어요`
+          : "선택한 날짜에 일정이 없어요"
       }</div>`;
       return;
     }
 
-    const listEl = document.createElement("div");
-    listEl.className = "event-list";
-
-    visibleEvents.forEach((ev) => {
+    listEvents.forEach((ev) => {
       const cleared = isClearedStatus(ev.status);
       const card = document.createElement("div");
       card.className = `ev-item ${getCardBgClass(ev.difficulty)}${cleared ? " cleared" : ""}`;
 
       card.onclick = () => {
+        returnModeFromRoster = viewMode;
         activeRaidId = ev.pageId;
-        renderRightPanel();
+        viewMode = "roster";
+        renderSubView();
       };
 
       const top = document.createElement("div");
@@ -1113,7 +1205,7 @@
       const rightBox = document.createElement("div");
       rightBox.className = "ev-right";
 
-      if (selectedRaidTag !== "전체" && ev.date) {
+      if (viewMode === "tag" && ev.date) {
         const dateBadge = document.createElement("span");
         dateBadge.className = "ev-date-mini";
         dateBadge.textContent = ev.date.slice(5);
@@ -1136,8 +1228,18 @@
         e.stopPropagation();
         const nextCleared = !isClearedStatus(ev.status);
         ev.status = nextCleared ? "🚀출발" : "출발 전";
-        card.classList.toggle("cleared", nextCleared);
-        checkBtn.classList.toggle("checked", nextCleared);
+
+        if (nextCleared && viewMode === "tag") {
+          const remaining = allEvents.filter(
+            (item) => !isClearedStatus(item.status) && extractRaidTag(item.title) === selectedRaidTag
+          );
+          if (remaining.length === 0) {
+            selectedRaidTag = null;
+            viewMode = "calendar";
+          }
+        }
+
+        syncViews();
 
         try {
           await fetch(API_URL, {
@@ -1187,30 +1289,47 @@
       tags.appendChild(sel);
       card.appendChild(tags);
 
-      listEl.appendChild(card);
+      contentEl.appendChild(card);
     });
+  }
 
-    contentEl.innerHTML = "";
-    contentEl.appendChild(listEl);
+  function syncViews() {
+    renderRaidTags();
+    renderCalendar();
+    renderSubView();
   }
 
   document.getElementById("backBtn").onclick = () => {
-    activeRaidId = null;
-    renderRightPanel();
+    if (viewMode === "roster") {
+      activeRaidId = null;
+      viewMode = returnModeFromRoster;
+    } else {
+      selectedRaidTag = null;
+      activeRaidId = null;
+      viewMode = "calendar";
+    }
+    syncViews();
   };
-  document.getElementById("prevBtn").onclick = () => { current.setMonth(current.getMonth() - 1); renderCalendar(); };
-  document.getElementById("nextBtn").onclick = () => { current.setMonth(current.getMonth() + 1); renderCalendar(); };
+
+  document.getElementById("prevBtn").onclick = () => {
+    current.setMonth(current.getMonth() - 1);
+    renderCalendar();
+  };
+
+  document.getElementById("nextBtn").onclick = () => {
+    current.setMonth(current.getMonth() + 1);
+    renderCalendar();
+  };
 
   document.getElementById("refreshBtn").onclick = () => {
     const now = new Date();
     current = new Date(now.getFullYear(), now.getMonth(), 1);
     todayStr = formatDate(now);
     selectedDate = todayStr;
-    selectedRaidTag = "전체";
+    selectedRaidTag = null;
     activeRaidId = null;
-    renderRaidTags();
-    renderCalendar();
-    renderRightPanel();
+    viewMode = "calendar";
+    syncViews();
     loadEvents();
   };
 
