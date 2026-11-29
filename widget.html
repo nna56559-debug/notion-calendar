@@ -1,1586 +1,1616 @@
-<!DOCTYPE html>
-<html lang="ko">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<style>
-  @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
-  * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-  html, body {
-    font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif;
-    background: transparent;
-    width: 100%;
-    overflow-x: hidden;
-  }
-  body {
-    display: flex;
-    justify-content: center;
-    align-items: flex-start;
-    padding: 6px;
-  }
-
-  :root {
-    --page-bg: transparent;
-    --card-bg: #FFFFFF;
-    --card-border: #F9E5E9;
-    --card-shadow: 0 4px 18px rgba(244, 182, 198, 0.12);
-    --month-fg: #AED9EB;
-    --wk-fg: #AED9EB;
-    --wknd-fg: #E5A5B4;
-    --sel-bg: #FDF0F4;
-    --sel-outline: #F49BB8;
-    --day-fg: #4A4442;
-    --day-hover-bg: #FCEEF2;
-    --muted-fg: #B5AEAB;
-    --weekend-fg: #B85C6A;
-    --sel-day-fg: #D96B8A;
-    --dot-fg: #9ED5EB;
-    --reset-fg: #B5ABA8;
-    --nav-fg: #AED9EB;
-    --nav-hover-bg: #FCEEF2;
-    --nav-hover-fg: #E58FA7;
-    --detail-date-fg: #7CBCD9;
-    --count-bg: #FFF0F3;
-    --count-border: #F8DCE1;
-    --count-fg: #E07A8E;
-    --back-bg: #FFF5F7;
-    --back-border: #F6DCE2;
-    --back-fg: #D96B8A;
-
-    /* 난이도 공통 팔레트 (태그 / 카드 / 말풍선 라인) */
-    --lv-purple-bg: #EAE2FA;
-    --lv-purple-border: #D5C6F5;
-    --lv-purple-fg: #684E94;
-
-    --lv-yellow-bg: #FAF0CC;
-    --lv-yellow-border: #EFE0A6;
-    --lv-yellow-fg: #7D6A3B;
-
-    --lv-pink-bg: #FADCE2;
-    --lv-pink-border: #F3C2CD;
-    --lv-pink-fg: #8C4A4A;
-
-    --chip-bg: #FDF7F9;
-    --chip-border: #F3DCE2;
-    --chip-fg: #7B6F72;
-    --chip-active-bg: #F6B4CA;
-    --chip-active-border: #F6B4CA;
-    --chip-active-fg: #FFFFFF;
-
-    --tooltip-bg: #FFFFFF;
-    --tooltip-ring: #F8E3E9;
-    --tooltip-fg: #3D363A;
-
-    --scroll-thumb: #F5D5DE;
-    --empty-fg: #B8AFA9;
-    --ev-bg: #FFFFFF;
-    --ev-border: #EFECEB;
-    --ev-purple-bg: #F3EFFB;
-    --ev-yellow-bg: #FBF5DD;
-    --ev-pink-bg: #FBECEB;
-    --ev-title-fg: #3D3836;
-    --arrow-fg: #B8AFA9;
-    --time-bg: #FFFFFF;
-    --time-fg: #7C7470;
-    --chk-bg: #FFFFFF;
-    --chk-border: #E5A4B8;
-
-    --prof-bg: #F4DFCC;
-    --prof-fg: #875A36;
-    --prof-bansuk-bg: #D1E6F9;
-    --prof-bansuk-fg: #366494;
-    --prof-clgyeong-bg: #D5E8DC;
-    --prof-clgyeong-fg: #3A6B4C;
-    --prof-try-bg: #E5E4E2;
-    --prof-try-fg: #6B6866;
-
-    --dealer-bg: #FADCE2;
-    --dealer-fg: #B8526A;
-    --supp-bg: #D5F2E1;
-    --supp-fg: #337D54;
-    --p-card-bg: #FDFBFC;
-    --p-card-border: #F5E6EA;
-    --p-friend-bg: #E8F1F8;
-    --p-friend-fg: #6B8BA4;
-    --p-spec-fg: #7C7572;
-    --p-memo-bg: #F9EFE2;
-    --p-memo-fg: #8A6A46;
-    --col-empty-bg: #FDF9FA;
-    --col-empty-border: #F2DCE2;
-    --empty-apply-bg: #FDF8F9;
-    --empty-apply-border: #F3D9E0;
-    --empty-apply-fg: #9E9390;
-    --gmemo-bg: #FDF8F9;
-    --gmemo-border: #F5E6EA;
-    --gmemo-fg: #6B625F;
-  }
-
-  @media (prefers-color-scheme: dark) {
-    :root:not([data-theme="light"]) {
-      --page-bg: #191919;
-      --card-bg: #1B1A20;
-      --card-border: #383342;
-      --card-shadow: 0 6px 20px rgba(0, 0, 0, 0.42);
-      --month-fg: #9BD0F0;
-      --wk-fg: #9BD0F0;
-      --wknd-fg: #F5A3BC;
-      --sel-bg: #2E2028;
-      --sel-outline: #F28BA8;
-      --day-fg: #EFEAF0;
-      --day-hover-bg: #2A2229;
-      --muted-fg: #7C7582;
-      --weekend-fg: #F29BB5;
-      --sel-day-fg: #F5A3BC;
-      --dot-fg: #9BD0F0;
-      --reset-fg: #9E95A4;
-      --nav-fg: #9BD0F0;
-      --nav-hover-bg: #2A2229;
-      --nav-hover-fg: #F5A3BC;
-      --detail-date-fg: #9BD0F0;
-      --count-bg: #36222B;
-      --count-border: #573644;
-      --count-fg: #F5A3BC;
-      --back-bg: #2E2028;
-      --back-border: #4D3340;
-      --back-fg: #F5A3BC;
-
-      --lv-purple-bg: #3A3154;
-      --lv-purple-border: #56487D;
-      --lv-purple-fg: #D5C6FA;
-
-      --lv-yellow-bg: #453B22;
-      --lv-yellow-border: #695830;
-      --lv-yellow-fg: #F0D486;
-
-      --lv-pink-bg: #4A2832;
-      --lv-pink-border: #6E3B4A;
-      --lv-pink-fg: #F7B0BE;
-
-      --chip-bg: #25222E;
-      --chip-border: #3F384D;
-      --chip-fg: #D5CFE0;
-      --chip-active-bg: #D96B8A;
-      --chip-active-border: #D96B8A;
-      --chip-active-fg: #FFFFFF;
-
-      --tooltip-bg: #FFFFFF;
-      --tooltip-ring: #383342;
-      --tooltip-fg: #2B2629;
-
-      --scroll-thumb: #4B3846;
-      --empty-fg: #878296;
-      --ev-bg: #24232B;
-      --ev-border: #3A3646;
-      --ev-purple-bg: #282338;
-      --ev-yellow-bg: #332D1E;
-      --ev-pink-bg: #332229;
-      --ev-title-fg: #F4F2F8;
-      --arrow-fg: #9A95A8;
-      --time-bg: #1B1A20;
-      --time-fg: #D5CFE0;
-      --chk-bg: #2A232B;
-      --chk-border: #784D5C;
-
-      --prof-bg: #382A1E;
-      --prof-fg: #F2C08A;
-      --prof-bansuk-bg: #1E3142;
-      --prof-bansuk-fg: #9BD0F0;
-      --prof-clgyeong-bg: #1D352B;
-      --prof-clgyeong-fg: #8EE0B5;
-      --prof-try-bg: #312F3A;
-      --prof-try-fg: #C5C0D2;
-
-      --dealer-bg: #3B222B;
-      --dealer-fg: #F5A3BC;
-      --supp-bg: #1C352B;
-      --supp-fg: #8EE0B5;
-      --p-card-bg: #24232B;
-      --p-card-border: #3A3646;
-      --p-friend-bg: #1E3142;
-      --p-friend-fg: #9BD0F0;
-      --p-spec-fg: #B8B2C6;
-      --p-memo-bg: #352D20;
-      --p-memo-fg: #F2C46D;
-      --col-empty-bg: #222128;
-      --col-empty-border: #383342;
-      --empty-apply-bg: #222128;
-      --empty-apply-border: #383342;
-      --empty-apply-fg: #9A95A8;
-      --gmemo-bg: #24232B;
-      --gmemo-border: #3A3646;
-      --gmemo-fg: #D5CFE0;
-    }
-  }
-
-  :root[data-theme="dark"] {
-    --page-bg: #191919;
-    --card-bg: #1B1A20;
-    --card-border: #383342;
-    --card-shadow: 0 6px 20px rgba(0, 0, 0, 0.42);
-    --month-fg: #9BD0F0;
-    --wk-fg: #9BD0F0;
-    --wknd-fg: #F5A3BC;
-    --sel-bg: #2E2028;
-    --sel-outline: #F28BA8;
-    --day-fg: #EFEAF0;
-    --day-hover-bg: #2A2229;
-    --muted-fg: #7C7582;
-    --weekend-fg: #F29BB5;
-    --sel-day-fg: #F5A3BC;
-    --dot-fg: #9BD0F0;
-    --reset-fg: #9E95A4;
-    --nav-fg: #9BD0F0;
-    --nav-hover-bg: #2A2229;
-    --nav-hover-fg: #F5A3BC;
-    --detail-date-fg: #9BD0F0;
-    --count-bg: #36222B;
-    --count-border: #573644;
-    --count-fg: #F5A3BC;
-    --back-bg: #2E2028;
-    --back-border: #4D3340;
-    --back-fg: #F5A3BC;
-
-    --lv-purple-bg: #3A3154;
-    --lv-purple-border: #56487D;
-    --lv-purple-fg: #D5C6FA;
-
-    --lv-yellow-bg: #453B22;
-    --lv-yellow-border: #695830;
-    --lv-yellow-fg: #F0D486;
-
-    --lv-pink-bg: #4A2832;
-    --lv-pink-border: #6E3B4A;
-    --lv-pink-fg: #F7B0BE;
-
-    --chip-bg: #25222E;
-    --chip-border: #3F384D;
-    --chip-fg: #D5CFE0;
-    --chip-active-bg: #D96B8A;
-    --chip-active-border: #D96B8A;
-    --chip-active-fg: #FFFFFF;
-
-    --tooltip-bg: #FFFFFF;
-    --tooltip-ring: #383342;
-    --tooltip-fg: #2B2629;
-
-    --scroll-thumb: #4B3846;
-    --empty-fg: #878296;
-    --ev-bg: #24232B;
-    --ev-border: #3A3646;
-    --ev-purple-bg: #282338;
-    --ev-yellow-bg: #332D1E;
-    --ev-pink-bg: #332229;
-    --ev-title-fg: #F4F2F8;
-    --arrow-fg: #9A95A8;
-    --time-bg: #1B1A20;
-    --time-fg: #D5CFE0;
-    --chk-bg: #2A232B;
-    --chk-border: #784D5C;
-
-    --prof-bg: #382A1E;
-    --prof-fg: #F2C08A;
-    --prof-bansuk-bg: #1E3142;
-    --prof-bansuk-fg: #9BD0F0;
-    --prof-clgyeong-bg: #1D352B;
-    --prof-clgyeong-fg: #8EE0B5;
-    --prof-try-bg: #312F3A;
-    --prof-try-fg: #C5C0D2;
-
-    --dealer-bg: #3B222B;
-    --dealer-fg: #F5A3BC;
-    --supp-bg: #1C352B;
-    --supp-fg: #8EE0B5;
-    --p-card-bg: #24232B;
-    --p-card-border: #3A3646;
-    --p-friend-bg: #1E3142;
-    --p-friend-fg: #9BD0F0;
-    --p-spec-fg: #B8B2C6;
-    --p-memo-bg: #352D20;
-    --p-memo-fg: #F2C46D;
-    --col-empty-bg: #222128;
-    --col-empty-border: #383342;
-    --empty-apply-bg: #222128;
-    --empty-apply-border: #383342;
-    --empty-apply-fg: #9A95A8;
-    --gmemo-bg: #24232B;
-    --gmemo-border: #3A3646;
-    --gmemo-fg: #D5CFE0;
-  }
-
-  html, body {
-    background: var(--page-bg);
-  }
-
-  .widget-shell {
-    width: 100%;
-    max-width: 520px;
-    height: 605px;
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    overflow: hidden;
-  }
-
-  .card {
-    background: var(--card-bg);
-    border: 1.5px solid var(--card-border);
-    border-radius: 22px;
-    box-shadow: var(--card-shadow);
-  }
-
-  /* 1. 캘린더 위 깔끔한 태그 박스 (헤더 문구 제거) */
-  .tag-box-card {
-    padding: 11px 14px;
-    flex-shrink: 0;
-  }
-
-  .raid-tags-bar {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 6px;
-    max-height: 58px;
-    overflow-y: auto;
-    padding-right: 2px;
-  }
-  .raid-tags-bar::-webkit-scrollbar { width: 3px; }
-  .raid-tags-bar::-webkit-scrollbar-thumb { background: var(--scroll-thumb); border-radius: 99px; }
-
-  .raid-chip {
-    border: 1px solid var(--chip-border);
-    background: var(--chip-bg);
-    color: var(--chip-fg);
-    font-family: inherit;
-    font-size: 10.5px;
-    font-weight: 700;
-    padding: 3.5px 10px;
-    border-radius: 999px;
-    cursor: pointer;
-    transition: all 0.14s ease;
-    line-height: 1.2;
-  }
-  .raid-chip:hover {
-    transform: translateY(-1px);
-    filter: brightness(0.97);
-  }
-  .raid-chip.lv-purple {
-    background: var(--lv-purple-bg);
-    border-color: var(--lv-purple-border);
-    color: var(--lv-purple-fg);
-  }
-  .raid-chip.lv-yellow {
-    background: var(--lv-yellow-bg);
-    border-color: var(--lv-yellow-border);
-    color: var(--lv-yellow-fg);
-  }
-  .raid-chip.lv-pink {
-    background: var(--lv-pink-bg);
-    border-color: var(--lv-pink-border);
-    color: var(--lv-pink-fg);
-  }
-  .raid-chip.active {
-    background: var(--chip-active-bg);
-    border-color: var(--chip-active-border);
-    color: var(--chip-active-fg);
-    font-weight: 800;
-    box-shadow: 0 2px 8px rgba(246, 180, 202, 0.45);
-  }
-  .tag-empty-hint {
-    font-size: 10.5px;
-    color: var(--empty-fg);
-    padding: 1px 0;
-  }
-
-  /* 2. 메인 카드 */
-  .main-card {
-    flex: 1 1 0;
-    min-height: 0;
-    padding: 16px 20px 14px;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-  }
-
-  .cal-view {
-    display: flex;
-    flex-direction: column;
-    height: 100%;
-    min-height: 0;
-  }
-
-  .cal-header {
-    text-align: center;
-    margin-bottom: 10px;
-    flex-shrink: 0;
-  }
-  .month-title {
-    font-size: 21px;
-    font-weight: 800;
-    color: var(--month-fg);
-    letter-spacing: -0.3px;
-  }
-
-  .weekdays {
-    display: grid;
-    grid-template-columns: repeat(7, 1fr);
-    text-align: center;
-    margin-bottom: 8px;
-    flex-shrink: 0;
-  }
-  .weekdays span {
-    font-size: 12px;
-    font-weight: 800;
-    color: var(--wk-fg);
-  }
-  .weekdays span.wknd { color: var(--wknd-fg); }
-
-  .days {
-    flex: 1 1 0;
-    min-height: 0;
-    display: grid;
-    grid-template-columns: repeat(7, 1fr);
-    grid-auto-rows: 1fr;
-    gap: 5px 6px;
-    text-align: center;
-    place-items: center;
-  }
-
-  .day-wrap {
-    width: 100%;
-    height: 100%;
-    max-width: 56px;
-    max-height: 46px;
-    position: relative;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    border-radius: 12px;
-    cursor: pointer;
-    transition: all 0.14s ease;
-  }
-  .day-wrap.selected {
-    background: var(--sel-bg);
-    outline: 2px solid var(--sel-outline);
-    outline-offset: 0px;
-  }
-
-  .day {
-    width: 31px;
-    height: 27px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 13px;
-    font-weight: 700;
-    color: var(--day-fg);
-    border-radius: 9px;
-    transition: all 0.14s ease;
-  }
-  .day-wrap:hover .day { background: var(--day-hover-bg); }
-  .day.muted { color: var(--muted-fg); font-weight: 500; }
-  .day.weekend { color: var(--weekend-fg); }
-
-  .day.has-event { background: #F6B4CA !important; color: #FFFFFF !important; font-weight: 800; }
-  .day.today {
-    background: #B0DFEF !important;
-    color: #FFFFFF !important;
-    font-weight: 800;
-  }
-
-  .day-wrap.selected .day:not(.has-event):not(.today) {
-    background: transparent;
-    color: var(--sel-day-fg);
-    font-weight: 800;
-  }
-
-  .dot {
-    width: 4px;
-    height: 4px;
-    border-radius: 50%;
-    background: var(--dot-fg);
-    margin-top: 2px;
-    flex-shrink: 0;
-  }
-  .dot.empty { background: transparent; }
-
-  /* 호버 말풍선: 흰색 배경 + 외곽선 + 난이도별 라인 색깔 */
-  .hover-tooltip {
-    position: fixed;
-    z-index: 9999;
-    pointer-events: none;
-    background: var(--tooltip-bg);
-    color: var(--tooltip-fg);
-    border: 2px solid var(--tooltip-ring);
-    font-size: 11.5px;
-    font-weight: 800;
-    line-height: 1.35;
-    padding: 8px 10px;
-    border-radius: 16px;
-    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.14);
-    max-width: 300px;
-    white-space: normal;
-    word-break: keep-all;
-    text-align: center;
-    opacity: 0;
-    transform: translate(-50%, -100%) translateY(4px);
-    transition: opacity 0.14s ease, transform 0.14s ease;
-  }
-  .hover-tooltip.visible {
-    opacity: 1;
-    transform: translate(-50%, -100%) translateY(-4px);
-  }
-  .tooltip-line {
-    padding: 4px 10px;
-    border-radius: 10px;
-    background: #F9F5F7;
-    color: var(--tooltip-fg);
-  }
-  .tooltip-line.lv-purple { background: var(--lv-purple-bg); color: var(--lv-purple-fg); }
-  .tooltip-line.lv-yellow { background: var(--lv-yellow-bg); color: var(--lv-yellow-fg); }
-  .tooltip-line.lv-pink { background: var(--lv-pink-bg); color: var(--lv-pink-fg); }
-  .tooltip-line + .tooltip-line {
-    margin-top: 4px;
-  }
-
-  .cal-footer {
-    position: relative;
-    display: flex;
-    align-items: center;
-    justify-content: flex-end;
-    height: 22px;
-    margin-top: 8px;
-    padding: 0 4px;
-    flex-shrink: 0;
-  }
-  .reset-label {
-    position: absolute;
-    left: 50%;
-    transform: translateX(-50%);
-    font-size: 10.5px;
-    font-weight: 700;
-    color: var(--reset-fg);
-    letter-spacing: 0.4px;
-    white-space: nowrap;
-  }
-  .nav-btns { display: flex; align-items: center; gap: 8px; position: relative; z-index: 1; }
-  .nav-btn {
-    border: none;
-    background: transparent;
-    color: var(--nav-fg);
-    font-size: 14px;
-    font-weight: 700;
-    width: 22px;
-    height: 22px;
-    border-radius: 6px;
-    cursor: pointer;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-  }
-  .nav-btn:hover { background: var(--nav-hover-bg); color: var(--nav-hover-fg); }
-
-  /* 화면 전환 뷰 */
-  .sub-view {
-    display: none;
-    flex-direction: column;
-    height: 100%;
-    min-height: 0;
-  }
-  .sub-view.active {
-    display: flex;
-  }
-  .cal-view.hidden {
-    display: none;
-  }
-
-  .detail-header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    margin-bottom: 10px;
-    padding: 0 2px;
-    gap: 8px;
-    flex-shrink: 0;
-  }
-  .header-left { display: flex; align-items: center; gap: 8px; min-width: 0; flex: 1; }
-  .detail-date {
-    font-size: 13.5px;
-    font-weight: 800;
-    color: var(--detail-date-fg);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-  }
-  .count-badge {
-    font-size: 10.5px;
-    font-weight: 700;
-    color: var(--count-fg);
-    background: var(--count-bg);
-    padding: 2px 9px;
-    border-radius: 999px;
-    border: 1px solid var(--count-border);
-    flex-shrink: 0;
-  }
-
-  .back-btn {
-    border: 1px solid var(--back-border);
-    background: var(--back-bg);
-    color: var(--back-fg);
-    font-family: inherit;
-    font-size: 10.5px;
-    font-weight: 800;
-    padding: 3px 10px;
-    border-radius: 8px;
-    cursor: pointer;
-    flex-shrink: 0;
-    transition: all 0.15s ease;
-  }
-  .back-btn:hover { background: #F6B4CA; color: #FFFFFF; border-color: #F6B4CA; }
-
-  .scroll-area {
-    flex: 1 1 0;
-    min-height: 0;
-    overflow-y: auto;
-    padding-right: 4px;
-    display: flex;
-    flex-direction: column;
-    gap: 8px;
-  }
-  .scroll-area::-webkit-scrollbar { width: 4px; }
-  .scroll-area::-webkit-scrollbar-track { background: transparent; }
-  .scroll-area::-webkit-scrollbar-thumb { background: var(--scroll-thumb); border-radius: 99px; }
-
-  .empty-msg {
-    flex: 1;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    font-size: 12px;
-    color: var(--empty-fg);
-    text-align: center;
-    padding: 20px 0;
-  }
-
-  .ev-item {
-    background: var(--ev-bg);
-    border: 1.5px solid var(--ev-border);
-    border-radius: 15px;
-    padding: 11px 14px;
-    cursor: pointer;
-    transition: all 0.15s ease;
-    flex-shrink: 0;
-  }
-  .ev-item:hover {
-    border-color: #F49BB8;
-    transform: translateY(-1px);
-  }
-  .ev-item.bg-purple { background: var(--ev-purple-bg); border-color: var(--lv-purple-border); }
-  .ev-item.bg-yellow { background: var(--ev-yellow-bg); border-color: var(--lv-yellow-border); }
-  .ev-item.bg-pink { background: var(--ev-pink-bg); border-color: var(--lv-pink-border); }
-  .ev-item.cleared { opacity: 0.45; }
-
-  .ev-meta-top {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-    margin-bottom: 6px;
-  }
-  .ev-date-badge {
-    font-size: 10.5px;
-    font-weight: 800;
-    color: var(--detail-date-fg);
-    background: var(--time-bg);
-    padding: 2px 8px;
-    border-radius: 999px;
-  }
-  .ev-time-badge {
-    font-size: 10.5px;
-    font-weight: 700;
-    color: var(--time-fg);
-    background: var(--time-bg);
-    padding: 2px 8px;
-    border-radius: 999px;
-  }
-
-  .ev-main-row {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    margin-bottom: 8px;
-  }
-  .ev-title-area { display: flex; align-items: center; gap: 5px; flex: 1; min-width: 0; }
-  .ev-title { font-size: 13px; font-weight: 800; color: var(--ev-title-fg); line-height: 1.3; word-break: keep-all; }
-  .arrow-hint { font-size: 12.5px; font-weight: 800; color: var(--arrow-fg); }
-  .ev-item:hover .arrow-hint { color: #E57A9B; }
-
-  .clear-check {
-    width: 18px; height: 18px; border-radius: 5px;
-    border: 1.5px solid var(--chk-border); background: var(--chk-bg);
-    display: flex; align-items: center; justify-content: center;
-    cursor: pointer; transition: all 0.15s ease; flex-shrink: 0;
-  }
-  .clear-check:hover { border-color: #D96B8A; }
-  .clear-check.checked { background: #F6B4CA; border-color: #F6B4CA; }
-  .clear-check svg { width: 11px; height: 11px; stroke: #FFFFFF; stroke-width: 2.8; fill: none; opacity: 0; }
-  .clear-check.checked svg { opacity: 1; }
-
-  .ev-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-  .tag-diff { font-size: 10.5px; font-weight: 700; padding: 3px 9px; border-radius: 7px; background: var(--lv-purple-bg); color: var(--lv-purple-fg); }
-  .tag-diff.normal { background: var(--lv-yellow-bg); color: var(--lv-yellow-fg); }
-  .tag-diff.hard { background: var(--lv-pink-bg); color: var(--lv-pink-fg); }
-
-  .prof-select {
-    font-family: inherit; font-size: 10.5px; font-weight: 700;
-    background: var(--prof-bg); color: var(--prof-fg);
-    border: none; border-radius: 7px; padding: 3px 8px; cursor: pointer; outline: none;
-  }
-  .prof-select.st-bansuk { background: var(--prof-bansuk-bg); color: var(--prof-bansuk-fg); }
-  .prof-select.st-clgyeong { background: var(--prof-clgyeong-bg); color: var(--prof-clgyeong-fg); }
-  .prof-select.st-try { background: var(--prof-try-bg); color: var(--prof-try-fg); }
-
-  .roles-grid {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 9px;
-    align-items: start;
-  }
-  .role-col { display: flex; flex-direction: column; min-width: 0; }
-  .role-badge {
-    display: inline-flex; align-items: center; gap: 4px;
-    align-self: flex-start;
-    font-size: 10px; font-weight: 800;
-    padding: 2.5px 8px; border-radius: 7px; margin-bottom: 6px;
-  }
-  .role-badge.dealer { background: var(--dealer-bg); color: var(--dealer-fg); }
-  .role-badge.supporter { background: var(--supp-bg); color: var(--supp-fg); }
-
-  .p-card {
-    background: var(--p-card-bg);
-    border: 1px solid var(--p-card-border);
-    border-radius: 10px;
-    padding: 6px 8px;
-    margin-bottom: 5px;
-  }
-  .p-card:last-child { margin-bottom: 0; }
-  .p-top { display: flex; align-items: center; justify-content: space-between; gap: 4px; margin-bottom: 1.5px; }
-  .p-name { font-size: 11px; font-weight: 800; color: var(--ev-title-fg); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-  .p-friend { font-size: 8.5px; font-weight: 700; color: var(--p-friend-fg); background: var(--p-friend-bg); padding: 1px 5px; border-radius: 4px; flex-shrink: 0; }
-  .p-spec { font-size: 9.5px; font-weight: 600; color: var(--p-spec-fg); line-height: 1.3; word-break: keep-all; }
-  .p-memo {
-    display: inline-block; margin-top: 3px;
-    font-size: 9px; font-weight: 700; color: var(--p-memo-fg);
-    background: var(--p-memo-bg); padding: 1.5px 6px; border-radius: 5px;
-    line-height: 1.25; word-break: break-all;
-  }
-
-  .col-empty {
-    background: var(--col-empty-bg);
-    border: 1px dashed var(--col-empty-border);
-    border-radius: 10px;
-    padding: 10px 6px;
-    font-size: 10px;
-    font-weight: 600;
-    color: var(--empty-fg);
-    text-align: center;
-  }
-
-  .empty-apply {
-    background: var(--empty-apply-bg);
-    border: 1px dashed var(--empty-apply-border);
-    border-radius: 11px;
-    padding: 16px 10px;
-    font-size: 11px;
-    font-weight: 600;
-    color: var(--empty-apply-fg);
-    text-align: center;
-  }
-  .general-memo {
-    background: var(--gmemo-bg);
-    border: 1px solid var(--gmemo-border);
-    border-radius: 10px;
-    padding: 7px 10px;
-    font-size: 10px;
-    color: var(--gmemo-fg);
-    line-height: 1.35;
-    white-space: pre-wrap;
-    flex-shrink: 0;
-  }
-</style>
-</head>
-<body>
-<div class="widget-shell">
-  <!-- 상단 태그 칸 (미체크 레이드 태그만 표시, 상단 라벨/상태 문구 제거) -->
-  <div class="card tag-box-card">
-    <div class="raid-tags-bar" id="raidTagsBar">
-      <span class="tag-empty-hint">일정 불러오는 중...</span>
-    </div>
-  </div>
-
-  <!-- 메인 고정 카드 -->
-  <div class="card main-card">
-    <!-- 뷰 1: 캘린더 (일요일 시작 영문 요일 S M T W T F S) -->
-    <div class="cal-view" id="calView">
-      <div class="cal-header">
-        <div class="month-title" id="monthTitle">November</div>
-      </div>
-      <div class="weekdays">
-        <span class="wknd">S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span class="wknd">S</span>
-      </div>
-      <div class="days" id="daysGrid"></div>
-      <div class="cal-footer">
-        <span class="reset-label" id="resetTimer" title="매주 수요일 06:00 주간 초기화">D-1</span>
-        <div class="nav-btns">
-          <button class="nav-btn" id="prevBtn" title="이전 달">←</button>
-          <button class="nav-btn" id="refreshBtn" title="오늘 날짜로 복귀 및 새로고침">↻</button>
-          <button class="nav-btn" id="nextBtn" title="다음 달">→</button>
-        </div>
-      </div>
-    </div>
-
-    <!-- 뷰 2: 화면 전환된 일정 목록 / 명단 -->
-    <div class="sub-view" id="subView">
-      <div class="detail-header">
-        <div class="header-left">
-          <button type="button" class="back-btn" id="backBtn">← 달력</button>
-          <div class="detail-date" id="subTitle">-</div>
-        </div>
-        <div class="count-badge" id="subBadge">0건</div>
-      </div>
-      <div class="scroll-area" id="subContent"></div>
-    </div>
-  </div>
-</div>
-
-<!-- 흰색 호버 말풍선 -->
-<div class="hover-tooltip" id="hoverTooltip"></div>
-
-<script>
-  (function applyThemeParam() {
-    const t = new URLSearchParams(location.search).get("theme");
-    if (t === "dark" || t === "light") document.documentElement.setAttribute("data-theme", t);
-  })();
-
-  const API_URL = "https://notion-cal.binhaha329.workers.dev";
-  const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
-  const PROF_OPTIONS = ["숙제", "반숙", "클경", "트라이"];
-
-  let allEvents = [];
-  let current = new Date();
-  let todayStr = formatDate(new Date());
-  let selectedDate = todayStr;
-
-  // viewMode: "calendar" | "tag" | "date" | "roster"
-  let viewMode = "calendar";
-  let selectedRaidTag = null;
-  let activeRaidId = null;
-  let returnModeFromRoster = "date";
-
-  // 페이지별 로컬 변경 잠금
-  const pendingMutations = new Map();
-
-  const tooltipEl = document.getElementById("hoverTooltip");
-
-  function formatDate(d) {
-    const y = d.getFullYear();
-    const m = String(d.getMonth() + 1).padStart(2, "0");
-    const day = String(d.getDate()).padStart(2, "0");
-    return `${y}-${m}-${day}`;
-  }
-
-  function formatShortDate(dateStr) {
-    if (!dateStr) return "";
-    const parts = String(dateStr).split("-");
-    if (parts.length === 3) {
-      const yy = parts[0].slice(-2);
-      const mm = parts[1].padStart(2, "0");
-      const dd = parts[2].padStart(2, "0");
-      return `${yy}.${mm}.${dd}`;
-    }
-    return dateStr;
-  }
-
-  function isClearedStatus(status) {
-    if (typeof status === "boolean") return status;
-    if (typeof status === "number") return status === 1;
-    const s = String(status || "").trim();
-    if (!s || s === "출발 전" || s === "미완료" || s === "false" || s === "0") return false;
-    return (
-      s.includes("출발") ||
-      s.includes("완료") ||
-      s.includes("클리어") ||
-      s.includes("체크") ||
-      s === "true" ||
-      s === "1"
-    );
-  }
-
-  function extractRaidTag(title) {
-    const raw = String(title || "").trim();
-    if (!raw) return "";
-    const bracketMatch = raw.match(/\[([^\]]+)\]/);
-    if (bracketMatch && bracketMatch[1].trim()) {
-      return bracketMatch[1].trim();
-    }
-    const colonSplit = raw.split(":")[0].trim();
-    const cleaned = colonSplit.replace(/\s*(노말|하드|나이트메어|1단계|2단계|3단계).*$/i, "").trim();
-    return cleaned || raw;
-  }
-
-  function detectDifficultyTier(ev) {
-    const combined = `${ev?.difficulty || ""} ${ev?.title || ""}`;
-    if (combined.includes("나이트") || combined.includes("3단계")) return "purple";
-    if (combined.includes("노말") || combined.includes("1단계")) return "yellow";
-    if (combined.includes("하드") || combined.includes("2단계")) return "pink";
-    return "";
-  }
-
-  function getCardBgClass(ev) {
-    const tier = detectDifficultyTier(ev);
-    if (tier === "purple") return "bg-purple";
-    if (tier === "yellow") return "bg-yellow";
-    if (tier === "pink") return "bg-pink";
-    return "";
-  }
-
-  function getDiffClass(ev) {
-    const tier = detectDifficultyTier(ev);
-    if (tier === "yellow") return "normal";
-    if (tier === "pink") return "hard";
-    return "";
-  }
-
-  function getLevelColorClass(ev) {
-    const tier = detectDifficultyTier(ev);
-    if (tier === "purple") return "lv-purple";
-    if (tier === "yellow") return "lv-yellow";
-    if (tier === "pink") return "lv-pink";
-    return "";
-  }
-
-  function updateResetTimer() {
-    const now = new Date();
-    const kstNow = new Date(now.getTime() + (now.getTimezoneOffset() + 540) * 60000);
-    const target = new Date(kstNow);
-    const day = kstNow.getDay();
-    let diffDays = (3 - day + 7) % 7;
-    if (diffDays === 0 && kstNow.getHours() >= 6) diffDays = 7;
-    target.setDate(kstNow.getDate() + diffDays);
-    target.setHours(6, 0, 0, 0);
-
-    const diffMs = target - kstNow;
-    const totalMins = Math.floor(diffMs / 60000);
-    const d = Math.floor(totalMins / 1440);
-    const h = String(Math.floor((totalMins % 1440) / 60)).padStart(2, "0");
-    const m = String(totalMins % 60).padStart(2, "0");
-
-    const el = document.getElementById("resetTimer");
-    el.textContent = d > 0 ? `D-${d} ${h}:${m}` : `${h}:${m}`;
-  }
-  updateResetTimer();
-  setInterval(updateResetTimer, 30000);
-
-  function mergeServerEventsWithPending(serverList) {
-    const now = Date.now();
-    return serverList.map((ev) => {
-      const pending = pendingMutations.get(ev.pageId);
-      if (!pending) return ev;
-      if (now - pending.ts > 10000) {
-        pendingMutations.delete(ev.pageId);
-        return ev;
-      }
-      return {
-        ...ev,
-        ...(pending.status !== undefined ? { status: pending.status } : {}),
-        ...(pending.cleared !== undefined ? { cleared: pending.cleared } : {}),
-        ...(pending.proficiency !== undefined ? { proficiency: pending.proficiency } : {})
-      };
-    });
-  }
-
-  async function loadEvents() {
-    try {
-      const res = await fetch(`${API_URL}?_=${Date.now()}`, { cache: "no-store" });
-      const data = await res.json();
-      if (Array.isArray(data)) {
-        allEvents = mergeServerEventsWithPending(data);
-      }
-    } catch (e) {
-      if (!Array.isArray(allEvents)) allEvents = [];
-    }
-    syncViews();
-  }
-
-  document.addEventListener("visibilitychange", () => {
-    if (document.visibilityState === "visible") {
-      loadEvents();
-    }
-  });
-  setInterval(() => loadEvents(), 15000);
-
-  function escapeHtml(str) {
-    return String(str || "")
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;");
-  }
-
-  function showDateTooltip(wrapEl, dayEvents) {
-    if (!dayEvents || dayEvents.length === 0) {
-      hideDateTooltip();
-      return;
-    }
-
-    tooltipEl.className = "hover-tooltip";
-    tooltipEl.innerHTML = dayEvents
-      .map((ev) => {
-        const lvClass = getLevelColorClass(ev);
-        return `<div class="tooltip-line ${lvClass}">${escapeHtml(ev.title)}</div>`;
-      })
-      .join("");
-
-    const rect = wrapEl.getBoundingClientRect();
-    tooltipEl.style.left = `${rect.left + rect.width / 2}px`;
-    tooltipEl.style.top = `${rect.top}px`;
-    tooltipEl.classList.add("visible");
-  }
-
-  function hideDateTooltip() {
-    tooltipEl.classList.remove("visible");
-  }
-
-  function isEventCleared(ev) {
-    if (ev && typeof ev.cleared === "boolean") return ev.cleared;
-    return isClearedStatus(ev?.status);
-  }
-
-  // 체크되지 않은 일정이 1개 이상 남아 있는 태그만 상단 태그 바에 표시
-  function getActiveUncheckedTags() {
-    const tagMap = new Map();
-    allEvents.forEach((ev) => {
-      if (isEventCleared(ev)) return;
-      const tag = extractRaidTag(ev.title);
-      if (!tag) return;
-      const lvClass = getLevelColorClass(ev);
-      if (!tagMap.has(tag)) {
-        tagMap.set(tag, lvClass);
-      } else if (!tagMap.get(tag) && lvClass) {
-        tagMap.set(tag, lvClass);
-      }
-    });
-    return Array.from(tagMap.entries()).map(([tag, lvClass]) => ({ tag, lvClass }));
-  }
-
-  function renderRaidTags() {
-    const bar = document.getElementById("raidTagsBar");
-    bar.innerHTML = "";
-
-    const activeTags = getActiveUncheckedTags();
-
-    if (activeTags.length === 0) {
-      const hint = document.createElement("span");
-      hint.className = "tag-empty-hint";
-      hint.textContent = "남은 미체크 일정 태그가 없어요";
-      bar.appendChild(hint);
-      return;
-    }
-
-    activeTags.forEach(({ tag, lvClass }) => {
-      const btn = document.createElement("button");
-      btn.type = "button";
-      const isSelected = viewMode === "tag" && selectedRaidTag === tag;
-      btn.className = `raid-chip${lvClass ? ` ${lvClass}` : ""}${isSelected ? " active" : ""}`;
-      btn.textContent = tag;
-      btn.onclick = () => {
-        hideDateTooltip();
-        selectedRaidTag = tag;
-        activeRaidId = null;
-        viewMode = "tag";
-        syncViews();
-      };
-      bar.appendChild(btn);
-    });
-  }
-
-  function renderCalendar() {
-    const year = current.getFullYear();
-    const month = current.getMonth();
-    document.getElementById("monthTitle").textContent = MONTHS[month];
-
-    const grid = document.getElementById("daysGrid");
-    grid.innerHTML = "";
-
-    // 일요일(0) 시작 오프셋
-    const startOffset = new Date(year, month, 1).getDay();
-    const daysInMonth = new Date(year, month + 1, 0).getDate();
-    const prevMonthDays = new Date(year, month, 0).getDate();
-
-    const eventsByDate = new Map();
-    allEvents.forEach((ev) => {
-      if (!ev.date) return;
-      if (!eventsByDate.has(ev.date)) eventsByDate.set(ev.date, []);
-      eventsByDate.get(ev.date).push(ev);
-    });
-
-    for (let i = startOffset - 1; i >= 0; i--) {
-      const wrap = document.createElement("div");
-      wrap.className = "day-wrap";
-      const cell = document.createElement("div");
-      cell.className = "day muted";
-      cell.textContent = prevMonthDays - i;
-      const dot = document.createElement("span");
-      dot.className = "dot empty";
-      wrap.appendChild(cell);
-      wrap.appendChild(dot);
-      grid.appendChild(wrap);
-    }
-
-    for (let d = 1; d <= daysInMonth; d++) {
-      const dateStr = `${year}-${String(month + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
-      const dow = new Date(year, month, d).getDay();
-      const dayEvs = eventsByDate.get(dateStr) || [];
-      const hasEv = dayEvs.length > 0;
-
-      const wrap = document.createElement("div");
-      wrap.className = "day-wrap";
-      if (dateStr === selectedDate) wrap.classList.add("selected");
-
-      const cell = document.createElement("div");
-      cell.className = "day";
-      if (dow === 0 || dow === 6) cell.classList.add("weekend");
-      if (hasEv) cell.classList.add("has-event");
-      if (dateStr === todayStr) cell.classList.add("today");
-      cell.textContent = d;
-
-      const dot = document.createElement("span");
-      dot.className = hasEv ? "dot" : "dot empty";
-
-      wrap.appendChild(cell);
-      wrap.appendChild(dot);
-
-      if (hasEv) {
-        wrap.addEventListener("mouseenter", () => showDateTooltip(wrap, dayEvs));
-        wrap.addEventListener("mouseleave", hideDateTooltip);
-      }
-
-      wrap.onclick = () => {
-        hideDateTooltip();
-        selectedDate = dateStr;
-        selectedRaidTag = null;
-        activeRaidId = null;
-        viewMode = "date";
-        syncViews();
-      };
-      grid.appendChild(wrap);
-    }
-
-    const totalCells = startOffset + daysInMonth;
-    const nextDays = totalCells <= 35 ? (35 - totalCells) : (42 - totalCells);
-    for (let i = 1; i <= nextDays; i++) {
-      const wrap = document.createElement("div");
-      wrap.className = "day-wrap";
-      const cell = document.createElement("div");
-      cell.className = "day muted";
-      cell.textContent = i;
-      const dot = document.createElement("span");
-      dot.className = "dot empty";
-      wrap.appendChild(cell);
-      wrap.appendChild(dot);
-      grid.appendChild(wrap);
-    }
-  }
-
-  function getProfClass(prof) {
-    if (prof === "반숙") return "st-bansuk";
-    if (prof === "클경") return "st-clgyeong";
-    if (prof === "트라이") return "st-try";
-    return "";
-  }
-
-  function parseParticipantGroups(raw) {
-    const text = (raw || "").trim();
-    if (!text) return null;
-
-    const lines = text.split(/\r?\n/).map((s) => s.trim()).filter(Boolean);
-    const groups = { dealer: [], supporter: [] };
-    let currentRole = "dealer";
-    let curPerson = null;
-
-    const flushPerson = () => {
-      if (curPerson) {
-        groups[currentRole].push(curPerson);
-        curPerson = null;
-      }
+// @ts-nocheck
+export default {
+  async fetch(request, env) {
+    const url = new URL(request.url);
+
+    const corsHeaders = {
+      "Access-Control-Allow-Origin": "*",
+      "Access-Control-Allow-Methods": "GET, POST, OPTIONS",
+      "Access-Control-Allow-Headers": "Content-Type",
     };
 
-    for (const line of lines) {
-      if (/^딜러\s*\d*$/.test(line)) {
-        flushPerson();
-        currentRole = "dealer";
-        continue;
-      }
-      if (/^서포터\s*\d*$/.test(line)) {
-        flushPerson();
-        currentRole = "supporter";
-        continue;
-      }
+    const noStoreJsonHeaders = {
+      ...corsHeaders,
+      "Content-Type": "application/json; charset=utf-8",
+      "Cache-Control": "no-store, no-cache, must-revalidate",
+      "Pragma": "no-cache",
+    };
 
-      if (line.startsWith("ㄴ") || line.startsWith("-")) {
-        if (curPerson) {
-          curPerson.memo = line.replace(/^[ㄴ\-]\s*/, "").trim();
-        }
-        continue;
-      }
-
-      if (line.includes("|")) {
-        if (curPerson && !curPerson.spec) {
-          curPerson.spec = line;
-        } else {
-          flushPerson();
-          const parts = line.split("|").map((p) => p.trim());
-          const isFriend = parts[0].includes("(지인)");
-          const cleanHead = parts[0].replace("(지인)", "").trim();
-          const words = cleanHead.split(/\s+/);
-          curPerson = {
-            name: words[0],
-            isFriend,
-            spec: [words.slice(1).join(" "), ...parts.slice(1)].filter(Boolean).join(" | "),
-            memo: ""
-          };
-        }
-        continue;
-      }
-
-      flushPerson();
-      const isFriend = line.includes("(지인)");
-      const name = line.replace("(지인)", "").trim();
-      curPerson = { name, isFriend, spec: "", memo: "" };
-    }
-    flushPerson();
-
-    return groups;
-  }
-
-  function renderSubView() {
-    const calView = document.getElementById("calView");
-    const subView = document.getElementById("subView");
-    const backBtn = document.getElementById("backBtn");
-    const titleEl = document.getElementById("subTitle");
-    const badgeEl = document.getElementById("subBadge");
-    const contentEl = document.getElementById("subContent");
-
-    if (viewMode === "calendar") {
-      calView.classList.remove("hidden");
-      subView.classList.remove("active");
-      return;
+    if (request.method === "OPTIONS") {
+      return new Response(null, { headers: corsHeaders });
     }
 
-    calView.classList.add("hidden");
-    subView.classList.add("active");
-    contentEl.innerHTML = "";
+    const LOSTARK_KEY = "eyJ0eXAiOiJKV1QiLCJhbGciOiJSUzI1NiIsIng1dCI6IktYMk40TkRDSTJ5NTA5NWpjTWk5TllqY2lyZyIsImtpZCI6IktYMk40TkRDSTJ5NTA5NWpjTWk5TllqY2lyZyJ9.eyJpc3MiOiJodHRwczovL2x1ZHkuZ2FtZS5vbnN0b3ZlLmNvbSIsImF1ZCI6Imh0dHBzOi8vbHVkeS5nYW1lLm9uc3RvdmUuY29tL3Jlc291cmNlcyIsImNsaWVudF9pZCI6IjEwMDAwMDAwMDA0MzM3OTgifQ.kgH9rQjhJVXX2L92MjqeUnY0oLtm07QckGrSKiozIKeptB3stNV1MrQc9wIxDcJ9GXxTd_q3BkUT4cjAJCPX4xERBI-pzwzB8y6RCqIy7w4QYIEEicIIp-OM4uqG2IS7FNkpJUgx-3KlCnd44Xf-qM9JLnNkeg8cPD2LvXs3lPRpAcXJt2XxOFkQLW2UCkshYH4pLLPiT2MsNWSvP93LKpS0L6O_XvIbHTlQf8yRAQuKcNxWfOGjBNm0PE35IE7DOilDC3ALF8UBiMwNM4ahgObgZEHU9Lbj7M0Nwyir-tcQ-mYo3RrftZ79YIWIhwkUNYDjvYGiEDrmqEdpBoplYw";
 
-    if (viewMode === "roster") {
-      const activeEv = allEvents.find((e) => e.pageId === activeRaidId);
-      if (!activeEv) {
-        viewMode = returnModeFromRoster;
-        renderSubView();
-        return;
+    const lostarkHeaders = {
+      "accept": "application/json",
+      "authorization": `bearer ${LOSTARK_KEY}`,
+      "User-Agent": "Mozilla/5.0",
+    };
+
+    const notionHeaders = {
+      "Authorization": `Bearer ${env.NOTION_TOKEN}`,
+      "Notion-Version": "2022-06-28",
+      "Content-Type": "application/json",
+    };
+
+    const notionNewHeaders = {
+      "Authorization": `Bearer ${env.NOTION_TOKEN}`,
+      "Notion-Version": "2025-09-03",
+      "Content-Type": "application/json",
+    };
+
+    // 일정표 DB 조회 헬퍼
+    const findScheduleDb = async () => {
+      const searchRes = await fetch("https://api.notion.com/v1/search", {
+        method: "POST",
+        headers: notionHeaders,
+        body: JSON.stringify({ filter: { property: "object", value: "database" } }),
+      });
+      const searchData = await searchRes.json();
+
+      return (
+        (searchData.results || []).find((db) =>
+          (db.title || []).map((t) => t.plain_text).join("").includes("일정표")
+        ) || (searchData.results || [])[0] || null
+      );
+    };
+
+    // '출발' 체크박스 속성 키 찾기
+    const findDepartureCheckboxKey = (dbProps, pageProps) => {
+      const entries = Object.entries(dbProps || {});
+      const named = entries.find(([key, prop]) => prop?.type === "checkbox" && key.trim() === "출발");
+      if (named) return named[0];
+
+      const anyCb = entries.find(([, prop]) => prop?.type === "checkbox");
+      if (anyCb) return anyCb[0];
+
+      if (pageProps) {
+        const pNamed = Object.entries(pageProps).find(
+          ([key, prop]) => prop?.type === "checkbox" && key.trim() === "출발"
+        );
+        if (pNamed) return pNamed[0];
+      }
+      return "출발";
+    };
+
+    // ★ 공용 노션 페이지 블록 읽기/쓰기 헬퍼 ★
+    const SHARED_STATE_PAGE_ID = "4254d62f4cd6807fa7a5f522e0771efb";
+
+    const getBlockPlainText = (b) => {
+      if (!b || !b.type) return "";
+      const rt = b[b.type]?.rich_text;
+      if (!Array.isArray(rt)) return "";
+      return rt.map((t) => t.plain_text || "").join("");
+    };
+
+    const readSharedBlocks = async () => {
+      const blocks = [];
+      let cursor = undefined;
+      while (true) {
+        const u = new URL(`https://api.notion.com/v1/blocks/${SHARED_STATE_PAGE_ID}/children`);
+        u.searchParams.set("page_size", "100");
+        if (cursor) u.searchParams.set("start_cursor", cursor);
+        const bRes = await fetch(u.toString(), { headers: notionHeaders });
+        if (!bRes.ok) {
+          const errBody = await bRes.text();
+          throw new Error(`notion_read_${bRes.status}: ${errBody}`);
+        }
+        const bData = await bRes.json();
+        blocks.push(...(bData.results || []));
+        if (!bData.has_more || !bData.next_cursor) break;
+        cursor = bData.next_cursor;
+      }
+      return blocks;
+    };
+
+    const writeSharedTagData = async (tagPrefix, jsonString) => {
+      const allBlocks = await readSharedBlocks();
+      const targetBlocks = allBlocks.filter((b) => getBlockPlainText(b).startsWith(tagPrefix));
+
+      for (const blk of targetBlocks) {
+        const delRes = await fetch(`https://api.notion.com/v1/blocks/${blk.id}`, {
+          method: "DELETE",
+          headers: notionHeaders,
+        });
+        if (!delRes.ok) {
+          const errBody = await delRes.text();
+          throw new Error(`notion_delete_${delRes.status}: ${errBody}`);
+        }
       }
 
-      backBtn.textContent = "← 뒤로";
-      titleEl.textContent = activeEv.title;
-      titleEl.title = activeEv.title;
+      const encodedJson = encodeURIComponent(jsonString);
+      const chunkSize = 1500;
+      const newBlocks = [];
 
-      const groups = parseParticipantGroups(activeEv.members);
-      const totalCount = groups ? (groups.dealer.length + groups.supporter.length) : 0;
-      badgeEl.textContent = `${totalCount}명`;
+      for (let i = 0; i < encodedJson.length; i += chunkSize) {
+        const part = encodedJson.slice(i, i + chunkSize);
+        const content = i === 0 ? `${tagPrefix}${part}` : `${tagPrefix}#${part}`;
+        newBlocks.push({
+          object: "block",
+          type: "paragraph",
+          paragraph: {
+            rich_text: [{ type: "text", text: { content } }],
+          },
+        });
+      }
 
-      if (totalCount === 0) {
-        const emptyEl = document.createElement("div");
-        emptyEl.className = "empty-apply";
-        emptyEl.textContent = "신청없음";
-        contentEl.appendChild(emptyEl);
-      } else {
-        const grid = document.createElement("div");
-        grid.className = "roles-grid";
+      if (newBlocks.length === 0) return { appended: 0 };
 
-        const buildColumn = (roleKey, labelText) => {
-          const list = groups[roleKey] || [];
-          const col = document.createElement("div");
-          col.className = "role-col";
+      for (let i = 0; i < newBlocks.length; i += 100) {
+        const appendRes = await fetch(`https://api.notion.com/v1/blocks/${SHARED_STATE_PAGE_ID}/children`, {
+          method: "PATCH",
+          headers: notionHeaders,
+          body: JSON.stringify({ children: newBlocks.slice(i, i + 100) }),
+        });
+        if (!appendRes.ok) {
+          const errBody = await appendRes.text();
+          throw new Error(`notion_write_${appendRes.status}: ${errBody}`);
+        }
+      }
 
-          const badge = document.createElement("div");
-          badge.className = `role-badge ${roleKey}`;
-          badge.textContent = `${labelText} ${list.length}`;
-          col.appendChild(badge);
+      return { appended: newBlocks.length };
+    };
 
-          if (list.length === 0) {
-            const noneEl = document.createElement("div");
-            noneEl.className = "col-empty";
-            noneEl.textContent = "신청 없음";
-            col.appendChild(noneEl);
-          } else {
-            list.forEach((p) => {
-              const pCard = document.createElement("div");
-              pCard.className = "p-card";
+    const readSharedTagData = async (tagPrefix) => {
+      const allBlocks = await readSharedBlocks();
+      const matched = allBlocks
+        .map(getBlockPlainText)
+        .filter((txt) => txt.startsWith(tagPrefix));
 
-              const pTop = document.createElement("div");
-              pTop.className = "p-top";
-              const pName = document.createElement("span");
-              pName.className = "p-name";
-              pName.textContent = p.name;
-              pTop.appendChild(pName);
+      const encodedJoined = matched
+        .map((txt) => {
+          const rest = txt.slice(tagPrefix.length);
+          return rest.startsWith("#") ? rest.slice(1) : rest;
+        })
+        .join("");
 
-              if (p.isFriend) {
-                const fTag = document.createElement("span");
-                fTag.className = "p-friend";
-                fTag.textContent = "지인";
-                pTop.appendChild(fTag);
-              }
-              pCard.appendChild(pTop);
+      return {
+        matchedCount: matched.length,
+        decoded: encodedJoined ? decodeURIComponent(encodedJoined) : "",
+      };
+    };
 
-              if (p.spec) {
-                const pSpec = document.createElement("div");
-                pSpec.className = "p-spec";
-                pSpec.textContent = p.spec;
-                pCard.appendChild(pSpec);
-              }
-
-              if (p.memo) {
-                const pMemo = document.createElement("div");
-                pMemo.className = "p-memo";
-                pMemo.textContent = p.memo;
-                pCard.appendChild(pMemo);
-              }
-
-              col.appendChild(pCard);
-            });
+    // ★ /dday 영구 저장/조회 ★
+    if (url.pathname === "/dday") {
+      try {
+        if (request.method === "GET") {
+          const { decoded } = await readSharedTagData("[DDAY]");
+          let items = [];
+          if (decoded) {
+            try {
+              const parsed = JSON.parse(decoded);
+              if (Array.isArray(parsed)) items = parsed;
+            } catch (e) {}
           }
 
-          return col;
+          return new Response(JSON.stringify({ ok: true, items }), {
+            headers: noStoreJsonHeaders,
+          });
+        }
+
+        if (request.method === "POST") {
+          const body = await request.json();
+          const listToSave = Array.isArray(body.items) ? body.items : [];
+          await writeSharedTagData("[DDAY]", JSON.stringify(listToSave));
+
+          return new Response(JSON.stringify({ ok: true, items: listToSave }), {
+            headers: noStoreJsonHeaders,
+          });
+        }
+      } catch (err) {
+        return new Response(JSON.stringify({ ok: false, error: err?.message || "dday_error" }), {
+          status: 200,
+          headers: { ...corsHeaders, "Content-Type": "application/json; charset=utf-8" },
+        });
+      }
+    }
+
+    // ★ /raid-check 영구 저장/조회 ★
+    if (url.pathname === "/raid-check") {
+      try {
+        if (request.method === "GET") {
+          const { matchedCount, decoded } = await readSharedTagData("[RAID]");
+
+          let state = null;
+          let parseError = null;
+          if (decoded) {
+            try {
+              const parsed = JSON.parse(decoded);
+              if (parsed && typeof parsed === "object") state = parsed;
+            } catch (e) {
+              parseError = e?.message || "json_parse_error";
+            }
+          }
+
+          return new Response(
+            JSON.stringify({
+              ok: true,
+              state,
+              debug: {
+                pageId: SHARED_STATE_PAGE_ID,
+                raidBlocks: matchedCount,
+                rawLength: decoded.length,
+                parseError,
+              },
+            }),
+            {
+              headers: noStoreJsonHeaders,
+            }
+          );
+        }
+
+        if (request.method === "POST") {
+          const body = await request.json();
+          const stateToSave = body && body.state ? body.state : null;
+          const writeInfo = await writeSharedTagData("[RAID]", JSON.stringify(stateToSave));
+
+          return new Response(
+            JSON.stringify({
+              ok: true,
+              state: stateToSave,
+              debug: {
+                pageId: SHARED_STATE_PAGE_ID,
+                ...writeInfo,
+              },
+            }),
+            {
+              headers: noStoreJsonHeaders,
+            }
+          );
+        }
+      } catch (err) {
+        return new Response(
+          JSON.stringify({
+            ok: false,
+            error: err?.message || "raid_check_error",
+            debug: { pageId: SHARED_STATE_PAGE_ID },
+          }),
+          {
+            status: 200,
+            headers: { ...corsHeaders, "Content-Type": "application/json; charset=utf-8" },
+          }
+        );
+      }
+    }
+
+    // ★ 1. 모험섬 + 필보 + 카게 조회 (GET /island) ★
+    if (url.pathname === "/island" && request.method === "GET") {
+      const res = await fetch("https://developer-lostark.game.onstove.com/gamecontents/calendar", {
+        headers: lostarkHeaders,
+      });
+      const data = await res.json();
+      const list = Array.isArray(data) ? data : [];
+
+      return new Response(
+        JSON.stringify({
+          islands: list.filter((item) => item.CategoryName === "모험 섬"),
+          fieldBoss: list.filter((item) => item.CategoryName === "필드보스"),
+          chaosGate: list.filter((item) => item.CategoryName === "카오스게이트"),
+        }),
+        {
+          headers: {
+            ...corsHeaders,
+            "Content-Type": "application/json; charset=utf-8",
+            "Cache-Control": "public, max-age=300",
+          },
+        }
+      );
+    }
+
+    // ★ 2. 공지사항 및 이벤트 조회 (GET /notice) ★
+    if (url.pathname === "/notice" && request.method === "GET") {
+      const [noticeRes, eventRes] = await Promise.all([
+        fetch("https://developer-lostark.game.onstove.com/news/notices", { headers: lostarkHeaders }),
+        fetch("https://developer-lostark.game.onstove.com/news/events", { headers: lostarkHeaders }),
+      ]);
+
+      const noticesRaw = noticeRes.ok ? await noticeRes.json() : [];
+      const eventsRaw = eventRes.ok ? await eventRes.json() : [];
+
+      const notices = (Array.isArray(noticesRaw) ? noticesRaw : []).slice(0, 8).map((n) => ({
+        Title: n.Title || "",
+        Date: n.Date || "",
+        Link: n.Link || "",
+        Type: n.Type || "공지",
+      }));
+
+      const events = (Array.isArray(eventsRaw) ? eventsRaw : []).slice(0, 8).map((e) => ({
+        Title: e.Title || "",
+        Thumbnail: e.Thumbnail || "",
+        Link: e.Link || "",
+        StartDate: e.StartDate || "",
+        EndDate: e.EndDate || "",
+      }));
+
+      return new Response(JSON.stringify({ notices, events }), {
+        headers: {
+          ...corsHeaders,
+          "Content-Type": "application/json; charset=utf-8",
+          "Cache-Control": "public, max-age=300",
+        },
+      });
+    }
+
+    // ★ 3-1. 캐릭터 조회 (GET /spec?name=닉네임) ★
+    if (url.pathname === "/spec" && request.method === "GET") {
+      try {
+        const charName = (url.searchParams.get("name") || "").trim();
+        if (!charName) {
+          return new Response(JSON.stringify({ ok: false, error: "닉네임 필요" }), {
+            status: 400,
+            headers: { ...corsHeaders, "Content-Type": "application/json; charset=utf-8" },
+          });
+        }
+
+        const cache = caches.default;
+        const cacheKey = new Request(
+          `${url.origin}/spec?name=${encodeURIComponent(charName.toLowerCase())}&v=8`,
+          { method: "GET" }
+        );
+
+        const cachedRes = await cache.match(cacheKey);
+        if (cachedRes) {
+          const hitHeaders = new Headers(cachedRes.headers);
+          hitHeaders.set("Access-Control-Allow-Origin", "*");
+          hitHeaders.set("X-Spec-Cache", "HIT");
+          return new Response(cachedRes.body, {
+            status: cachedRes.status,
+            headers: hitHeaders,
+          });
+        }
+
+        const fetchWithRetry = async (targetUrl, retries = 1) => {
+          let lastRes = null;
+          for (let attempt = 0; attempt <= retries; attempt++) {
+            const res = await fetch(targetUrl, { headers: lostarkHeaders });
+            lastRes = res;
+            if (res.ok) return res;
+            if (res.status === 429) return res;
+            if (attempt < retries) {
+              await new Promise((r) => setTimeout(r, 250));
+            }
+          }
+          return lastRes;
         };
 
-        grid.appendChild(buildColumn("dealer", "⚔️ 딜러"));
-        grid.appendChild(buildColumn("supporter", "💚 서포터"));
-        contentEl.appendChild(grid);
+        const encoded = encodeURIComponent(charName);
+        const [profRes, eqRes, gemRes, arkGridRes] = await Promise.all([
+          fetchWithRetry(`https://developer-lostark.game.onstove.com/armories/characters/${encoded}/profiles`, 1),
+          fetchWithRetry(`https://developer-lostark.game.onstove.com/armories/characters/${encoded}/equipment`, 1),
+          fetchWithRetry(`https://developer-lostark.game.onstove.com/armories/characters/${encoded}/gems`, 1),
+          fetchWithRetry(`https://developer-lostark.game.onstove.com/armories/characters/${encoded}/arkgrid`, 1),
+        ]);
+
+        let profile = null;
+        if (profRes && profRes.ok) {
+          try {
+            profile = await profRes.json();
+          } catch (e) {}
+        }
+
+        if (!profile || !profile.CharacterName) {
+          return new Response(
+            JSON.stringify({
+              ok: false,
+              reason: !profRes ? "no_response" : `profile_status_${profRes.status}`,
+            }),
+            {
+              headers: {
+                ...corsHeaders,
+                "Content-Type": "application/json; charset=utf-8",
+                "Cache-Control": "no-store",
+              },
+            }
+          );
+        }
+
+        const eqListRaw = eqRes && eqRes.ok ? await eqRes.json().catch(() => []) : [];
+        const gemsData = gemRes && gemRes.ok ? await gemRes.json().catch(() => null) : null;
+        const arkGridData = arkGridRes && arkGridRes.ok ? await arkGridRes.json().catch(() => null) : null;
+
+        const stripHtml = (str) =>
+          String(str || "")
+            .replace(/<br\s*\/?>/gi, "\n")
+            .replace(/<\/(p|div|li|tr|h[1-6])>/gi, "\n")
+            .replace(/<[^>]*>/g, "")
+            .replace(/&nbsp;/gi, " ")
+            .replace(/&amp;/gi, "&")
+            .replace(/&lt;/gi, "<")
+            .replace(/&gt;/gi, ">")
+            .replace(/&quot;/gi, '"')
+            .trim();
+
+        const eqList = Array.isArray(eqListRaw) ? eqListRaw : [];
+
+        const tierByTriple = (val, low, mid, high) => {
+          if (val >= high - 1e-6) return "high";
+          if (val >= mid - 1e-6) return "mid";
+          return "low";
+        };
+
+        const tierByCooldownTriple = (val, lowCd, midCd, highCd) => {
+          if (val <= highCd + 1e-6) return "high";
+          if (val <= midCd + 1e-6) return "mid";
+          return "low";
+        };
+
+        const armorOrder = ["무기", "투구", "상의", "하의", "장갑", "어깨", "완갑"];
+        const equipments = [];
+
+        for (const typeName of armorOrder) {
+          const item = eqList.find((e) => e && e.Type === typeName);
+          if (!item) continue;
+
+          const honeMatch = String(item.Name || "").match(/\+(\d+)/);
+          const hone = honeMatch ? `+${honeMatch[1]}` : "";
+
+          let adv = "";
+          let trans = "";
+          try {
+            const tip = JSON.parse(item.Tooltip || "{}");
+            const tipText = stripHtml(JSON.stringify(tip));
+            const advMatch = tipText.match(/상급\s*재련[^\d]*(\d+)\s*단계/);
+            if (advMatch) adv = `상${advMatch[1]}`;
+            const transMatch = tipText.match(/초월[^\d]*(\d+)\s*단계/);
+            if (transMatch) trans = `초${transMatch[1]}`;
+          } catch (e) {}
+
+          const extra = [adv, trans].filter(Boolean).join("·");
+          equipments.push({ part: typeName, hone, extra });
+        }
+
+        const accTypes = ["목걸이", "귀걸이", "반지"];
+        const accessories = [];
+
+        const parseAccOpt = (line) => {
+          const clean = line.replace(/^\[.*?\]\s*/, "").trim();
+          const rules = [
+            { re: /적에게 주는 피해\s*\+?([\d.]+)%/, label: "적주피", unit: "%", low: 0.55, mid: 1.2, high: 2.0 },
+            { re: /추가 피해\s*\+?([\d.]+)%/, label: "추피", unit: "%", low: 0.7, mid: 1.6, high: 2.6 },
+            { re: /치명타 적중률\s*\+?([\d.]+)%/, label: "치적", unit: "%", low: 0.4, mid: 0.95, high: 1.55 },
+            { re: /치명타 피해\s*\+?([\d.]+)%/, label: "치피", unit: "%", low: 1.1, mid: 2.4, high: 4.0 },
+            { re: /무기 공격력\s*\+?([\d.]+)%/, label: "무공%", unit: "%", low: 0.8, mid: 1.8, high: 3.0 },
+            { re: /무기 공격력\s*\+?(\d+)/, label: "무공", unit: "", low: 195, mid: 480, high: 960 },
+            { re: /공격력\s*\+?([\d.]+)%/, label: "공%", unit: "%", low: 0.4, mid: 0.95, high: 1.55 },
+            { re: /공격력\s*\+?(\d+)/, label: "공", unit: "", low: 80, mid: 195, high: 390 },
+            { re: /아군 피해량 강화 효과\s*\+?([\d.]+)%/, label: "아피강", unit: "%", low: 2.0, mid: 4.5, high: 7.5 },
+            { re: /아군 공격력 강화 효과\s*\+?([\d.]+)%/, label: "아공강", unit: "%", low: 1.35, mid: 3.0, high: 5.0 },
+            { re: /낙인력\s*\+?([\d.]+)%/, label: "낙인", unit: "%", low: 2.15, mid: 4.8, high: 8.0 },
+            { re: /(?:세레나데|신앙|조화).*획득량\s*\+?([\d.]+)%/, label: "아덴", unit: "%", low: 1.6, mid: 3.6, high: 6.0 },
+            { re: /파티원 회복 효과\s*\+?([\d.]+)%/, label: "회복", unit: "%", low: 0.95, mid: 2.1, high: 3.5 },
+            { re: /파티원 보호막 효과\s*\+?([\d.]+)%/, label: "보호막", unit: "%", low: 0.95, mid: 2.1, high: 3.5 },
+            { re: /최대 생명력\s*\+?(\d+)/, label: "생명", unit: "", low: 1300, mid: 3250, high: 6500 },
+            { re: /최대 마나\s*\+?(\d+)/, label: "마나", unit: "", low: 6, mid: 15, high: 30 },
+          ];
+          for (const r of rules) {
+            const m = clean.match(r.re);
+            if (m) {
+              const num = parseFloat(m[1]);
+              return {
+                text: `${r.label} +${m[1]}${r.unit}`,
+                tier: tierByTriple(num, r.low, r.mid, r.high),
+              };
+            }
+          }
+          return null;
+        };
+
+        for (const item of eqList) {
+          if (!item || !accTypes.includes(item.Type)) continue;
+          const opts = [];
+
+          try {
+            const tip = JSON.parse(item.Tooltip || "{}");
+            for (const val of Object.values(tip)) {
+              if (!val || typeof val !== "object") continue;
+              if (val.type === "ItemPartBox") {
+                const header = stripHtml(val.value?.Element_000 || "");
+                if (header.includes("연마 효과")) {
+                  const bodyLines = stripHtml(val.value?.Element_001 || "").split("\n");
+                  for (const l of bodyLines) {
+                    const parsed = parseAccOpt(l);
+                    if (parsed) opts.push(parsed);
+                  }
+                }
+              }
+            }
+          } catch (e) {}
+
+          accessories.push({ part: item.Type, opts });
+        }
+
+        const braceletItem =
+          eqList.find((e) => e && e.Type === "팔찌") ||
+          eqList.find((e) => e && String(e.Name || "").includes("팔찌")) ||
+          eqList.find((e) => {
+            const raw = String(e?.Tooltip || "");
+            const txt = stripHtml(raw);
+            return (raw.includes("부여 가능") || txt.includes("팔찌")) && /(치명|특화|신속|제압|인내|숙련)/.test(txt);
+          });
+
+        const isAncientBracelet =
+          /고대/.test(String(braceletItem?.Name || "")) ||
+          /고대\s*팔찌/.test(String(braceletItem?.Tooltip || ""));
+
+        const braceletStats = [];
+        const braceletOptions = [];
+
+        const extractBraceletBlock = (tipObj) => {
+          const partTexts = [];
+          for (const val of Object.values(tipObj || {})) {
+            if (!val || typeof val !== "object") continue;
+            if (val.type === "ItemPartBox") {
+              const header = stripHtml(val.value?.Element_000 || "");
+              const body = stripHtml(val.value?.Element_001 || "");
+              if (/팔찌|부여|효과/.test(header) || /(치명|특화|신속|제압|인내|숙련)\s*\+?\d+/.test(body)) {
+                partTexts.push(body);
+              }
+            }
+          }
+          if (partTexts.length > 0) return partTexts.join("\n");
+
+          const fallback = [];
+          const walk = (node) => {
+            if (typeof node === "string") {
+              const t = stripHtml(node);
+              if (t) fallback.push(t);
+            } else if (Array.isArray(node)) {
+              node.forEach(walk);
+            } else if (node && typeof node === "object") {
+              Object.values(node).forEach(walk);
+            }
+          };
+          walk(tipObj);
+          return fallback.join("\n");
+        };
+
+        const extractBraceletData = (rawTooltipText) => {
+          const cleanAll = String(rawTooltipText || "")
+            .replace(/\r/g, "\n")
+            .replace(/[ \t]+/g, " ")
+            .trim();
+
+          const stats = [];
+          const options = [];
+          const seenStats = new Set();
+          const seenKeys = new Set();
+
+          if (!cleanAll) return { stats, options };
+
+          const statTier = isAncientBracelet
+            ? (v) => tierByTriple(v, 100, 110, 120)
+            : (v) => tierByTriple(v, 80, 90, 100);
+
+          const statRe = /(?:^|[\s\n|])(치명|특화|신속|제압|인내|숙련)\s*\+?(\d+)/g;
+          let sm;
+          while ((sm = statRe.exec(cleanAll)) !== null) {
+            const sName = sm[1];
+            const sVal = parseInt(sm[2], 10);
+            const statKey = `stat:${sName}`;
+            if (!seenStats.has(statKey)) {
+              seenStats.add(statKey);
+              stats.push({ text: `${sName} +${sVal}`, tier: statTier(sVal) });
+            }
+          }
+
+          let workText = cleanAll
+            .replace(/\[[^\]]*\]/g, " ")
+            .replace(/\n+/g, " ")
+            .replace(/\s+/g, " ")
+            .trim();
+
+          const critBonusMatch = workText.match(/공격이\s*치명타로\s*적중\s*시\s*적에게\s*주는\s*피해가\s*([\d.]+)\s*%/);
+          const critBonusVal = critBonusMatch ? critBonusMatch[1] : null;
+          if (critBonusMatch) {
+            workText = workText.replace(critBonusMatch[0], " ");
+          }
+
+          const rules = [
+            {
+              key: "shield_dmg",
+              re: /(?:파티원에게\s*)?보호\s*효과[^.]*적용[^.]*적에게\s*주는\s*피해가\s*([\d.]+)\s*%[\s\S]*?아군\s*공격력\s*강화\s*효과가\s*([\d.]+)\s*%/,
+              format: (m) => `보호 대상 피해량 +${m[1]}% | 아공강 +${m[2]}%`,
+              relicTier: (m) => tierByTriple(parseFloat(m[1]), 0.7, 0.9, 1.1),
+              ancientTier: (m) => tierByTriple(parseFloat(m[1]), 0.9, 1.1, 1.3),
+            },
+            {
+              key: "crit_rate",
+              re: /치명타\s*적중률[이가]?\s*\+?\s*([\d.]+)\s*%?(?:\s*증가한다)?/,
+              format: (m) =>
+                critBonusVal
+                  ? `치적 +${m[1]}% | 치명타 주는 피해 +${critBonusVal}%`
+                  : `치명타 적중률 +${m[1]}%`,
+              relicTier: (m) => tierByTriple(parseFloat(m[1]), 2.6, 3.4, 4.2),
+              ancientTier: (m) => tierByTriple(parseFloat(m[1]), 3.4, 4.2, 5.0),
+            },
+            {
+              key: "crit_dmg",
+              re: /치명타\s*피해[가]?\s*\+?\s*([\d.]+)\s*%?(?:\s*증가한다)?/,
+              format: (m) =>
+                critBonusVal
+                  ? `치피 +${m[1]}% | 치명타 주는 피해 +${critBonusVal}%`
+                  : `치명타 피해 +${m[1]}%`,
+              relicTier: (m) => tierByTriple(parseFloat(m[1]), 5.2, 6.8, 8.4),
+              ancientTier: (m) => tierByTriple(parseFloat(m[1]), 6.8, 8.4, 10.0),
+            },
+            {
+              key: "dmg_stagger",
+              re: /적에게\s*주는\s*피해가\s*([\d.]+)\s*%\s*증가하며,\s*무력화\s*상태의\s*적에게\s*주는\s*피해가\s*([\d.]+)\s*%\s*증가한다/,
+              format: (m) => `무력화 적 피해량 +${m[2]}%`,
+              relicTier: (m) => tierByTriple(parseFloat(m[1]), 1.5, 2.0, 2.5),
+              ancientTier: (m) => tierByTriple(parseFloat(m[1]), 2.0, 2.5, 3.0),
+            },
+            {
+              key: "add_demon",
+              re: /추가\s*피해가\s*([\d.]+)\s*%\s*증가한다\.?\s*악마\s*및\s*대악마\s*계열\s*피해량이\s*([\d.]+)\s*%\s*증가한다/,
+              format: (m) => `추피 +${m[1]}% | 악마&대악마 피해량 +${m[2]}%`,
+              relicTier: (m) => tierByTriple(parseFloat(m[1]), 2.0, 2.5, 3.0),
+              ancientTier: (m) => tierByTriple(parseFloat(m[1]), 2.5, 3.0, 3.5),
+            },
+            {
+              key: "cd_dmg",
+              re: /스킬의\s*재사용\s*대기\s*시간이\s*([\d.]+)\s*%\s*증가하지만,\s*적에게\s*주는\s*피해가\s*([\d.]+)\s*%\s*증가한다/,
+              format: (m) => `쿨 +${m[1]}%`,
+              relicTier: (m) => tierByTriple(parseFloat(m[2]), 4.0, 4.5, 5.0),
+              ancientTier: (m) => tierByTriple(parseFloat(m[2]), 4.5, 5.0, 5.5),
+            },
+            {
+              key: "def_down",
+              re: /대상의\s*방어력을\s*([\d.]+)\s*%\s*감소시킨다[\s\S]*?아군\s*공격력\s*강화\s*효과가\s*([\d.]+)\s*%/,
+              format: (m) => `방깎 ${m[1]}% | 아공강 +${m[2]}%`,
+              relicTier: (m) => tierByTriple(parseFloat(m[1]), 1.5, 1.8, 2.1),
+              ancientTier: (m) => tierByTriple(parseFloat(m[1]), 1.8, 2.1, 2.5),
+            },
+            {
+              key: "crit_res",
+              re: /대상의\s*치명타\s*저항을\s*([\d.]+)\s*%\s*감소시킨다[\s\S]*?아군\s*공격력\s*강화\s*효과가\s*([\d.]+)\s*%/,
+              format: (m) => `치명타 저항 -${m[1]}% | 아공강 +${m[2]}%`,
+              relicTier: (m) => tierByTriple(parseFloat(m[1]), 1.5, 1.8, 2.1),
+              ancientTier: (m) => tierByTriple(parseFloat(m[1]), 1.8, 2.1, 2.5),
+            },
+            {
+              key: "crit_dmg_res",
+              re: /대상의\s*치명타\s*피해\s*저항을\s*([\d.]+)\s*%\s*감소시킨다[\s\S]*?아군\s*공격력\s*강화\s*효과가\s*([\d.]+)\s*%/,
+              format: (m) => `치명타 피해 저항 -${m[1]}% | 아공강 +${m[2]}%`,
+              relicTier: (m) => tierByTriple(parseFloat(m[1]), 3.0, 3.6, 4.2),
+              ancientTier: (m) => tierByTriple(parseFloat(m[1]), 3.6, 4.2, 4.8),
+            },
+            {
+              key: "tick_wpn",
+              re: /매\s*초\s*마다\s*\d+초\s*동안\s*무기\s*공격력이\s*([\d,]+),\s*공격\s*및\s*이동\s*속도가\s*([\d.]+)\s*%\s*증가한다/,
+              format: (m) => `공격 적중 시 무공 ${m[1]}, 공이속 ${m[2]}%`,
+              relicTier: (m) => tierByTriple(parseInt(m[1].replace(/,/g, ""), 10), 1000, 1160, 1320),
+              ancientTier: (m) => tierByTriple(parseInt(m[1].replace(/,/g, ""), 10), 1160, 1320, 1480),
+            },
+            {
+              key: "wpn_hp50",
+              re: /무기\s*공격력이\s*([\d,]+)\s*증가한다\.?\s*자신의\s*생명력이\s*50%\s*이상일\s*경우[\s\S]*?무기\s*공격력이\s*([\d,]+)\s*증가한다/,
+              format: (m) => `무공 ${m[1]} | 조건부 무공 ${m[2]}`,
+              relicTier: (m) => tierByTriple(parseInt(m[1].replace(/,/g, ""), 10), 6300, 7200, 8100),
+              ancientTier: (m) => tierByTriple(parseInt(m[1].replace(/,/g, ""), 10), 7200, 8100, 9000),
+            },
+            {
+              key: "wpn_stack",
+              re: /무기\s*공격력이\s*([\d,]+)\s*증가한다\.?\s*공격\s*적중\s*시\s*30초\s*마다[\s\S]*?무기\s*공격력이\s*([\d,]+)\s*증가한다/,
+              format: (m) => `무공 ${m[1]} | 스택당 무공 ${m[2]}`,
+              relicTier: (m) => tierByTriple(parseInt(m[1].replace(/,/g, ""), 10), 6000, 6900, 7800),
+              ancientTier: (m) => tierByTriple(parseInt(m[1].replace(/,/g, ""), 10), 6900, 7800, 8700),
+            },
+            {
+              key: "atk_spd",
+              re: /(?:공격\s*및\s*이동\s*속도|공이속)[이가]?\s*\+?\s*([\d.]+)\s*%?(?:\s*증가한다)?/,
+              format: (m) => `공이속 +${m[1]}%`,
+              relicTier: (m) => tierByTriple(parseFloat(m[1]), 3, 4, 5),
+              ancientTier: (m) => tierByTriple(parseFloat(m[1]), 4, 5, 6),
+            },
+            {
+              key: "seed_dmg",
+              re: /시드\s*등급\s*이하\s*몬스터에게\s*주는\s*피해가\s*([\d.]+)\s*%\s*증가한다/,
+              format: (m) => `시드 이하 몬스터에게 주는 피해량 +${m[1]}%`,
+              relicTier: (m) => tierByTriple(parseFloat(m[1]), 3, 4, 5),
+              ancientTier: (m) => tierByTriple(parseFloat(m[1]), 4, 5, 6),
+            },
+            {
+              key: "seed_dr",
+              re: /시드\s*등급\s*이하\s*몬스터에게\s*받는\s*피해가\s*([\d.]+)\s*%\s*감소한다/,
+              format: (m) => `시드 이하 몬스터에게 받는 피해량 -${m[1]}%`,
+              relicTier: (m) => tierByTriple(parseFloat(m[1]), 4, 6, 8),
+              ancientTier: (m) => tierByTriple(parseFloat(m[1]), 6, 8, 10),
+            },
+            {
+              key: "p_def",
+              re: /물리\s*방어력[이가]?\s*\+?\s*([\d,]+)(?:\s*증가한다)?/,
+              format: (m) => `물리 방어력 +${m[1]}`,
+              relicTier: (m) => tierByTriple(parseInt(m[1].replace(/,/g, ""), 10), 4000, 5000, 6000),
+              ancientTier: (m) => tierByTriple(parseInt(m[1].replace(/,/g, ""), 10), 5000, 6000, 7000),
+            },
+            {
+              key: "m_def",
+              re: /마법\s*방어력[이가]?\s*\+?\s*([\d,]+)(?:\s*증가한다)?/,
+              format: (m) => `마법 방어력 +${m[1]}`,
+              relicTier: (m) => tierByTriple(parseInt(m[1].replace(/,/g, ""), 10), 4000, 5000, 6000),
+              ancientTier: (m) => tierByTriple(parseInt(m[1].replace(/,/g, ""), 10), 5000, 6000, 7000),
+            },
+            {
+              key: "max_hp",
+              re: /최대\s*생명력[이가]?\s*\+?\s*([\d,]+)(?:\s*증가한다)?/,
+              format: (m) => `최대 생명력 +${m[1]}`,
+              relicTier: (m) => tierByTriple(parseInt(m[1].replace(/,/g, ""), 10), 8400, 11200, 14000),
+              ancientTier: (m) => tierByTriple(parseInt(m[1].replace(/,/g, ""), 10), 11200, 14000, 16800),
+            },
+            {
+              key: "hp_regen",
+              re: /전투\s*중\s*생명력\s*회복량[이가]?\s*\+?\s*([\d,]+)(?:\s*증가한다)?/,
+              format: (m) => `전투 중 생명력 회복량 +${m[1]}`,
+              relicTier: (m) => tierByTriple(parseInt(m[1].replace(/,/g, ""), 10), 80, 100, 130),
+              ancientTier: (m) => tierByTriple(parseInt(m[1].replace(/,/g, ""), 10), 100, 130, 160),
+            },
+            {
+              key: "res_regen",
+              re: /전투자원\s*자연\s*회복량[이가]?\s*\+?\s*([\d.]+)\s*%?(?:\s*증가한다)?/,
+              format: (m) => `전투자원 자연 회복량 +${m[1]}%`,
+              relicTier: (m) => tierByTriple(parseFloat(m[1]), 6, 8, 10),
+              ancientTier: (m) => tierByTriple(parseFloat(m[1]), 8, 10, 12),
+            },
+            {
+              key: "move_cd",
+              re: /이동기\s*및\s*기상기\s*(?:재사용\s*대기\s*시간[이가]?|쿨감)\s*-?\+?\s*([\d.]+)\s*%?(?:\s*감소한다)?/,
+              format: (m) => `이동기 및 기상기 쿨감 -${m[1]}%`,
+              relicTier: (m) => tierByTriple(parseFloat(m[1]), 6, 8, 10),
+              ancientTier: (m) => tierByTriple(parseFloat(m[1]), 8, 10, 12),
+            },
+            {
+              key: "immune",
+              re: /공격\s*적중\s*시\s*(\d+)\s*초\s*동안\s*경직\s*및\s*피격\s*이상에\s*면역이\s*된다/,
+              format: (m) => `공격 적중 시 경피면 (${m[1]}초)`,
+              relicTier: (m) => tierByCooldownTriple(parseInt(m[1], 10), 90, 80, 70),
+              ancientTier: (m) => tierByCooldownTriple(parseInt(m[1], 10), 80, 70, 60),
+            },
+            {
+              key: "add_dmg",
+              re: /추가\s*피해[가]?\s*\+?\s*([\d.]+)\s*%?(?:\s*증가한다)?/,
+              format: (m) => `추가 피해 +${m[1]}%`,
+              relicTier: (m) => tierByTriple(parseFloat(m[1]), 2.5, 3.0, 3.5),
+              ancientTier: (m) => tierByTriple(parseFloat(m[1]), 3.0, 3.5, 4.0),
+            },
+            {
+              key: "back_dmg",
+              re: /백어택\s*스킬이\s*적에게\s*주는\s*피해가\s*([\d.]+)\s*%\s*증가한다/,
+              format: (m) => `백어택 스킬 피해 +${m[1]}%`,
+              relicTier: (m) => tierByTriple(parseFloat(m[1]), 2.0, 2.5, 3.0),
+              ancientTier: (m) => tierByTriple(parseFloat(m[1]), 2.5, 3.0, 3.5),
+            },
+            {
+              key: "head_dmg",
+              re: /헤드어택\s*스킬이\s*적에게\s*주는\s*피해가\s*([\d.]+)\s*%\s*증가한다/,
+              format: (m) => `헤드어택 스킬 피해 +${m[1]}%`,
+              relicTier: (m) => tierByTriple(parseFloat(m[1]), 2.0, 2.5, 3.0),
+              ancientTier: (m) => tierByTriple(parseFloat(m[1]), 2.5, 3.0, 3.5),
+            },
+            {
+              key: "non_dir_dmg",
+              re: /방향성\s*공격이\s*아닌\s*스킬이\s*적에게\s*주는\s*피해가\s*([\d.]+)\s*%\s*증가한다/,
+              format: (m) => `타대 스킬 피해 +${m[1]}%`,
+              relicTier: (m) => tierByTriple(parseFloat(m[1]), 2.0, 2.5, 3.0),
+              ancientTier: (m) => tierByTriple(parseFloat(m[1]), 2.5, 3.0, 3.5),
+            },
+            {
+              key: "party_heal",
+              re: /파티원\s*보호\s*및\s*회복\s*효과[가]?\s*\+?\s*([\d.]+)\s*%?(?:\s*증가한다)?/,
+              format: (m) => `보호 및 회복 효과 +${m[1]}%`,
+              relicTier: (m) => tierByTriple(parseFloat(m[1]), 2.0, 2.5, 3.0),
+              ancientTier: (m) => tierByTriple(parseFloat(m[1]), 2.5, 3.0, 3.5),
+            },
+            {
+              key: "ally_atk",
+              re: /아군\s*공격력\s*강화\s*효과[가]?\s*\+?\s*([\d.]+)\s*%?(?:\s*증가한다)?/,
+              format: (m) => `아군 공격력 강화 +${m[1]}%`,
+              relicTier: (m) => tierByTriple(parseFloat(m[1]), 3.0, 4.0, 5.0),
+              ancientTier: (m) => tierByTriple(parseFloat(m[1]), 4.0, 5.0, 6.0),
+            },
+            {
+              key: "ally_dmg",
+              re: /아군\s*피해량\s*강화\s*효과[가]?\s*\+?\s*([\d.]+)\s*%?(?:\s*증가한다)?/,
+              format: (m) => `아군 피해량 강화 +${m[1]}%`,
+              relicTier: (m) => tierByTriple(parseFloat(m[1]), 4.5, 6.0, 7.5),
+              ancientTier: (m) => tierByTriple(parseFloat(m[1]), 6.0, 7.5, 9.0),
+            },
+            {
+              key: "wpn_atk",
+              re: /무기\s*공격력[이가]?\s*\+?\s*([\d,]+)(?:\s*증가한다)?/,
+              format: (m) => `무기 공격력 +${m[1]}`,
+              relicTier: (m) => tierByTriple(parseInt(m[1].replace(/,/g, ""), 10), 6300, 7200, 8100),
+              ancientTier: (m) => tierByTriple(parseInt(m[1].replace(/,/g, ""), 10), 7200, 8100, 9000),
+            },
+            {
+              key: "dmg_enemy_sub",
+              re: /적에게\s*주는\s*피해가\s*([\d.]+)\s*%\s*증가한다/,
+              format: () => null,
+              relicTier: (m) => tierByTriple(parseFloat(m[1]), 1.5, 2.0, 2.5),
+              ancientTier: (m) => tierByTriple(parseFloat(m[1]), 2.0, 2.5, 3.0),
+            },
+          ];
+
+          const matchedEntries = [];
+          for (const rule of rules) {
+            if (seenKeys.has(rule.key)) continue;
+            const m = workText.match(rule.re);
+            if (m) {
+              seenKeys.add(rule.key);
+              const tier = isAncientBracelet ? rule.ancientTier(m) : rule.relicTier(m);
+              const formattedText = rule.format(m);
+              if (formattedText) {
+                matchedEntries.push({
+                  text: formattedText,
+                  tier,
+                  index: m.index ?? 0,
+                });
+              }
+              workText = workText.replace(m[0], " ");
+            }
+          }
+
+          matchedEntries.sort((a, b) => a.index - b.index);
+          for (const entry of matchedEntries) {
+            options.push({ text: entry.text, tier: entry.tier });
+          }
+
+          return { stats, options };
+        };
+
+        if (braceletItem?.Tooltip) {
+          try {
+            const tip = JSON.parse(braceletItem.Tooltip || "{}");
+            const mergedBlock = extractBraceletBlock(tip);
+            const resBr = extractBraceletData(mergedBlock);
+            braceletStats.push(...resBr.stats);
+            braceletOptions.push(...resBr.options);
+          } catch (e) {}
+        }
+
+        const bracelet = {
+          stats: braceletStats,
+          options: braceletOptions,
+        };
+
+        const arkGridEffects = (Array.isArray(arkGridData?.Effects) ? arkGridData.Effects : [])
+          .filter((e) => e && e.Name)
+          .map((e) => ({
+            name: stripHtml(e.Name),
+            level: e.Level ?? 0,
+          }))
+          .sort((a, b) => b.level - a.level);
+
+        const gemMap = {};
+        const boundGemMap = {};
+        let boundGemCount = 0;
+
+        const extractGemArray = (raw) => {
+          if (!raw) return [];
+          if (Array.isArray(raw)) return raw;
+          if (Array.isArray(raw.Gems)) return raw.Gems;
+          if (typeof raw === "object") {
+            for (const v of Object.values(raw)) {
+              if (Array.isArray(v) && v.some((x) => x && (x.Name || x.Level !== undefined || x.Tooltip))) {
+                return v;
+              }
+            }
+          }
+          return [];
+        };
+
+        const rawGems = extractGemArray(gemsData);
+        for (const g of rawGems) {
+          if (!g) continue;
+          const cleanName = stripHtml(g.Name || g.name || "");
+          const rawTooltip = stripHtml(g.Tooltip || g.tooltip || "");
+          const combined = `${cleanName}\n${rawTooltip}`;
+          const hasRadiant = /광휘/.test(combined);
+
+          let type = "";
+          if (cleanName.includes("겁화")) type = "겁";
+          else if (cleanName.includes("작열")) type = "작";
+          else if (cleanName.includes("멸화")) type = "멸";
+          else if (cleanName.includes("홍염")) type = "홍";
+          else if (/피해\s*[\d.]+%\s*증가/.test(rawTooltip)) type = "겁";
+          else if (/재사용\s*대기시간\s*[\d.]+%\s*감소/.test(rawTooltip)) type = "작";
+          else if (hasRadiant) type = "광";
+          else type = "보석";
+
+          const lv = g.Level ?? g.level ?? (cleanName.match(/(\d+)\s*레벨/)?.[1] ?? "");
+          const key = `${lv}${type}`;
+          gemMap[key] = (gemMap[key] || 0) + 1;
+
+          const isBoundGem =
+            Boolean(g.IsBound || g.isBound || g.bound) ||
+            hasRadiant ||
+            /귀속|거래\s*불가/.test(combined);
+
+          if (isBoundGem) {
+            boundGemCount += 1;
+            boundGemMap[key] = (boundGemMap[key] || 0) + 1;
+          }
+        }
+
+        const sortGemEntries = (mapObj) =>
+          Object.entries(mapObj)
+            .map(([label, count]) => ({
+              label,
+              count,
+              lv: parseInt(label, 10) || 0,
+            }))
+            .sort((a, b) => b.lv - a.lv || a.label.localeCompare(b.label));
+
+        const gems = sortGemEntries(gemMap);
+        const boundGems = sortGemEntries(boundGemMap);
+
+        const successResponse = new Response(
+          JSON.stringify({
+            ok: true,
+            name: profile.CharacterName || charName,
+            server: profile.ServerName || "",
+            guild: profile.GuildName || "",
+            job: profile.CharacterClassName || "",
+            lv: profile.ItemAvgLevel || "",
+            combatPower: profile.CombatPower || "",
+            equipments,
+            accessories,
+            bracelet,
+            arkGridEffects,
+            gems,
+            boundGems,
+            boundGemCount,
+          }),
+          {
+            headers: {
+              ...corsHeaders,
+              "Content-Type": "application/json; charset=utf-8",
+              "Cache-Control": "public, max-age=300",
+              "X-Spec-Cache": "MISS",
+            },
+          }
+        );
+
+        await cache.put(cacheKey, successResponse.clone());
+        return successResponse;
+      } catch (err) {
+        return new Response(
+          JSON.stringify({
+            ok: false,
+            reason: "worker_exception",
+            error: err?.message || String(err),
+          }),
+          {
+            status: 200,
+            headers: { ...corsHeaders, "Content-Type": "application/json; charset=utf-8" },
+          }
+        );
+      }
+    }
+
+    // ★ 3-2. 원정대 캐릭터 목록 조회 (GET /siblings?name=닉네임) ★
+    if (url.pathname === "/siblings" && request.method === "GET") {
+      const charName = (url.searchParams.get("name") || "").trim();
+      if (!charName) {
+        return new Response(JSON.stringify([]), {
+          headers: { ...corsHeaders, "Content-Type": "application/json; charset=utf-8" },
+        });
       }
 
-      if ((activeEv.memo || "").trim()) {
-        const gMemo = document.createElement("div");
-        gMemo.className = "general-memo";
-        gMemo.textContent = activeEv.memo.trim();
-        contentEl.appendChild(gMemo);
-      }
-      return;
-    }
-
-    backBtn.textContent = "← 달력";
-    let listEvents = [];
-    if (viewMode === "tag") {
-      titleEl.textContent = `# ${selectedRaidTag}`;
-      titleEl.title = selectedRaidTag;
-      listEvents = allEvents.filter((e) => extractRaidTag(e.title) === selectedRaidTag);
-    } else {
-      titleEl.textContent = formatShortDate(selectedDate);
-      titleEl.title = selectedDate;
-      listEvents = allEvents.filter((e) => e.date === selectedDate);
-    }
-
-    badgeEl.textContent = `${listEvents.length}건`;
-
-    if (listEvents.length === 0) {
-      contentEl.innerHTML = `<div class="empty-msg">${
-        viewMode === "tag"
-          ? `'${selectedRaidTag}' 일정이 없어요`
-          : "선택한 날짜에 일정이 없어요"
-      }</div>`;
-      return;
-    }
-
-    listEvents.forEach((ev) => {
-      const cleared = isEventCleared(ev);
-      const card = document.createElement("div");
-      card.className = `ev-item ${getCardBgClass(ev)}${cleared ? " cleared" : ""}`;
-
-      card.onclick = () => {
-        returnModeFromRoster = viewMode;
-        activeRaidId = ev.pageId;
-        viewMode = "roster";
-        renderSubView();
+      const formatLv = (rawLv) => {
+        const str = String(rawLv || "").trim();
+        if (!str) return "";
+        const numMatch = str.match(/[\d,]+(?:\.\d+)?/);
+        if (!numMatch) return str;
+        const intPart = numMatch[0].replace(/,/g, "").split(".")[0];
+        return Number(intPart).toLocaleString();
       };
 
-      const metaTop = document.createElement("div");
-      metaTop.className = "ev-meta-top";
+      const encoded = encodeURIComponent(charName);
+      const sibRes = await fetch(
+        `https://developer-lostark.game.onstove.com/characters/${encoded}/siblings`,
+        { headers: lostarkHeaders }
+      );
 
-      if (ev.date) {
-        const dateBadge = document.createElement("span");
-        dateBadge.className = "ev-date-badge";
-        dateBadge.textContent = formatShortDate(ev.date);
-        metaTop.appendChild(dateBadge);
+      let sibList = [];
+      if (sibRes.ok) {
+        try {
+          const parsed = await sibRes.json();
+          if (Array.isArray(parsed)) sibList = parsed;
+        } catch (e) {}
       }
 
-      if (ev.time) {
-        const timeBadge = document.createElement("span");
-        timeBadge.className = "ev-time-badge";
-        timeBadge.textContent = ev.time;
-        metaTop.appendChild(timeBadge);
-      }
+      const validList = sibList.filter((item) => item && item.CharacterName);
+      const targetItem = validList.find(
+        (item) => String(item.CharacterName).trim() === charName
+      );
+      const targetServer = targetItem?.ServerName ? String(targetItem.ServerName).trim() : "";
 
-      if (metaTop.children.length > 0) {
-        card.appendChild(metaTop);
-      }
+      const sameServerList = targetServer
+        ? validList.filter((item) => String(item.ServerName || "").trim() === targetServer)
+        : validList;
 
-      const mainRow = document.createElement("div");
-      mainRow.className = "ev-main-row";
-
-      const titleArea = document.createElement("div");
-      titleArea.className = "ev-title-area";
-
-      const title = document.createElement("span");
-      title.className = "ev-title";
-      title.textContent = ev.title;
-
-      const arrowHint = document.createElement("span");
-      arrowHint.className = "arrow-hint";
-      arrowHint.textContent = "›";
-
-      titleArea.appendChild(title);
-      titleArea.appendChild(arrowHint);
-
-      const checkBtn = document.createElement("button");
-      checkBtn.type = "button";
-      checkBtn.className = `clear-check${cleared ? " checked" : ""}`;
-      checkBtn.title = cleared ? "🚀출발 완료 (클릭 시 해제)" : "🚀출발 체크";
-      checkBtn.innerHTML = `<svg viewBox="0 0 16 16"><polyline points="3.5 8.5 6.8 11.8 12.8 4.5"></polyline></svg>`;
-      checkBtn.onclick = async (e) => {
-        e.stopPropagation();
-        const nextCleared = !isEventCleared(ev);
-        const nextStatus = nextCleared ? "🚀출발" : "";
-        ev.cleared = nextCleared;
-        ev.status = nextStatus;
-
-        pendingMutations.set(ev.pageId, {
-          cleared: nextCleared,
-          status: nextStatus,
-          ts: Date.now()
+      let formatted = sameServerList
+        .map((item) => ({
+          name: String(item.CharacterName).trim(),
+          lvText: formatLv(item.ItemAvgLevel || item.MaxItemLevel || ""),
+          server: String(item.ServerName || "").trim(),
+          job: String(item.CharacterClassName || "").trim(),
+        }))
+        .sort((a, b) => {
+          const aNum = parseFloat(String(a.lvText).replace(/,/g, "")) || 0;
+          const bNum = parseFloat(String(b.lvText).replace(/,/g, "")) || 0;
+          return bNum - aNum;
         });
 
-        // 현재 목록 화면은 유지하고 상단 태그 바에서만 즉시 제외/복구
-        renderRaidTags();
-        renderSubView();
-
+      if (formatted.length === 0) {
         try {
-          await fetch(API_URL, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              pageId: ev.pageId,
-              cleared: nextCleared,
-              status: nextStatus
-            })
-          });
-        } catch (err) {
-          // 네트워크 오류 시에도 로컬 상태 유지
-        }
-      };
-
-      mainRow.appendChild(titleArea);
-      mainRow.appendChild(checkBtn);
-      card.appendChild(mainRow);
-
-      const tags = document.createElement("div");
-      tags.className = "ev-tags";
-
-      if (ev.difficulty) {
-        const diff = document.createElement("span");
-        diff.className = `tag-diff ${getDiffClass(ev)}`;
-        diff.textContent = ev.difficulty;
-        tags.appendChild(diff);
+          const profRes = await fetch(
+            `https://developer-lostark.game.onstove.com/armories/characters/${encoded}/profiles`,
+            { headers: lostarkHeaders }
+          );
+          if (profRes.ok) {
+            const prof = await profRes.json();
+            if (prof && prof.CharacterName) {
+              formatted = [
+                {
+                  name: String(prof.CharacterName).trim(),
+                  lvText: formatLv(prof.ItemAvgLevel || ""),
+                  server: String(prof.ServerName || "").trim(),
+                  job: String(prof.CharacterClassName || "").trim(),
+                },
+              ];
+            }
+          }
+        } catch (e) {}
       }
 
-      const sel = document.createElement("select");
-      sel.className = `prof-select ${getProfClass(ev.proficiency)}`;
-      const opts = PROF_OPTIONS.includes(ev.proficiency) ? PROF_OPTIONS : [ev.proficiency, ...PROF_OPTIONS];
-      opts.forEach((opt) => {
-        const o = document.createElement("option");
-        o.value = opt;
-        o.textContent = opt;
-        if (opt === ev.proficiency) o.selected = true;
-        sel.appendChild(o);
+      return new Response(JSON.stringify(formatted), {
+        headers: { ...corsHeaders, "Content-Type": "application/json; charset=utf-8" },
       });
-      sel.onclick = (e) => e.stopPropagation();
-      sel.onchange = async (e) => {
-        e.stopPropagation();
-        ev.proficiency = sel.value;
-        sel.className = `prof-select ${getProfClass(sel.value)}`;
-        pendingMutations.set(ev.pageId, {
-          ...(pendingMutations.get(ev.pageId) || {}),
-          proficiency: sel.value,
-          ts: Date.now()
-        });
-        try {
-          await fetch(API_URL, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ pageId: ev.pageId, proficiency: sel.value })
-          });
-        } catch (err) {
-          // 네트워크 오류 시에도 로컬 상태 유지
-        }
-      };
-      tags.appendChild(sel);
-      card.appendChild(tags);
-
-      contentEl.appendChild(card);
-    });
-  }
-
-  function syncViews() {
-    renderRaidTags();
-    renderCalendar();
-    renderSubView();
-  }
-
-  document.getElementById("backBtn").onclick = () => {
-    hideDateTooltip();
-    if (viewMode === "roster") {
-      activeRaidId = null;
-      viewMode = returnModeFromRoster;
-    } else {
-      selectedRaidTag = null;
-      activeRaidId = null;
-      viewMode = "calendar";
     }
-    syncViews();
-  };
 
-  document.getElementById("prevBtn").onclick = () => {
-    hideDateTooltip();
-    current.setMonth(current.getMonth() - 1);
-    renderCalendar();
-  };
+    // ★ 4. 기존 일정표용 /raid 유지 ★
+    if (url.pathname === "/raid") {
+      const MEMO_DB_ID = "4174d62f-4cd6-808d-9de1-e71475df3faa";
+      const dbRes = await fetch(`https://api.notion.com/v1/databases/${MEMO_DB_ID}`, {
+        headers: notionNewHeaders,
+      });
+      const dbData = await dbRes.json();
+      const dataSourceId = dbData.data_sources?.[0]?.id || null;
+      let dbProps = dbData.properties || {};
 
-  document.getElementById("nextBtn").onclick = () => {
-    hideDateTooltip();
-    current.setMonth(current.getMonth() + 1);
-    renderCalendar();
-  };
+      if (dataSourceId) {
+        const dsMetaRes = await fetch(`https://api.notion.com/v1/data_sources/${dataSourceId}`, {
+          headers: notionNewHeaders,
+        });
+        if (dsMetaRes.ok) {
+          const dsMeta = await dsMetaRes.json();
+          if (dsMeta.properties) dbProps = dsMeta.properties;
+        }
+      }
 
-  document.getElementById("refreshBtn").onclick = () => {
-    hideDateTooltip();
-    const now = new Date();
-    current = new Date(now.getFullYear(), now.getMonth(), 1);
-    todayStr = formatDate(now);
-    selectedDate = todayStr;
-    selectedRaidTag = null;
-    activeRaidId = null;
-    viewMode = "calendar";
-    syncViews();
-    loadEvents();
-  };
+      const titleKey = Object.keys(dbProps).find((k) => dbProps[k].type === "title") || "이름";
+      const noteKey = Object.keys(dbProps).find((k) => dbProps[k].type === "rich_text") || "";
+      const queryUrl = dataSourceId
+        ? `https://api.notion.com/v1/data_sources/${dataSourceId}/query`
+        : `https://api.notion.com/v1/databases/${MEMO_DB_ID}/query`;
 
-  loadEvents();
-</script>
-</body>
-</html>
+      const qRes = await fetch(queryUrl, {
+        method: "POST",
+        headers: dataSourceId ? notionNewHeaders : notionHeaders,
+        body: JSON.stringify({
+          filter: { property: titleKey, title: { equals: "__RAID_STATE__" } },
+        }),
+      });
+      const qData = await qRes.json();
+      const existingPage = (qData.results || [])[0] || null;
+
+      if (request.method === "GET") {
+        let saved = null;
+        if (existingPage && noteKey) {
+          const rawText = (existingPage.properties?.[noteKey]?.rich_text || [])
+            .map((t) => t.plain_text)
+            .join("");
+          try { saved = JSON.parse(rawText); } catch (e) {}
+        }
+        return new Response(JSON.stringify({ state: saved }), {
+          headers: noStoreJsonHeaders,
+        });
+      }
+
+      if (request.method === "POST") {
+        const body = await request.json();
+        const serialized = JSON.stringify(body.state || {});
+        const propsPayload = {
+          [titleKey]: { title: [{ text: { content: "__RAID_STATE__" } }] },
+        };
+        if (noteKey) {
+          propsPayload[noteKey] = { rich_text: [{ text: { content: serialized } }] };
+        }
+
+        if (existingPage) {
+          await fetch(`https://api.notion.com/v1/pages/${existingPage.id}`, {
+            method: "PATCH",
+            headers: notionHeaders,
+            body: JSON.stringify({ properties: propsPayload }),
+          });
+        } else {
+          const parentObj = dataSourceId
+            ? { type: "data_source_id", data_source_id: dataSourceId }
+            : { database_id: MEMO_DB_ID };
+          await fetch("https://api.notion.com/v1/pages", {
+            method: "POST",
+            headers: dataSourceId ? notionNewHeaders : notionHeaders,
+            body: JSON.stringify({ parent: parentObj, properties: propsPayload }),
+          });
+        }
+
+        return new Response(JSON.stringify({ ok: true }), {
+          headers: noStoreJsonHeaders,
+        });
+      }
+    }
+
+    // ★ 5. 잊지말기(쿠폰/교환) 보드 + 채팅 위젯 연동 (/memo) ★
+    if (url.pathname === "/memo") {
+      const MEMO_DB_ID = "4174d62f-4cd6-808d-9de1-e71475df3faa";
+
+      const dbRes = await fetch(`https://api.notion.com/v1/databases/${MEMO_DB_ID}`, {
+        headers: notionNewHeaders,
+      });
+      const dbData = await dbRes.json();
+      const dataSourceId = dbData.data_sources?.[0]?.id || null;
+      let dbProps = dbData.properties || {};
+
+      if (dataSourceId) {
+        const dsMetaRes = await fetch(`https://api.notion.com/v1/data_sources/${dataSourceId}`, {
+          headers: notionNewHeaders,
+        });
+        if (dsMetaRes.ok) {
+          const dsMeta = await dsMetaRes.json();
+          if (dsMeta.properties) dbProps = dsMeta.properties;
+        }
+      }
+
+      const titleKey = Object.keys(dbProps).find((k) => dbProps[k].type === "title") || "이름";
+      const groupKey = Object.keys(dbProps).find((k) => dbProps[k].type === "select" || dbProps[k].type === "status") || "";
+      const noteKey = Object.keys(dbProps).find((k) => dbProps[k].type === "rich_text") || "";
+
+      const readAllBlocksText = async (pageId) => {
+        let allText = "";
+        let cursor = undefined;
+        while (true) {
+          const blockUrl = new URL(`https://api.notion.com/v1/blocks/${pageId}/children`);
+          blockUrl.searchParams.set("page_size", "100");
+          if (cursor) blockUrl.searchParams.set("start_cursor", cursor);
+
+          const bRes = await fetch(blockUrl.toString(), { headers: notionHeaders });
+          if (!bRes.ok) break;
+          const bData = await bRes.json();
+          for (const b of (bData.results || [])) {
+            const rt = b[b.type]?.rich_text || [];
+            allText += rt.map((t) => t.plain_text).join("");
+          }
+          if (!bData.has_more || !bData.next_cursor) break;
+          cursor = bData.next_cursor;
+        }
+        return allText;
+      };
+
+      const writeBlocksToPage = async (existingPage, titleText, serializedText) => {
+        let pageId = existingPage?.id || null;
+
+        if (!pageId) {
+          const parentObj = dataSourceId
+            ? { type: "data_source_id", data_source_id: dataSourceId }
+            : { database_id: MEMO_DB_ID };
+          const createRes = await fetch("https://api.notion.com/v1/pages", {
+            method: "POST",
+            headers: dataSourceId ? notionNewHeaders : notionHeaders,
+            body: JSON.stringify({
+              parent: parentObj,
+              properties: {
+                [titleKey]: { title: [{ text: { content: titleText } }] },
+              },
+            }),
+          });
+          if (!createRes.ok) {
+            const errTxt = await createRes.text();
+            return { ok: false, error: `page_create_failed: ${errTxt}` };
+          }
+          const cData = await createRes.json();
+          pageId = cData.id;
+        }
+
+        const oldRes = await fetch(`https://api.notion.com/v1/blocks/${pageId}/children?page_size=100`, {
+          headers: notionHeaders,
+        });
+        if (oldRes.ok) {
+          const oldData = await oldRes.json();
+          await Promise.all(
+            (oldData.results || []).map((blk) =>
+              fetch(`https://api.notion.com/v1/blocks/${blk.id}`, {
+                method: "DELETE",
+                headers: notionHeaders,
+              })
+            )
+          );
+        }
+
+        const blocks = [];
+        for (let i = 0; i < serializedText.length; i += 1800) {
+          blocks.push({
+            object: "block",
+            type: "paragraph",
+            paragraph: {
+              rich_text: [{ type: "text", text: { content: serializedText.slice(i, i + 1800) } }],
+            },
+          });
+        }
+        if (blocks.length === 0) {
+          blocks.push({
+            object: "block",
+            type: "paragraph",
+            paragraph: { rich_text: [{ type: "text", text: { content: "{}" } }] },
+          });
+        }
+
+        for (let i = 0; i < blocks.length; i += 100) {
+          const appendRes = await fetch(`https://api.notion.com/v1/blocks/${pageId}/children`, {
+            method: "PATCH",
+            headers: notionHeaders,
+            body: JSON.stringify({ children: blocks.slice(i, i + 100) }),
+          });
+          if (!appendRes.ok) {
+            const errTxt = await appendRes.text();
+            return { ok: false, error: `block_append_failed: ${errTxt}` };
+          }
+        }
+
+        return { ok: true, pageId };
+      };
+
+      const queryEndpoint = dataSourceId
+        ? `https://api.notion.com/v1/data_sources/${dataSourceId}/query`
+        : `https://api.notion.com/v1/databases/${MEMO_DB_ID}/query`;
+
+      if (request.method === "GET") {
+        const qRes = await fetch(queryEndpoint, {
+          method: "POST",
+          headers: dataSourceId ? notionNewHeaders : notionHeaders,
+          body: JSON.stringify({ sorts: [{ timestamp: "created_time", direction: "ascending" }] }),
+        });
+        const qData = await qRes.json();
+
+        let chatMemo = null;
+        const rawItems = await Promise.all(
+          (qData.results || []).map(async (page) => {
+            const p = page.properties || {};
+            const title = p[titleKey]?.title?.map((t) => t.plain_text).join("") || "";
+            const group = groupKey
+              ? (p[groupKey]?.select?.name || p[groupKey]?.status?.name || "쿠폰")
+              : "쿠폰";
+
+            if (title === "__CHAT_MEMO__") {
+              const blockText = await readAllBlocksText(page.id);
+              const propText = noteKey ? (p[noteKey]?.rich_text || []).map((t) => t.plain_text).join("") : "";
+              const rawJson = blockText || propText;
+              try {
+                const parsed = JSON.parse(rawJson);
+                if (parsed && typeof parsed === "object") {
+                  chatMemo = parsed;
+                }
+              } catch (e) {}
+              return { pageId: page.id, title, group, note: "" };
+            }
+
+            let note = noteKey ? (p[noteKey]?.rich_text?.map((t) => t.plain_text).join("") || "") : "";
+            if (!note && title !== "__RAID_STATE__" && title !== "__DDAY_STATE__") {
+              note = await readAllBlocksText(page.id);
+            }
+
+            return { pageId: page.id, title, group, note };
+          })
+        );
+
+        const items = rawItems.filter(
+          (it) =>
+            it.title !== "__RAID_STATE__" &&
+            it.title !== "__DDAY_STATE__" &&
+            it.title !== "__CHAT_MEMO__"
+        );
+
+        return new Response(JSON.stringify({ ok: true, items, chatMemo }), {
+          headers: noStoreJsonHeaders,
+        });
+      }
+
+      if (request.method === "POST") {
+        const body = await request.json();
+
+        if (body.chatMemo && typeof body.chatMemo === "object") {
+          const qRes = await fetch(queryEndpoint, {
+            method: "POST",
+            headers: dataSourceId ? notionNewHeaders : notionHeaders,
+            body: JSON.stringify({
+              filter: { property: titleKey, title: { equals: "__CHAT_MEMO__" } },
+            }),
+          });
+          const qData = await qRes.json();
+          const existingChatPage = (qData.results || [])[0] || null;
+          const result = await writeBlocksToPage(
+            existingChatPage,
+            "__CHAT_MEMO__",
+            JSON.stringify(body.chatMemo)
+          );
+
+          return new Response(JSON.stringify({ ...result, chatMemo: body.chatMemo }), {
+            headers: noStoreJsonHeaders,
+          });
+        }
+
+        const act = body.action;
+
+        if ((act === "delete" || act === "remove") && body.pageId) {
+          const delRes = await fetch(`https://api.notion.com/v1/pages/${body.pageId}`, {
+            method: "PATCH",
+            headers: notionHeaders,
+            body: JSON.stringify({ archived: true }),
+          });
+          return new Response(JSON.stringify({ ok: delRes.ok }), {
+            headers: noStoreJsonHeaders,
+          });
+        }
+
+        const properties = {};
+        if (typeof body.title === "string") {
+          properties[titleKey] = { title: [{ text: { content: body.title || "새 메모" } }] };
+        }
+        if (typeof body.note === "string" && noteKey) {
+          properties[noteKey] = { rich_text: [{ text: { content: body.note } }] };
+        }
+        if (body.group && groupKey && dbProps[groupKey]) {
+          const gType = dbProps[groupKey].type;
+          properties[groupKey] = gType === "status"
+            ? { status: { name: body.group } }
+            : { select: { name: body.group } };
+        }
+
+        if (act === "create" || act === "add") {
+          const parentObj = dataSourceId
+            ? { type: "data_source_id", data_source_id: dataSourceId }
+            : { database_id: MEMO_DB_ID };
+
+          const payload = { parent: parentObj, properties };
+          if (typeof body.note === "string" && body.note && !noteKey) {
+            payload.children = [
+              {
+                object: "block",
+                type: "paragraph",
+                paragraph: { rich_text: [{ text: { content: body.note } }] },
+              },
+            ];
+          }
+
+          let cRes = await fetch("https://api.notion.com/v1/pages", {
+            method: "POST",
+            headers: dataSourceId ? notionNewHeaders : notionHeaders,
+            body: JSON.stringify(payload),
+          });
+          let cData = await cRes.json();
+
+          if (!cRes.ok && groupKey && properties[groupKey]) {
+            delete properties[groupKey];
+            cRes = await fetch("https://api.notion.com/v1/pages", {
+              method: "POST",
+              headers: dataSourceId ? notionNewHeaders : notionHeaders,
+              body: JSON.stringify({ ...payload, properties }),
+            });
+            cData = await cRes.json();
+          }
+
+          return new Response(JSON.stringify({ ok: cRes.ok, pageId: cData.id }), {
+            headers: noStoreJsonHeaders,
+          });
+        }
+
+        if ((act === "update" || act === "edit") && body.pageId) {
+          let patchOk = true;
+          if (Object.keys(properties).length > 0) {
+            const pRes = await fetch(`https://api.notion.com/v1/pages/${body.pageId}`, {
+              method: "PATCH",
+              headers: notionHeaders,
+              body: JSON.stringify({ properties }),
+            });
+            patchOk = pRes.ok;
+          }
+          if (typeof body.note === "string" && !noteKey) {
+            const bRes = await fetch(`https://api.notion.com/v1/blocks/${body.pageId}/children`, {
+              headers: notionHeaders,
+            });
+            const bData = await bRes.json();
+            for (const blk of (bData.results || [])) {
+              await fetch(`https://api.notion.com/v1/blocks/${blk.id}`, {
+                method: "DELETE",
+                headers: notionHeaders,
+              });
+            }
+            if (body.note) {
+              await fetch(`https://api.notion.com/v1/blocks/${body.pageId}/children`, {
+                method: "PATCH",
+                headers: notionHeaders,
+                body: JSON.stringify({
+                  children: [
+                    {
+                      object: "block",
+                      type: "paragraph",
+                      paragraph: { rich_text: [{ text: { content: body.note } }] },
+                    },
+                  ],
+                }),
+              });
+            }
+          }
+          return new Response(JSON.stringify({ ok: patchOk }), {
+            headers: noStoreJsonHeaders,
+          });
+        }
+      }
+    }
+
+    // ★ 6. 갤러리 DB 조회 (GET /gallery) ★
+    if (url.pathname === "/gallery" && request.method === "GET") {
+      const notionRes = await fetch(`https://api.notion.com/v1/databases/41a4d62f-4cd6-8056-9c97-f7bd2ce7e15d/query`, {
+        method: "POST",
+        headers: notionHeaders,
+        body: JSON.stringify({
+          sorts: [{ timestamp: "created_time", direction: "descending" }],
+        }),
+      });
+
+      const data = await notionRes.json();
+      const photos = [];
+
+      for (const page of (data.results || [])) {
+        const props = page.properties || {};
+        const titleProp = Object.values(props).find((p) => p.type === "title");
+        const title = titleProp?.title?.map((t) => t.plain_text).join("").trim() || "";
+        const dateProp = Object.values(props).find((p) => p.type === "date");
+        const rawDate = dateProp?.date?.start || page.created_time || "";
+        const date = rawDate ? rawDate.slice(0, 10).replace(/-/g, ".") : "";
+        const files = props["사진"]?.files || [];
+
+        for (const f of files) {
+          const imgUrl = f.type === "file" ? f.file?.url : f.external?.url;
+          if (imgUrl) {
+            photos.push({ url: imgUrl, title, date });
+          }
+        }
+      }
+
+      return new Response(JSON.stringify(photos), {
+        headers: { ...corsHeaders, "Content-Type": "application/json; charset=utf-8" },
+      });
+    }
+
+    // ★ 7. 일정표 숙련도 / 출발 체크박스 변경 (POST) ★
+    if (request.method === "POST") {
+      try {
+        const body = await request.json();
+        if (body.pageId) {
+          const targetDb = await findScheduleDb();
+          let dbProps = targetDb?.properties || {};
+
+          if (targetDb?.data_sources?.[0]?.id) {
+            const dsRes = await fetch(`https://api.notion.com/v1/data_sources/${targetDb.data_sources[0].id}`, {
+              headers: notionNewHeaders,
+            });
+            if (dsRes.ok) {
+              const dsData = await dsRes.json();
+              if (dsData.properties) dbProps = dsData.properties;
+            }
+          }
+
+          const departureKey = findDepartureCheckboxKey(dbProps, null);
+          const properties = {};
+
+          if (body.proficiency) {
+            const profProp = dbProps["숙련도"];
+            if (profProp?.type === "select") {
+              properties["숙련도"] = { select: { name: body.proficiency } };
+            } else {
+              properties["숙련도"] = { status: { name: body.proficiency } };
+            }
+          }
+
+          if (typeof body.cleared === "boolean") {
+            properties[departureKey] = { checkbox: body.cleared };
+          }
+
+          if (Object.keys(properties).length > 0) {
+            const patchRes = await fetch(`https://api.notion.com/v1/pages/${body.pageId}`, {
+              method: "PATCH",
+              headers: notionHeaders,
+              body: JSON.stringify({ properties }),
+            });
+            const patchData = await patchRes.json();
+            return new Response(JSON.stringify({ ok: patchRes.ok, data: patchData }), {
+              status: patchRes.status,
+              headers: noStoreJsonHeaders,
+            });
+          }
+        }
+      } catch (err) {
+        return new Response(JSON.stringify({ ok: false, error: err?.message || "error" }), {
+          status: 400,
+          headers: noStoreJsonHeaders,
+        });
+      }
+    }
+
+    // ★ 8. 일정 목록 조회 (GET) ★
+    const targetDb = await findScheduleDb();
+
+    if (!targetDb) {
+      return new Response(JSON.stringify([]), {
+        headers: noStoreJsonHeaders,
+      });
+    }
+
+    let dbProps = targetDb.properties || {};
+    if (targetDb?.data_sources?.[0]?.id) {
+      const dsRes = await fetch(`https://api.notion.com/v1/data_sources/${targetDb.data_sources[0].id}`, {
+        headers: notionNewHeaders,
+      });
+      if (dsRes.ok) {
+        const dsData = await dsRes.json();
+        if (dsData.properties) dbProps = dsData.properties;
+      }
+    }
+
+    const response = await fetch(`https://api.notion.com/v1/databases/${targetDb.id}/query`, {
+      method: "POST",
+      headers: notionHeaders,
+      body: JSON.stringify({
+        filter: { property: "날짜", date: { is_not_empty: true } },
+        sorts: [{ property: "날짜", direction: "ascending" }],
+      }),
+    });
+
+    const data = await response.json();
+
+    const events = (data.results || []).map((page) => {
+      const props = page.properties || {};
+      const titleProp = Object.values(props).find((p) => p.type === "title");
+      const title = titleProp?.title?.map((t) => t.plain_text).join("").trim() || "새 페이지";
+      const start = props["날짜"]?.date?.start || "";
+      const date = start.slice(0, 10);
+      const time = start.includes("T") ? start.slice(11, 16) : "";
+      const difficulty = props["난이도"]?.select?.name || "";
+      const proficiency = props["숙련도"]?.status?.name || props["숙련도"]?.select?.name || "숙련도 미지정";
+
+      const departureKey = findDepartureCheckboxKey(dbProps, props);
+      const cleared = Boolean(props[departureKey]?.checkbox);
+      const status = cleared ? "출발" : "";
+
+      const getText = (p) => {
+        if (!p) return "";
+        if (p.type === "rich_text") return p.rich_text.map((t) => t.plain_text).join("");
+        if (p.type === "multi_select") return p.multi_select.map((s) => s.name).join(", ");
+        if (p.type === "people") return p.people.map((person) => person.name).join(", ");
+        return "";
+      };
+
+      const members = getText(props["참여자"] || props["파티원"] || props["명단"]);
+      const memo = getText(props["메모"] || props["비고"] || props["내용"] || props["설명"]);
+
+      return { pageId: page.id, date, time, title, difficulty, proficiency, status, cleared, members, memo };
+    });
+
+    return new Response(JSON.stringify(events), {
+      headers: noStoreJsonHeaders,
+    });
+  },
+};
