@@ -67,11 +67,18 @@
     --lv-fg: #938985;
     --raid-tag-fg: #9E8F94;
     --raid-tag-active-fg: #D4597E;
-    --heart-fill: #F7E8EC;
-    --heart-stroke: #E9B8C6;
-    --heart-active-fill: #F28BA8;
-    --heart-active-stroke: #E36B8E;
-    --heart-shadow: drop-shadow(0 2px 4px rgba(242, 139, 168, 0.35));
+    --heart-fill: #F4EFF2;
+    --heart-stroke: #D6C8CE;
+    --heart-shadow: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.14));
+
+    /* 난이도별 하트 컬러: 노말/1단계=노랑, 하드/2단계=빨강, 나이트메어/3단계=보라 */
+    --tier-normal-fill: #F6C84C;
+    --tier-normal-stroke: #D8A41E;
+    --tier-hard-fill: #EE6B6E;
+    --tier-hard-stroke: #C94548;
+    --tier-nightmare-fill: #A879E8;
+    --tier-nightmare-stroke: #7F4CC9;
+
     --cat-btn-bg: #FFFFFF;
     --cat-btn-hover-bg: #FDF5F7;
     --cat-btn-border: #E5A4B8;
@@ -132,9 +139,15 @@
       --raid-tag-active-fg: #F5A3BC;
       --heart-fill: #342B36;
       --heart-stroke: #6E4F5E;
-      --heart-active-fill: #F28BA8;
-      --heart-active-stroke: #F7AFC4;
-      --heart-shadow: drop-shadow(0 2px 5px rgba(242, 139, 168, 0.45));
+      --heart-shadow: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.35));
+
+      --tier-normal-fill: #F7CE5B;
+      --tier-normal-stroke: #FFE28A;
+      --tier-hard-fill: #F2797C;
+      --tier-hard-stroke: #FFB0B2;
+      --tier-nightmare-fill: #B88CF2;
+      --tier-nightmare-stroke: #DEC6FF;
+
       --cat-btn-bg: #26242E;
       --cat-btn-hover-bg: #332B38;
       --cat-btn-border: #6E495A;
@@ -195,9 +208,15 @@
     --raid-tag-active-fg: #F5A3BC;
     --heart-fill: #342B36;
     --heart-stroke: #6E4F5E;
-    --heart-active-fill: #F28BA8;
-    --heart-active-stroke: #F7AFC4;
-    --heart-shadow: drop-shadow(0 2px 5px rgba(242, 139, 168, 0.45));
+    --heart-shadow: drop-shadow(0 2px 5px rgba(0, 0, 0, 0.35));
+
+    --tier-normal-fill: #F7CE5B;
+    --tier-normal-stroke: #FFE28A;
+    --tier-hard-fill: #F2797C;
+    --tier-hard-stroke: #FFB0B2;
+    --tier-nightmare-fill: #B88CF2;
+    --tier-nightmare-stroke: #DEC6FF;
+
     --cat-btn-bg: #26242E;
     --cat-btn-hover-bg: #332B38;
     --cat-btn-border: #6E495A;
@@ -521,6 +540,7 @@
   }
   .heart-btn:hover { transform: scale(1.18); }
   .heart-btn:active { transform: scale(0.9); }
+
   .heart-svg {
     width: 14px;
     height: 14px;
@@ -529,9 +549,21 @@
     stroke-width: 1.8;
     transition: all 0.18s ease;
   }
-  .heart-slot.checked .heart-svg {
-    fill: var(--heart-active-fill);
-    stroke: var(--heart-active-stroke);
+
+  /* 난이도별 체크 시 색상: 노말/1단계=노랑, 하드/2단계=빨강, 나이트메어/3단계=보라 */
+  .heart-slot.tier-normal.checked .heart-svg {
+    fill: var(--tier-normal-fill);
+    stroke: var(--tier-normal-stroke);
+    filter: var(--heart-shadow);
+  }
+  .heart-slot.tier-hard.checked .heart-svg {
+    fill: var(--tier-hard-fill);
+    stroke: var(--tier-hard-stroke);
+    filter: var(--heart-shadow);
+  }
+  .heart-slot.tier-nightmare.checked .heart-svg {
+    fill: var(--tier-nightmare-fill);
+    stroke: var(--tier-nightmare-stroke);
     filter: var(--heart-shadow);
   }
 
@@ -677,6 +709,16 @@
     { code: "3노",  minLv: 1680, group: "3막" }
   ];
 
+  // 노말/1단계 = 노랑, 하드/2단계 = 빨강, 나이트메어/3단계 = 보라
+  function getDifficultyClass(code) {
+    const str = String(code || "").trim();
+    if (!str || str === "-") return "tier-normal";
+    if (str.endsWith("나") || str.endsWith("3")) return "tier-nightmare";
+    if (str.endsWith("하") || str.endsWith("2")) return "tier-hard";
+    if (str.endsWith("노") || str.endsWith("1")) return "tier-normal";
+    return "tier-normal";
+  }
+
   function parseNumericLv(lvText) {
     const num = parseFloat(String(lvText || "").replace(/,/g, ""));
     return Number.isFinite(num) ? num : 0;
@@ -782,6 +824,7 @@
   };
 
   let lastLocalEditAt = 0;
+  let isSavingRemote = false;
 
   function normalizeState(raw) {
     if (!raw || typeof raw !== "object") return null;
@@ -832,7 +875,7 @@
 
   function mergeRemoteWithRecentLocal(remoteState, localState) {
     if (!localState || localState.weekKey !== remoteState.weekKey) return remoteState;
-    if ((Date.now() - lastLocalEditAt) > 6000) return remoteState;
+    if ((Date.now() - lastLocalEditAt) > 15000 && !isSavingRemote) return remoteState;
 
     const merged = {
       ...remoteState,
@@ -850,12 +893,11 @@
         return;
       }
       const remR = merged.rosters[idx];
-      const remCharMap = new Map((remR.chars || []).map(c => [c.name, c]));
       const locCharMap = new Map((locR.chars || []).map(c => [c.name, c]));
 
       const combinedChars = (remR.chars || []).map(remC => {
         const locC = locCharMap.get(remC.name);
-        if (locC && (locC.updatedAt || 0) > (remC.updatedAt || 0)) {
+        if (locC && (locC.updatedAt || 0) >= (remC.updatedAt || 0)) {
           return locC;
         }
         return remC;
@@ -940,6 +982,7 @@
   }
 
   async function syncActiveRosterFullChars() {
+    if (isSavingRemote || (Date.now() - lastLocalEditAt) < 5000) return;
     const active = getActiveRoster();
     if (!active) return;
     const queryName = active.chars?.[0]?.name || active.id;
@@ -978,7 +1021,7 @@
       const oldSig = active.chars.map(c => `${c.name}:${c.lvText}:${(c.raidNames || []).join(",")}`).join("|");
       const newSig = newChars.map(c => `${c.name}:${c.lvText}:${(c.raidNames || []).join(",")}`).join("|");
 
-      if (oldSig !== newSig) {
+      if (oldSig !== newSig && !isSavingRemote && (Date.now() - lastLocalEditAt) >= 5000) {
         active.chars = newChars;
         active.id = list[0].name;
         active.label = list[0].name;
@@ -1001,12 +1044,24 @@
       }
     } catch (e) {}
 
-   try {
+    if (isSavingRemote || (Date.now() - lastLocalEditAt) < 1500) {
+      return;
+    }
+
+    try {
       const res = await fetch(`${API_BASE}/raid-check?t=${Date.now()}`, { cache: "no-store" });
       const data = await res.json();
       const resNorm = normalizeState(data && data.state);
       if (resNorm) {
-        state = mergeRemoteWithRecentLocal(resNorm.normalized, localNorm);
+        const currentLocal = (() => {
+          try {
+            return normalizeState(JSON.parse(localStorage.getItem(STORAGE_KEY)))?.normalized || state;
+          } catch (e) {
+            return state;
+          }
+        })();
+
+        state = mergeRemoteWithRecentLocal(resNorm.normalized, currentLocal);
         try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
         render();
         if (resNorm.weekChanged) saveState();
@@ -1022,15 +1077,20 @@
     lastLocalEditAt = state.updatedAt;
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
     clearTimeout(saveTimer);
-    saveTimer = setTimeout(() => {
-      fetch(`${API_BASE}/raid-check`, {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ state })
-      }).catch(() => {});
+    saveTimer = setTimeout(async () => {
+      isSavingRemote = true;
+      try {
+        await fetch(`${API_BASE}/raid-check`, {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ state })
+        });
+      } catch (e) {} finally {
+        isSavingRemote = false;
+      }
     }, 200);
   }
-  
+
   function getActiveRoster() {
     if (!Array.isArray(state.rosters) || state.rosters.length === 0) return null;
     return state.rosters.find(r => r.id === state.activeId) || state.rosters[0];
@@ -1056,7 +1116,9 @@
   });
 
   setInterval(() => {
-    if (!document.hidden) loadState();
+    if (!document.hidden && !isSavingRemote && (Date.now() - lastLocalEditAt) > 3000) {
+      loadState();
+    }
   }, 5000);
 
   let delConfirmTimer = null;
@@ -1355,12 +1417,15 @@
         heartsDiv.className = "hearts";
 
         checks.forEach((checked, hIdx) => {
+          const raidCode = raidNames[hIdx] || "-";
+          const tierClass = getDifficultyClass(raidCode);
+
           const slotDiv = document.createElement("div");
-          slotDiv.className = "heart-slot" + (checked ? " checked" : "");
+          slotDiv.className = `heart-slot ${tierClass}` + (checked ? " checked" : "");
 
           const lblSpan = document.createElement("span");
           lblSpan.className = "raid-mini-lbl";
-          lblSpan.textContent = raidNames[hIdx] || "-";
+          lblSpan.textContent = raidCode;
           lblSpan.title = "클릭 시 레이드 변경";
           lblSpan.onclick = (e) => cycleRaidName(cIdx, hIdx, e);
 
