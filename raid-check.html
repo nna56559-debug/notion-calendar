@@ -72,7 +72,7 @@
     --heart-stroke: #D6C8CE;
     --heart-shadow: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.12));
 
-    /* 스크린샷 난이도 칩 컬러 매칭: 노말/1단계=노랑, 하드/2단계=빨강, 나이트메어/3단계=보라 */
+    /* 난이도별 하트 컬러: 노말/1단계=연노랑, 하드/2단계=연핑크/빨강, 나이트메어/3단계=연보라 */
     --tier-normal-fill: #FBF0C9;
     --tier-normal-stroke: #E5CE7D;
     --tier-hard-fill: #FADDE2;
@@ -436,9 +436,9 @@
     display: none;
     flex-direction: column;
     gap: 3px;
-    min-width: 168px;
-    max-width: 230px;
-    max-height: 220px;
+    min-width: 196px;
+    max-width: 260px;
+    max-height: 230px;
     overflow-y: auto;
     background: var(--pop-bg);
     border: 1.5px solid var(--pop-border);
@@ -661,7 +661,7 @@
     transition: all 0.18s ease;
   }
 
-  /* 난이도별 체크 시 색상: 노말/1단계=노랑, 하드/2단계=빨강, 나이트메어/3단계=보라 */
+  /* 난이도별 체크 시 색상: 노말/1단계=연노랑, 하드/2단계=연핑크/빨강, 나이트메어/3단계=연보라 */
   .heart-slot.tier-normal.checked .heart-svg {
     fill: var(--tier-normal-fill);
     stroke: var(--tier-normal-stroke);
@@ -809,23 +809,37 @@
     halmosi: "할모시"
   };
 
+  // 벨가르딘 -> 지평 -> 세르카 -> 종막 -> 4막 -> 3막 순 정렬
   const RAID_TIERS = [
-    { code: "벨나", minLv: 1780, group: "벨가" },
-    { code: "벨하", minLv: 1770, group: "벨가" },
-    { code: "벨노", minLv: 1750, group: "벨가" },
-    { code: "지3",  minLv: 1750, group: "지평" },
-    { code: "세나", minLv: 1750, group: "세르카" },
-    { code: "세하", minLv: 1730, group: "세르카" },
-    { code: "종하", minLv: 1730, group: "종막" },
-    { code: "지2",  minLv: 1720, group: "지평" },
-    { code: "4하",  minLv: 1720, group: "4막" },
-    { code: "세노", minLv: 1710, group: "세르카" },
-    { code: "종노", minLv: 1710, group: "종막" },
-    { code: "지1",  minLv: 1700, group: "지평" },
-    { code: "4노",  minLv: 1700, group: "4막" },
-    { code: "3하",  minLv: 1700, group: "3막" },
-    { code: "3노",  minLv: 1680, group: "3막" }
+    { code: "벨나", fullName: "벨가르딘 나메", minLv: 1780, group: "벨가" },
+    { code: "벨하", fullName: "벨가르딘 하드", minLv: 1770, group: "벨가" },
+    { code: "벨노", fullName: "벨가르딘 노말", minLv: 1750, group: "벨가" },
+
+    { code: "지3",  fullName: "지평 3단계",     minLv: 1750, group: "지평" },
+    { code: "지2",  fullName: "지평 2단계",     minLv: 1720, group: "지평" },
+    { code: "지1",  fullName: "지평 1단계",     minLv: 1700, group: "지평" },
+
+    { code: "세나", fullName: "세르카 나메",   minLv: 1750, group: "세르카" },
+    { code: "세하", fullName: "세르카 하드",   minLv: 1730, group: "세르카" },
+    { code: "세노", fullName: "세르카 노말",   minLv: 1710, group: "세르카" },
+
+    { code: "종하", fullName: "종막 하드",     minLv: 1730, group: "종막" },
+    { code: "종노", fullName: "종막 노말",     minLv: 1710, group: "종막" },
+
+    { code: "4하",  fullName: "4막 하드",       minLv: 1720, group: "4막" },
+    { code: "4노",  fullName: "4막 노말",       minLv: 1700, group: "4막" },
+
+    { code: "3하",  fullName: "3막 하드",       minLv: 1700, group: "3막" },
+    { code: "3노",  fullName: "3막 노말",       minLv: 1680, group: "3막" }
   ];
+
+  const RAID_FULL_NAME_MAP = Object.fromEntries(RAID_TIERS.map(r => [r.code, r.fullName]));
+
+  function getRaidFullName(code) {
+    const str = String(code || "").trim();
+    if (!str || str === "-") return "-";
+    return RAID_FULL_NAME_MAP[str] || str;
+  }
 
   function getDifficultyClass(code) {
     const str = String(code || "").trim();
@@ -1274,10 +1288,10 @@
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "picker-item";
-        const raidsPreview = (ch.raidNames || []).join("·");
+        const raidsPreview = (ch.raidNames || []).map(getRaidFullName).join(" · ");
         btn.innerHTML = `
           <span>${ch.name}</span>
-          <span class="picker-sub">${ch.lvText ? ch.lvText + " · " : ""}${raidsPreview}</span>
+          <span class="picker-sub">${raidsPreview}</span>
         `;
         btn.onclick = () => {
           pickerState.step = "slot";
@@ -1329,7 +1343,7 @@
         btn.className = "picker-item";
         btn.innerHTML = `
           <span>${sIdx + 1}번째 슬롯</span>
-          <span class="picker-sub">${raidNames[sIdx] || "-"}</span>
+          <span class="picker-sub">${getRaidFullName(raidNames[sIdx])}</span>
         `;
         btn.onclick = () => {
           pickerState.step = "raid";
@@ -1370,11 +1384,12 @@
       pop.appendChild(head);
 
       candidates.forEach((code) => {
+        const fullName = getRaidFullName(code);
         const btn = document.createElement("button");
         btn.type = "button";
         btn.className = "picker-item" + (code === currentRaid ? " active" : "");
         btn.innerHTML = `
-          <span>${code}</span>
+          <span>${fullName}</span>
           <span class="picker-sub">${code === currentRaid ? "현재" : ""}</span>
         `;
         btn.onclick = () => {
