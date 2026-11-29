@@ -144,15 +144,15 @@
 
       --lv-purple-bg: #3A3154;
       --lv-purple-border: #56487D;
-      --lv-purple-fg: #D5C6FA;
+      --lv-purple-fg: #EAE3FF;
 
       --lv-yellow-bg: #453B22;
       --lv-yellow-border: #695830;
-      --lv-yellow-fg: #F0D486;
+      --lv-yellow-fg: #FFF0C2;
 
       --lv-pink-bg: #4A2832;
       --lv-pink-border: #6E3B4A;
-      --lv-pink-fg: #F7B0BE;
+      --lv-pink-fg: #FFE0E7;
 
       --chip-bg: #25222E;
       --chip-border: #3F384D;
@@ -162,8 +162,8 @@
       --chip-active-fg: #FFFFFF;
 
       --tooltip-bg: #FFFFFF;
-      --tooltip-ring: #383342;
-      --tooltip-fg: #2B2629;
+      --tooltip-ring: #E8E4EC;
+      --tooltip-fg: #FFFFFF;
 
       --scroll-thumb: #4B3846;
       --empty-fg: #878296;
@@ -239,15 +239,15 @@
 
     --lv-purple-bg: #3A3154;
     --lv-purple-border: #56487D;
-    --lv-purple-fg: #D5C6FA;
+    --lv-purple-fg: #EAE3FF;
 
     --lv-yellow-bg: #453B22;
     --lv-yellow-border: #695830;
-    --lv-yellow-fg: #F0D486;
+    --lv-yellow-fg: #FFF0C2;
 
     --lv-pink-bg: #4A2832;
     --lv-pink-border: #6E3B4A;
-    --lv-pink-fg: #F7B0BE;
+    --lv-pink-fg: #FFE0E7;
 
     --chip-bg: #25222E;
     --chip-border: #3F384D;
@@ -257,8 +257,8 @@
     --chip-active-fg: #FFFFFF;
 
     --tooltip-bg: #FFFFFF;
-    --tooltip-ring: #383342;
-    --tooltip-fg: #2B2629;
+    --tooltip-ring: #E8E4EC;
+    --tooltip-fg: #FFFFFF;
 
     --scroll-thumb: #4B3846;
     --empty-fg: #878296;
@@ -495,7 +495,7 @@
   }
   .dot.empty { background: transparent; }
 
-  /* 호버 말풍선: 흰색 배경 + 외곽선 + 난이도별 라인 색깔 */
+  /* 호버 말풍선: 흰색 본체 + 난이도별 필 */
   .hover-tooltip {
     position: fixed;
     z-index: 9999;
@@ -508,7 +508,7 @@
     line-height: 1.35;
     padding: 8px 10px;
     border-radius: 16px;
-    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.14);
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.18);
     max-width: 320px;
     white-space: normal;
     word-break: keep-all;
@@ -522,8 +522,8 @@
     transform: translate(-50%, -100%) translateY(-4px);
   }
   .tooltip-line {
-    padding: 4px 10px;
-    border-radius: 10px;
+    padding: 5px 12px;
+    border-radius: 999px;
     background: #F9F5F7;
     color: var(--tooltip-fg);
     display: flex;
@@ -532,16 +532,15 @@
     gap: 5px;
   }
   .tooltip-time {
-    font-size: 10.5px;
+    font-size: 11px;
     font-weight: 800;
-    opacity: 0.9;
     flex-shrink: 0;
   }
   .tooltip-line.lv-purple { background: var(--lv-purple-bg); color: var(--lv-purple-fg); }
   .tooltip-line.lv-yellow { background: var(--lv-yellow-bg); color: var(--lv-yellow-fg); }
   .tooltip-line.lv-pink { background: var(--lv-pink-bg); color: var(--lv-pink-fg); }
   .tooltip-line + .tooltip-line {
-    margin-top: 4px;
+    margin-top: 5px;
   }
 
   .cal-footer {
