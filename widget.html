@@ -27,13 +27,12 @@
     --month-fg: #AED9EB;
     --wk-fg: #AED9EB;
     --wknd-fg: #E5A5B4;
-    --sel-bg: #FDF0F4;
-    --sel-outline: #F49BB8;
+    --sel-bg: #FBF1F4;
     --day-fg: #4A4442;
     --day-hover-bg: #FCEEF2;
     --muted-fg: #B5AEAB;
     --weekend-fg: #B85C6A;
-    --sel-day-fg: #D96B8A;
+    --sel-day-fg: #9E8F94;
     --dot-fg: #9ED5EB;
     --reset-fg: #B5ABA8;
     --nav-fg: #AED9EB;
@@ -124,8 +123,7 @@
       --month-fg: #9BD0F0;
       --wk-fg: #9BD0F0;
       --wknd-fg: #F5A3BC;
-      --sel-bg: #2E2028;
-      --sel-outline: #F28BA8;
+      --sel-bg: #36232C;
       --day-fg: #EFEAF0;
       --day-hover-bg: #2A2229;
       --muted-fg: #7C7582;
@@ -220,8 +218,7 @@
     --month-fg: #9BD0F0;
     --wk-fg: #9BD0F0;
     --wknd-fg: #F5A3BC;
-    --sel-bg: #2E2028;
-    --sel-outline: #F28BA8;
+    --sel-bg: #36232C;
     --day-fg: #EFEAF0;
     --day-hover-bg: #2A2229;
     --muted-fg: #7C7582;
@@ -458,11 +455,6 @@
     cursor: pointer;
     transition: all 0.14s ease;
   }
-  .day-wrap.selected {
-    background: var(--sel-bg);
-    outline: 2px solid var(--sel-outline);
-    outline-offset: 0px;
-  }
 
   .day {
     width: 31px;
@@ -480,16 +472,16 @@
   .day.muted { color: var(--muted-fg); font-weight: 500; }
   .day.weekend { color: var(--weekend-fg); }
 
+  .day.selected:not(.has-event):not(.today) {
+    background: var(--sel-bg);
+    color: var(--sel-day-fg);
+    font-weight: 800;
+  }
+
   .day.has-event { background: #F6B4CA !important; color: #FFFFFF !important; font-weight: 800; }
   .day.today {
     background: #B0DFEF !important;
     color: #FFFFFF !important;
-    font-weight: 800;
-  }
-
-  .day-wrap.selected .day:not(.has-event):not(.today) {
-    background: transparent;
-    color: var(--sel-day-fg);
     font-weight: 800;
   }
 
@@ -1144,11 +1136,11 @@
 
       const wrap = document.createElement("div");
       wrap.className = "day-wrap";
-      if (dateStr === selectedDate) wrap.classList.add("selected");
 
       const cell = document.createElement("div");
       cell.className = "day";
       if (dow === 0 || dow === 6) cell.classList.add("weekend");
+      if (dateStr === selectedDate) cell.classList.add("selected");
       if (hasEv) cell.classList.add("has-event");
       if (dateStr === todayStr) cell.classList.add("today");
       cell.textContent = d;
