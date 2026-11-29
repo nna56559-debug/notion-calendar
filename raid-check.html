@@ -31,8 +31,9 @@
     --badge-fg: #C95B7A;
     --pop-bg: #FFFFFF;
     --pop-border: #F5DCE3;
-    --pop-shadow: 0 6px 16px rgba(201, 91, 122, 0.14);
+    --pop-shadow: 0 8px 22px rgba(201, 91, 122, 0.16);
     --pop-item-fg: #5C5350;
+    --pop-item-sub: #9B9094;
     --pop-item-hover-bg: #FDF5F7;
     --reset-fg: #AED9EB;
     --reset-hover-fg: #E58FA7;
@@ -71,7 +72,7 @@
     --heart-stroke: #D6C8CE;
     --heart-shadow: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.12));
 
-    /* 스크린샷 난이도 칩 컬러 매칭 */
+    /* 스크린샷 난이도 칩 컬러 매칭: 노말/1단계=노랑, 하드/2단계=빨강, 나이트메어/3단계=보라 */
     --tier-normal-fill: #FBF0C9;
     --tier-normal-stroke: #E5CE7D;
     --tier-hard-fill: #FADDE2;
@@ -101,8 +102,9 @@
       --badge-fg: #F5A3BC;
       --pop-bg: #24232B;
       --pop-border: #3F394D;
-      --pop-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+      --pop-shadow: 0 8px 22px rgba(0, 0, 0, 0.55);
       --pop-item-fg: #E2DDF0;
+      --pop-item-sub: #9E97B3;
       --pop-item-hover-bg: #2F2C3B;
       --reset-fg: #7CB4CE;
       --reset-hover-fg: #F5A3BC;
@@ -170,8 +172,9 @@
     --badge-fg: #F5A3BC;
     --pop-bg: #24232B;
     --pop-border: #3F394D;
-    --pop-shadow: 0 8px 20px rgba(0, 0, 0, 0.5);
+    --pop-shadow: 0 8px 22px rgba(0, 0, 0, 0.55);
     --pop-item-fg: #E2DDF0;
+    --pop-item-sub: #9E97B3;
     --pop-item-hover-bg: #2F2C3B;
     --reset-fg: #7CB4CE;
     --reset-hover-fg: #F5A3BC;
@@ -350,6 +353,7 @@
   }
 
   .roster-select-wrap {
+    position: relative;
     display: flex;
     align-items: center;
     gap: 4px;
@@ -371,7 +375,7 @@
     color: var(--sel-fg);
     cursor: pointer;
     outline: none;
-    max-width: 124px;
+    max-width: 112px;
     text-overflow: ellipsis;
   }
   .roster-select:hover { background-color: var(--sel-hover); }
@@ -403,6 +407,117 @@
     font-size: 10px;
   }
 
+  .raid-edit-btn {
+    border: 1px solid var(--badge-border);
+    background: var(--badge-bg);
+    color: var(--badge-fg);
+    font-family: inherit;
+    font-size: 10.5px;
+    font-weight: 800;
+    height: 21px;
+    padding: 0 7px;
+    border-radius: 7px;
+    cursor: pointer;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.15s ease;
+  }
+  .raid-edit-btn:hover {
+    background: var(--badge-hover);
+  }
+
+  .raid-picker-popover {
+    position: absolute;
+    top: calc(100% + 5px);
+    left: 0;
+    z-index: 40;
+    display: none;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 168px;
+    max-width: 230px;
+    max-height: 220px;
+    overflow-y: auto;
+    background: var(--pop-bg);
+    border: 1.5px solid var(--pop-border);
+    border-radius: 12px;
+    padding: 5px;
+    box-shadow: var(--pop-shadow);
+  }
+  .raid-picker-popover.open {
+    display: flex;
+  }
+  .raid-picker-popover::-webkit-scrollbar { width: 3px; }
+  .raid-picker-popover::-webkit-scrollbar-thumb { background: var(--scroll-thumb); border-radius: 999px; }
+
+  .picker-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 2px 6px 4px;
+    border-bottom: 1px solid var(--row-border);
+    margin-bottom: 2px;
+  }
+  .picker-title {
+    font-size: 10px;
+    font-weight: 800;
+    color: var(--badge-fg);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .picker-back {
+    border: none;
+    background: transparent;
+    color: var(--pop-item-sub);
+    font-family: inherit;
+    font-size: 10px;
+    font-weight: 800;
+    cursor: pointer;
+    padding: 1px 4px;
+    border-radius: 4px;
+    flex-shrink: 0;
+  }
+  .picker-back:hover {
+    background: var(--pop-item-hover-bg);
+    color: var(--badge-fg);
+  }
+
+  .picker-item {
+    border: none;
+    background: transparent;
+    color: var(--pop-item-fg);
+    font-family: inherit;
+    font-size: 10.5px;
+    font-weight: 800;
+    text-align: left;
+    padding: 5px 7px;
+    border-radius: 7px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    transition: all 0.12s ease;
+  }
+  .picker-item:hover {
+    background: var(--pop-item-hover-bg);
+    color: var(--badge-fg);
+  }
+  .picker-item.active {
+    background: var(--badge-bg);
+    color: var(--badge-fg);
+  }
+  .picker-sub {
+    font-size: 9.5px;
+    font-weight: 700;
+    color: var(--pop-item-sub);
+    flex-shrink: 0;
+  }
+
   .search-box {
     display: flex;
     align-items: center;
@@ -410,7 +525,7 @@
     flex-shrink: 0;
   }
   .search-input {
-    width: 82px;
+    width: 78px;
     border: 1px solid var(--inp-border);
     background: var(--inp-bg);
     border-radius: 7px;
@@ -517,12 +632,8 @@
     color: var(--raid-tag-fg);
     letter-spacing: -0.3px;
     white-space: nowrap;
-    cursor: pointer;
     user-select: none;
     transition: color 0.15s ease;
-  }
-  .raid-mini-lbl:hover {
-    color: var(--raid-tag-active-fg);
   }
   .heart-slot.checked .raid-mini-lbl {
     color: var(--raid-tag-active-fg);
@@ -550,6 +661,7 @@
     transition: all 0.18s ease;
   }
 
+  /* 난이도별 체크 시 색상: 노말/1단계=노랑, 하드/2단계=빨강, 나이트메어/3단계=보라 */
   .heart-slot.tier-normal.checked .heart-svg {
     fill: var(--tier-normal-fill);
     stroke: var(--tier-normal-stroke);
@@ -602,12 +714,17 @@
       gap: 4px;
     }
     .roster-select {
-      max-width: 92px;
+      max-width: 80px;
       font-size: 10px;
-      padding: 3px 18px 3px 7px;
+      padding: 3px 16px 3px 6px;
+    }
+    .raid-edit-btn {
+      font-size: 9.5px;
+      padding: 0 5px;
+      height: 20px;
     }
     .search-input {
-      width: 66px;
+      width: 60px;
       font-size: 10px;
       padding: 2.5px 5px;
     }
@@ -663,9 +780,11 @@
     </div>
 
     <div class="sub-bar">
-      <div class="roster-select-wrap">
+      <div class="roster-select-wrap" id="rosterSelectWrap">
         <select class="roster-select" id="rosterSelect" onchange="selectRoster(this.value)" title="원정대 선택"></select>
         <button type="button" class="roster-del-btn" id="rosterDelBtn" onclick="handleDeleteRoster()" title="현재 원정대 목록 삭제">×</button>
+        <button type="button" class="raid-edit-btn" id="raidEditBtn" onclick="toggleRaidPicker(event)" title="캐릭터별 슬롯 레이드 변경">레이드 변경</button>
+        <div class="raid-picker-popover" id="raidPickerPopover" onclick="event.stopPropagation()"></div>
       </div>
       <div class="search-box">
         <input type="text" class="search-input" id="searchInput" onkeydown="if(event.key==='Enter') searchRoster()">
@@ -708,7 +827,6 @@
     { code: "3노",  minLv: 1680, group: "3막" }
   ];
 
-  // 노말/1단계 = 연노랑, 하드/2단계 = 연핑크/빨강, 나이트메어/3단계 = 연보라
   function getDifficultyClass(code) {
     const str = String(code || "").trim();
     if (!str || str === "-") return "tier-normal";
@@ -824,6 +942,14 @@
 
   let lastLocalEditAt = 0;
   let isSavingRemote = false;
+
+  // 레이드 변경 팝업 상태: step = 'char' | 'slot' | 'raid'
+  let pickerState = {
+    open: false,
+    step: "char",
+    charIdx: null,
+    slotIdx: null
+  };
 
   function normalizeState(raw) {
     if (!raw || typeof raw !== "object") return null;
@@ -1097,6 +1223,7 @@
 
   function toggleCatMenu(e) {
     if (e) e.stopPropagation();
+    closeRaidPicker();
     const pop = document.getElementById("catPopover");
     if (pop) pop.classList.toggle("open");
   }
@@ -1106,8 +1233,184 @@
     if (pop) pop.classList.remove("open");
   }
 
+  function closeRaidPicker() {
+    pickerState.open = false;
+    pickerState.step = "char";
+    pickerState.charIdx = null;
+    pickerState.slotIdx = null;
+    const pop = document.getElementById("raidPickerPopover");
+    if (pop) {
+      pop.classList.remove("open");
+      pop.innerHTML = "";
+    }
+  }
+
+  function renderRaidPicker() {
+    const pop = document.getElementById("raidPickerPopover");
+    if (!pop) return;
+
+    if (!pickerState.open) {
+      pop.classList.remove("open");
+      pop.innerHTML = "";
+      return;
+    }
+
+    const roster = getActiveRoster();
+    if (!roster || !Array.isArray(roster.chars) || roster.chars.length === 0) {
+      closeRaidPicker();
+      return;
+    }
+
+    pop.innerHTML = "";
+    pop.classList.add("open");
+
+    if (pickerState.step === "char") {
+      const head = document.createElement("div");
+      head.className = "picker-head";
+      head.innerHTML = `<span class="picker-title">캐릭터 선택</span>`;
+      pop.appendChild(head);
+
+      roster.chars.forEach((ch, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "picker-item";
+        const raidsPreview = (ch.raidNames || []).join("·");
+        btn.innerHTML = `
+          <span>${ch.name}</span>
+          <span class="picker-sub">${ch.lvText ? ch.lvText + " · " : ""}${raidsPreview}</span>
+        `;
+        btn.onclick = () => {
+          pickerState.step = "slot";
+          pickerState.charIdx = idx;
+          pickerState.slotIdx = null;
+          renderRaidPicker();
+        };
+        pop.appendChild(btn);
+      });
+      return;
+    }
+
+    const ch = roster.chars[pickerState.charIdx];
+    if (!ch) {
+      pickerState.step = "char";
+      renderRaidPicker();
+      return;
+    }
+
+    if (pickerState.step === "slot") {
+      const head = document.createElement("div");
+      head.className = "picker-head";
+
+      const titleSpan = document.createElement("span");
+      titleSpan.className = "picker-title";
+      titleSpan.textContent = `${ch.name} · 슬롯 선택`;
+
+      const backBtn = document.createElement("button");
+      backBtn.type = "button";
+      backBtn.className = "picker-back";
+      backBtn.textContent = "이전";
+      backBtn.onclick = () => {
+        pickerState.step = "char";
+        pickerState.charIdx = null;
+        renderRaidPicker();
+      };
+
+      head.appendChild(titleSpan);
+      head.appendChild(backBtn);
+      pop.appendChild(head);
+
+      const raidNames = Array.isArray(ch.raidNames) && ch.raidNames.length === 3
+        ? ch.raidNames
+        : getDefaultEndRaids(ch.lvText);
+
+      [0, 1, 2].forEach((sIdx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "picker-item";
+        btn.innerHTML = `
+          <span>${sIdx + 1}번째 슬롯</span>
+          <span class="picker-sub">${raidNames[sIdx] || "-"}</span>
+        `;
+        btn.onclick = () => {
+          pickerState.step = "raid";
+          pickerState.slotIdx = sIdx;
+          renderRaidPicker();
+        };
+        pop.appendChild(btn);
+      });
+      return;
+    }
+
+    if (pickerState.step === "raid") {
+      const sIdx = pickerState.slotIdx ?? 0;
+      const raidNames = Array.isArray(ch.raidNames) && ch.raidNames.length === 3
+        ? ch.raidNames
+        : getDefaultEndRaids(ch.lvText);
+      const currentRaid = raidNames[sIdx] || "-";
+      const candidates = getEligibleRaidCodes(ch.lvText);
+
+      const head = document.createElement("div");
+      head.className = "picker-head";
+
+      const titleSpan = document.createElement("span");
+      titleSpan.className = "picker-title";
+      titleSpan.textContent = `${ch.name} · ${sIdx + 1}슬롯`;
+
+      const backBtn = document.createElement("button");
+      backBtn.type = "button";
+      backBtn.className = "picker-back";
+      backBtn.textContent = "슬롯";
+      backBtn.onclick = () => {
+        pickerState.step = "slot";
+        renderRaidPicker();
+      };
+
+      head.appendChild(titleSpan);
+      head.appendChild(backBtn);
+      pop.appendChild(head);
+
+      candidates.forEach((code) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "picker-item" + (code === currentRaid ? " active" : "");
+        btn.innerHTML = `
+          <span>${code}</span>
+          <span class="picker-sub">${code === currentRaid ? "현재" : ""}</span>
+        `;
+        btn.onclick = () => {
+          const nowTs = Date.now();
+          const nextNames = [...raidNames];
+          nextNames[sIdx] = code;
+          ch.raidNames = nextNames;
+          ch.customRaids = true;
+          ch.updatedAt = nowTs;
+          roster.updatedAt = nowTs;
+          closeRaidPicker();
+          render();
+          saveState();
+        };
+        pop.appendChild(btn);
+      });
+    }
+  }
+
+  function toggleRaidPicker(e) {
+    if (e) e.stopPropagation();
+    closeCatMenu();
+    if (pickerState.open) {
+      closeRaidPicker();
+      return;
+    }
+    pickerState.open = true;
+    pickerState.step = "char";
+    pickerState.charIdx = null;
+    pickerState.slotIdx = null;
+    renderRaidPicker();
+  }
+
   document.addEventListener("click", () => {
     closeCatMenu();
+    closeRaidPicker();
   });
 
   document.addEventListener("visibilitychange", () => {
@@ -1115,7 +1418,7 @@
   });
 
   setInterval(() => {
-    if (!document.hidden && !isSavingRemote && (Date.now() - lastLocalEditAt) > 3000) {
+    if (!document.hidden && !isSavingRemote && !pickerState.open && (Date.now() - lastLocalEditAt) > 3000) {
       loadState();
     }
   }, 5000);
@@ -1141,6 +1444,7 @@
   function selectCategory(cat) {
     if (!CAT_LABELS[cat]) return;
     closeCatMenu();
+    closeRaidPicker();
     clearConfirmStates();
     state.activeCat = cat;
     render();
@@ -1149,6 +1453,7 @@
 
   function selectRoster(id) {
     clearConfirmStates();
+    closeRaidPicker();
     state.activeId = id;
     render();
     saveState();
@@ -1157,6 +1462,7 @@
 
   function handleDeleteRoster() {
     if (state.rosters.length === 0) return;
+    closeRaidPicker();
     const delBtn = document.getElementById("rosterDelBtn");
     if (!delBtn.classList.contains("confirming")) {
       delBtn.classList.add("confirming");
@@ -1181,6 +1487,7 @@
   function handleManualReset() {
     const roster = getActiveRoster();
     if (!roster) return;
+    closeRaidPicker();
     const resetBtn = document.getElementById("resetBtn");
     if (!resetBtn.classList.contains("confirming")) {
       resetBtn.classList.add("confirming");
@@ -1217,6 +1524,7 @@
     if (!keyword) return;
 
     clearConfirmStates();
+    closeRaidPicker();
     btn.textContent = "조회중";
     btn.disabled = true;
 
@@ -1311,26 +1619,6 @@
     saveState();
   }
 
-  function cycleRaidName(charIdx, slotIdx, e) {
-    if (e) e.stopPropagation();
-    const roster = getActiveRoster();
-    if (!roster) return;
-    const ch = roster.chars[charIdx];
-    const pool = getEligibleRaidCodes(ch.lvText);
-    if (pool.length <= 1) return;
-
-    const nowTs = Date.now();
-    const current = ch.raidNames[slotIdx];
-    const curIdx = pool.indexOf(current);
-    const nextCode = pool[(curIdx + 1) % pool.length];
-    ch.raidNames[slotIdx] = nextCode;
-    ch.customRaids = true;
-    ch.updatedAt = nowTs;
-    roster.updatedAt = nowTs;
-    render();
-    saveState();
-  }
-
   function toggleCategoryCheck(charIdx, catKey) {
     const roster = getActiveRoster();
     if (!roster) return;
@@ -1352,7 +1640,10 @@
 
     const selectEl = document.getElementById("rosterSelect");
     const delBtnEl = document.getElementById("rosterDelBtn");
+    const editBtnEl = document.getElementById("raidEditBtn");
     selectEl.innerHTML = "";
+
+    const activeRoster = getActiveRoster();
 
     if (state.rosters.length === 0) {
       const opt = document.createElement("option");
@@ -1361,6 +1652,8 @@
       selectEl.appendChild(opt);
       selectEl.disabled = true;
       delBtnEl.style.display = "none";
+      editBtnEl.style.display = "none";
+      closeRaidPicker();
     } else {
       selectEl.disabled = false;
       state.rosters.forEach((r, idx) => {
@@ -1372,12 +1665,12 @@
         selectEl.appendChild(opt);
       });
       delBtnEl.style.display = "flex";
+      editBtnEl.style.display = (isRaid && activeRoster && activeRoster.chars.length > 0) ? "inline-flex" : "none";
     }
 
     const listEl = document.getElementById("charList");
     listEl.innerHTML = "";
 
-    const activeRoster = getActiveRoster();
     if (!activeRoster || activeRoster.chars.length === 0) {
       listEl.innerHTML = `<div class="empty-guide">닉네임을 검색해 원정대를 추가해 주세요</div>`;
       return;
@@ -1425,8 +1718,6 @@
           const lblSpan = document.createElement("span");
           lblSpan.className = "raid-mini-lbl";
           lblSpan.textContent = raidCode;
-          lblSpan.title = "클릭 시 레이드 변경";
-          lblSpan.onclick = (e) => cycleRaidName(cIdx, hIdx, e);
 
           const btn = document.createElement("button");
           btn.type = "button";
@@ -1459,6 +1750,10 @@
 
       listEl.appendChild(row);
     });
+
+    if (pickerState.open) {
+      renderRaidPicker();
+    }
   }
 
   render();
