@@ -345,6 +345,7 @@
   }
 
   .sub-bar {
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -352,7 +353,6 @@
   }
 
   .roster-select-wrap {
-    position: relative;
     display: flex;
     align-items: center;
     gap: 4px;
@@ -413,7 +413,7 @@
     font-family: inherit;
     font-size: 10.5px;
     font-weight: 800;
-    height: 21px;
+    height: 22px;
     padding: 0 7px;
     border-radius: 7px;
     cursor: pointer;
@@ -430,7 +430,7 @@
   .raid-picker-popover {
     position: absolute;
     top: calc(100% + 5px);
-    left: 0;
+    right: 0;
     z-index: 40;
     display: none;
     flex-direction: column;
@@ -788,13 +788,13 @@
       <div class="roster-select-wrap" id="rosterSelectWrap">
         <select class="roster-select" id="rosterSelect" onchange="selectRoster(this.value)" title="원정대 선택"></select>
         <button type="button" class="roster-del-btn" id="rosterDelBtn" onclick="handleDeleteRoster()" title="현재 원정대 목록 삭제">×</button>
-        <button type="button" class="raid-edit-btn" id="raidEditBtn" onclick="toggleRaidPicker(event)" title="캐릭터별 슬롯 레이드 변경">레이드 변경</button>
-        <div class="raid-picker-popover" id="raidPickerPopover" onclick="event.stopPropagation()"></div>
       </div>
       <div class="search-box">
+        <button type="button" class="raid-edit-btn" id="raidEditBtn" onclick="toggleRaidPicker(event)" title="캐릭터별 슬롯 레이드 변경">레이드 변경</button>
         <input type="text" class="search-input" id="searchInput" onkeydown="if(event.key==='Enter') searchRoster()">
         <button type="button" class="search-btn" id="searchBtn" onclick="searchRoster()">검색</button>
       </div>
+      <div class="raid-picker-popover" id="raidPickerPopover" onclick="event.stopPropagation()"></div>
     </div>
 
     <div class="char-list" id="charList"></div>
