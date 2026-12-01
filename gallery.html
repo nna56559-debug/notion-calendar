@@ -7,7 +7,7 @@
   @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
   html, body { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif; background: transparent; width: 100%; overflow: hidden; }
-  body { padding: 4px; }
+  body { padding: 3px; }
 
   :root {
     --page-bg: transparent;
@@ -107,35 +107,35 @@
     width: 100%;
     background: var(--box-bg);
     border: 1.5px solid var(--box-border);
-    border-radius: 20px;
-    padding: 8px 10px;
+    border-radius: 18px;
+    padding: 6px 8px;
     box-shadow: var(--box-shadow);
     display: flex;
     flex-direction: column;
     overflow: hidden;
   }
 
-  /* 1열(6장) 크기에 맞춘 높이 + 세로 스크롤 */
+  /* 1열(6장)이 임베드 안에 딱 맞도록 구성 + 세로 스크롤 */
   .grid {
     --cols: 6;
-    --gap: 8px;
+    --gap: 6px;
     display: grid;
     grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
     gap: var(--gap);
-    max-height: 116px;
+    max-height: 102px;
     overflow-y: auto;
     overflow-x: hidden;
-    padding-right: 4px;
+    padding-right: 3px;
     scroll-behavior: smooth;
   }
-  .grid::-webkit-scrollbar { width: 5px; }
+  .grid::-webkit-scrollbar { width: 4px; }
   .grid::-webkit-scrollbar-track { background: var(--scroll-track); border-radius: 999px; }
   .grid::-webkit-scrollbar-thumb { background: var(--scroll-thumb); border-radius: 999px; }
 
   .g-card {
     display: flex;
     flex-direction: column;
-    border-radius: 12px;
+    border-radius: 10px;
     overflow: hidden;
     border: 1.5px solid var(--card-border);
     background: var(--card-bg);
@@ -184,7 +184,7 @@
     z-index: 50;
     align-items: center;
     justify-content: center;
-    padding: 6px 10px;
+    padding: 5px 8px;
   }
   .modal.open { display: flex; }
 
@@ -196,13 +196,13 @@
     max-height: 100%;
     background: var(--modal-bg);
     border: 1.5px solid var(--modal-border);
-    border-radius: 15px;
-    padding: 6px 10px;
+    border-radius: 14px;
+    padding: 5px 9px;
     display: flex;
     flex-direction: row;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
+    gap: 8px;
     box-shadow: var(--modal-shadow);
     animation: popIn 0.15s ease;
   }
@@ -213,7 +213,7 @@
     max-height: 100%;
     width: auto;
     max-width: 34%;
-    border-radius: 10px;
+    border-radius: 9px;
     object-fit: cover;
     background: var(--thumb-bg);
     display: block;
@@ -227,10 +227,10 @@
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    padding-right: 28px;
+    padding-right: 26px;
   }
   .modal-title {
-    font-size: 12px;
+    font-size: 11.5px;
     font-weight: 800;
     color: var(--modal-title-fg);
     overflow: hidden;
@@ -238,27 +238,27 @@
     white-space: nowrap;
   }
   .modal-date {
-    font-size: 10.5px;
+    font-size: 10px;
     font-weight: 700;
     color: var(--modal-date-fg);
     background: var(--date-bg);
     border: 1px solid var(--date-border);
-    padding: 2px 8px;
+    padding: 2px 7px;
     border-radius: 999px;
     flex-shrink: 0;
   }
   .close-btn {
     position: absolute;
     top: 50%;
-    right: 8px;
+    right: 7px;
     transform: translateY(-50%);
-    width: 24px;
-    height: 24px;
+    width: 22px;
+    height: 22px;
     border-radius: 50%;
     border: 1.5px solid var(--modal-border);
     background: var(--close-bg);
     color: var(--close-fg);
-    font-size: 12px;
+    font-size: 11.5px;
     font-weight: 800;
     cursor: pointer;
     display: flex;
@@ -273,15 +273,15 @@
       padding: 2px;
     }
     .gallery-box {
-      border-radius: 16px;
-      padding: 8px;
+      border-radius: 15px;
+      padding: 6px;
     }
     .grid {
-      --gap: 6px;
-      max-height: 98px;
+      --gap: 5px;
+      max-height: 88px;
     }
     .g-card {
-      border-radius: 10px;
+      border-radius: 9px;
     }
     .modal-title {
       font-size: 10.5px;
@@ -323,7 +323,7 @@
   const galleryBox = document.getElementById("galleryBox");
 
   function notifyHostHeight() {
-    const h = Math.ceil(galleryBox.getBoundingClientRect().height) + 8;
+    const h = Math.ceil(galleryBox.getBoundingClientRect().height) + 6;
     if (window.parent && window.parent !== window && h > 0) {
       window.parent.postMessage({ type: "embed-resize", height: h }, "*");
     }
