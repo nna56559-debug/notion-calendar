@@ -77,7 +77,7 @@
 
     --tooltip-bg: #FFFFFF;
     --tooltip-ring: #E8E4EC;
-    --tooltip-fg: #FFFFFF;
+    --tooltip-fg: #3D3836;
 
     --scroll-thumb: #F3D2DC;
     --empty-fg: #B8AFA9;
@@ -179,9 +179,9 @@
       --chip-active-border: #D96B8A;
       --chip-active-fg: #FFFFFF;
 
-      --tooltip-bg: #FFFFFF;
-      --tooltip-ring: #E8E4EC;
-      --tooltip-fg: #FFFFFF;
+      --tooltip-bg: #23212B;
+      --tooltip-ring: #524866;
+      --tooltip-fg: #F4F2F8;
 
       --scroll-thumb: #4B3846;
       --empty-fg: #878296;
@@ -283,9 +283,9 @@
     --chip-active-border: #D96B8A;
     --chip-active-fg: #FFFFFF;
 
-    --tooltip-bg: #FFFFFF;
-    --tooltip-ring: #E8E4EC;
-    --tooltip-fg: #FFFFFF;
+    --tooltip-bg: #23212B;
+    --tooltip-ring: #524866;
+    --tooltip-fg: #F4F2F8;
 
     --scroll-thumb: #4B3846;
     --empty-fg: #878296;
@@ -364,7 +364,6 @@
     min-height: 0;
   }
 
-  /* 상단 헤더: 월 제목 + 태그 필터 바(드래그/휠 스크롤) + 컨트롤 */
   .cal-top-bar {
     display: flex;
     align-items: center;
@@ -499,7 +498,6 @@
     border-color: var(--chip-active-border);
   }
 
-  /* 테두리 없는 구분선 달력 */
   .cal-board {
     flex: 1 1 0;
     min-height: 0;
@@ -598,13 +596,12 @@
     color: var(--today-fg);
   }
 
-  /* 일정이 넘치면 스크롤 가능 */
   .day-events {
     flex: 1 1 0;
     min-height: 0;
     display: flex;
     flex-direction: column;
-    gap: 2px;
+    gap: 2.5px;
     overflow-y: auto;
     overflow-x: hidden;
     padding-right: 1px;
@@ -617,8 +614,8 @@
     font-size: 10px;
     font-weight: 700;
     line-height: 1.25;
-    padding: 2px 5px;
-    border-radius: 5px;
+    padding: 2.5px 5px;
+    border-radius: 6px;
     background: var(--lv-default-bg);
     border: 1px solid var(--lv-default-border);
     color: var(--lv-default-fg);
@@ -627,8 +624,14 @@
     text-overflow: ellipsis;
     display: flex;
     align-items: center;
-    gap: 3px;
+    gap: 4px;
     flex-shrink: 0;
+    cursor: pointer;
+    transition: transform 0.1s ease, filter 0.1s ease;
+  }
+  .cal-ev-pill:hover {
+    filter: brightness(0.96);
+    transform: translateY(-0.5px);
   }
   .cal-ev-pill.lv-purple {
     background: var(--lv-purple-bg);
@@ -659,52 +662,65 @@
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
+    min-width: 0;
   }
 
-  /* 호버 말풍선 (위/아래 자동 플립 및 경계 보정) */
+  /* 선택한 일정 1개만 띄우는 말풍선 */
   .hover-tooltip {
     position: fixed;
     z-index: 9999;
     pointer-events: none;
     background: var(--tooltip-bg);
     color: var(--tooltip-fg);
-    border: 2px solid var(--tooltip-ring);
+    border: 1.5px solid var(--tooltip-ring);
     font-size: 11.5px;
     font-weight: 800;
     line-height: 1.35;
-    padding: 8px 10px;
-    border-radius: 16px;
-    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.18);
-    max-width: 320px;
+    padding: 7px 10px;
+    border-radius: 14px;
+    box-shadow: 0 8px 22px rgba(0, 0, 0, 0.24);
+    max-width: min(260px, calc(100vw - 16px));
     white-space: normal;
     word-break: keep-all;
-    text-align: center;
+    text-align: left;
     opacity: 0;
-    transition: opacity 0.14s ease;
+    transition: opacity 0.12s ease;
   }
   .hover-tooltip.visible {
     opacity: 1;
   }
   .tooltip-line {
-    padding: 5px 12px;
-    border-radius: 999px;
-    background: #F9F5F7;
-    color: var(--tooltip-fg);
+    padding: 5px 10px;
+    border-radius: 10px;
+    background: var(--lv-default-bg);
+    color: var(--lv-default-fg);
     display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: 5px;
-  }
-  .tooltip-time {
-    font-size: 11px;
-    font-weight: 800;
-    flex-shrink: 0;
+    flex-direction: column;
+    gap: 3px;
   }
   .tooltip-line.lv-purple { background: var(--lv-purple-bg); color: var(--lv-purple-fg); }
   .tooltip-line.lv-yellow { background: var(--lv-yellow-bg); color: var(--lv-yellow-fg); }
   .tooltip-line.lv-pink { background: var(--lv-pink-bg); color: var(--lv-pink-fg); }
-  .tooltip-line + .tooltip-line {
-    margin-top: 5px;
+  .tooltip-top {
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    flex-wrap: wrap;
+    font-size: 10px;
+    font-weight: 800;
+    opacity: 0.92;
+  }
+  .tooltip-tag-pill {
+    padding: 1px 6px;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.45);
+    font-size: 9.5px;
+    font-weight: 800;
+  }
+  .tooltip-title {
+    font-size: 11.5px;
+    font-weight: 800;
+    line-height: 1.3;
   }
 
   /* 화면 전환 뷰 */
@@ -934,6 +950,36 @@
     white-space: pre-wrap;
     flex-shrink: 0;
   }
+
+  /* 모바일에서 레이드 이름/태그 시인성 확보 */
+  @media (max-width: 600px) {
+    body { padding: 3px; }
+    .widget-shell { height: 640px; }
+    .main-card { padding: 9px 8px; border-radius: 16px; }
+    .month-title { font-size: 13.5px; }
+    .reset-label { font-size: 9.5px; padding: 2.5px 6px; }
+    .nav-btn { height: 22px; min-width: 22px; font-size: 11px; padding: 0 5px; }
+    .day-cell { padding: 3px 2px 2px; }
+    .day-num { font-size: 9.5px; padding: 1px 3px; }
+    .cal-ev-pill {
+      flex-direction: column;
+      align-items: flex-start;
+      gap: 1px;
+      padding: 2px 3.5px;
+      font-size: 8.5px;
+      line-height: 1.18;
+      border-radius: 5px;
+    }
+    .cal-ev-time {
+      font-size: 8px;
+      line-height: 1.1;
+    }
+    .cal-ev-text {
+      width: 100%;
+      font-size: 8.5px;
+      font-weight: 800;
+    }
+  }
 </style>
 </head>
 <body>
@@ -979,7 +1025,7 @@
   </div>
 </div>
 
-<!-- 호버 말풍선 -->
+<!-- 마우스/터치한 해당 일정 1개만 띄우는 말풍선 -->
 <div class="hover-tooltip" id="hoverTooltip"></div>
 
 <script>
@@ -1006,7 +1052,6 @@
   const tooltipEl = document.getElementById("hoverTooltip");
   const raidTagsBar = document.getElementById("raidTagsBar");
 
-  // 태그 바 휠 및 마우스 드래그 가로 스크롤
   raidTagsBar.addEventListener("wheel", (e) => {
     if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
       raidTagsBar.scrollLeft += e.deltaY;
@@ -1253,38 +1298,45 @@
       .replace(/"/g, "&quot;");
   }
 
-  function showDateTooltip(wrapEl, dayEvents) {
-    if (!dayEvents || dayEvents.length === 0) {
+  // 마우스/터치한 일정 1개만 말풍선 표시
+  function showSingleEventTooltip(targetEl, ev) {
+    if (!ev) {
       hideDateTooltip();
       return;
     }
 
+    const lvClass = getLevelColorClass(ev);
+    const timeText = String(ev.time || "").trim();
+    const tagText = extractRaidTag(ev.title);
+    const diffText = String(ev.difficulty || "").trim();
+
+    const metaParts = [];
+    if (timeText) metaParts.push(`<span>${escapeHtml(timeText)}</span>`);
+    if (tagText) metaParts.push(`<span class="tooltip-tag-pill">${escapeHtml(tagText)}</span>`);
+    if (diffText) metaParts.push(`<span class="tooltip-tag-pill">${escapeHtml(diffText)}</span>`);
+
     tooltipEl.className = "hover-tooltip";
-    tooltipEl.innerHTML = dayEvents
-      .map((ev) => {
-        const lvClass = getLevelColorClass(ev);
-        const timeText = String(ev.time || "").trim();
-        const timeHtml = timeText ? `<span class="tooltip-time">${escapeHtml(timeText)}</span>` : "";
-        return `<div class="tooltip-line ${lvClass}">${timeHtml}<span>${escapeHtml(ev.title)}</span></div>`;
-      })
-      .join("");
+    tooltipEl.innerHTML = `
+      <div class="tooltip-line ${lvClass}">
+        ${metaParts.length ? `<div class="tooltip-top">${metaParts.join("")}</div>` : ""}
+        <div class="tooltip-title">${escapeHtml(ev.title)}</div>
+      </div>
+    `;
 
     tooltipEl.classList.add("visible");
     const tipRect = tooltipEl.getBoundingClientRect();
-    const cellRect = wrapEl.getBoundingClientRect();
+    const elRect = targetEl.getBoundingClientRect();
     const pad = 8;
     const gap = 6;
 
-    // 좌우 화면 경계 안으로 보정
-    const desiredLeft = cellRect.left + cellRect.width / 2 - tipRect.width / 2;
+    const desiredLeft = elRect.left + elRect.width / 2 - tipRect.width / 2;
     const clampedLeft = Math.max(
       pad,
       Math.min(window.innerWidth - tipRect.width - pad, desiredLeft)
     );
 
-    // 위쪽 공간이 부족하면 셀 아래로 자동 전환
-    const aboveTop = cellRect.top - tipRect.height - gap;
-    const belowTop = cellRect.bottom + gap;
+    const aboveTop = elRect.top - tipRect.height - gap;
+    const belowTop = elRect.bottom + gap;
     let finalTop;
     if (aboveTop >= pad) {
       finalTop = aboveTop;
@@ -1301,6 +1353,12 @@
   function hideDateTooltip() {
     tooltipEl.classList.remove("visible");
   }
+
+  document.addEventListener("pointerdown", (e) => {
+    if (!e.target.closest(".cal-ev-pill")) {
+      hideDateTooltip();
+    }
+  });
 
   function isEventCleared(ev) {
     if (ev && typeof ev.cleared === "boolean") return ev.cleared;
@@ -1401,8 +1459,30 @@
       titleSpan.textContent = ev.title;
       pill.appendChild(titleSpan);
 
+      // 해당 일정 1개에만 마우스/터치 말풍선 표시
+      pill.addEventListener("mouseenter", () => showSingleEventTooltip(pill, ev));
+      pill.addEventListener("mouseleave", hideDateTooltip);
+
+      let lastTapTime = 0;
       pill.onclick = (e) => {
         e.stopPropagation();
+        const now = Date.now();
+        const isTouchLike = window.matchMedia && window.matchMedia("(hover: none)").matches;
+        if (isTouchLike) {
+          if (now - lastTapTime < 350) {
+            hideDateTooltip();
+            selectedDate = dateStr;
+            returnModeFromRoster = "date";
+            activeRaidId = ev.pageId;
+            viewMode = "roster";
+            syncViews();
+          } else {
+            showSingleEventTooltip(pill, ev);
+          }
+          lastTapTime = now;
+          return;
+        }
+
         hideDateTooltip();
         selectedDate = dateStr;
         returnModeFromRoster = "date";
@@ -1415,11 +1495,6 @@
     });
 
     cell.appendChild(evWrap);
-
-    if (dayEvs.length > 0) {
-      cell.addEventListener("mouseenter", () => showDateTooltip(cell, dayEvs));
-      cell.addEventListener("mouseleave", hideDateTooltip);
-    }
 
     cell.onclick = () => {
       hideDateTooltip();
