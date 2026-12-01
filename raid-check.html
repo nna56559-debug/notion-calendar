@@ -72,7 +72,6 @@
     --heart-stroke: #D6C8CE;
     --heart-shadow: drop-shadow(0 2px 4px rgba(0, 0, 0, 0.12));
 
-    /* 난이도별 하트 컬러: 노말/1단계=연노랑, 하드/2단계=연핑크/빨강, 나이트메어/3단계=연보라 */
     --tier-normal-fill: #FBF0C9;
     --tier-normal-stroke: #E5CE7D;
     --tier-hard-fill: #FADDE2;
@@ -532,7 +531,7 @@
     flex-shrink: 0;
   }
   .search-input {
-    width: 78px;
+    width: 74px;
     border: 1px solid var(--inp-border);
     background: var(--inp-bg);
     border-radius: 7px;
@@ -668,7 +667,6 @@
     transition: all 0.18s ease;
   }
 
-  /* 난이도별 체크 시 색상: 노말/1단계=연노랑, 하드/2단계=연핑크/빨강, 나이트메어/3단계=연보라 */
   .heart-slot.tier-normal.checked .heart-svg {
     fill: var(--tier-normal-fill);
     stroke: var(--tier-normal-stroke);
@@ -721,7 +719,7 @@
       gap: 4px;
     }
     .roster-select {
-      max-width: 80px;
+      max-width: 78px;
       font-size: 10px;
       padding: 3px 16px 3px 6px;
     }
@@ -731,7 +729,7 @@
       height: 20px;
     }
     .search-input {
-      width: 60px;
+      width: 56px;
       font-size: 10px;
       padding: 2.5px 5px;
     }
@@ -810,13 +808,13 @@
 
   const API_BASE = "https://notion-cal.binhaha329.workers.dev";
   const STORAGE_KEY = "lostark_pastel_rosters_v16";
+  const LOCAL_PROTECT_MS = 10 * 60 * 1000;
   const CAT_LABELS = {
     raid: "레이드",
     paradise: "낙원",
     halmosi: "할모시"
   };
 
-  // 벨가르딘 -> 지평 -> 세르카 -> 종막 -> 4막 -> 3막 순 정렬
   const RAID_TIERS = [
     { code: "벨나", fullName: "벨가르딘 나메", minLv: 1780, group: "벨가" },
     { code: "벨하", fullName: "벨가르딘 하드", minLv: 1770, group: "벨가" },
@@ -946,11 +944,11 @@
     };
   }
 
-  function resetCharChecks(c) {
+  function resetCharChecks(c, ts = Date.now()) {
     c.checks = [false, false, false];
     c.paradise = false;
     c.halmosi = false;
-    c.updatedAt = Date.now();
+    c.updatedAt = ts;
   }
 
   let state = {
@@ -964,13 +962,27 @@
   let lastLocalEditAt = 0;
   let isSavingRemote = false;
 
-  // 레이드 변경 팝업 상태: step = 'char' | 'slot' | 'raid'
   let pickerState = {
     open: false,
     step: "char",
     charIdx: null,
     slotIdx: null
   };
+
+  function preferCharSnapshot(primary, fallback) {
+    if (!primary) return fallback;
+    if (!fallback) return primary;
+    const pTs = Number(primary.updatedAt || 0);
+    const fTs = Number(fallback.updatedAt || 0);
+    if (pTs > fTs) return primary;
+    if (fTs > pTs) return fallback;
+
+    const pHasCheck = (primary.checks || []).some(Boolean) || Boolean(primary.paradise) || Boolean(primary.halmosi);
+    const fHasCheck = (fallback.checks || []).some(Boolean) || Boolean(fallback.paradise) || Boolean(fallback.halmosi);
+    if (pHasCheck && !fHasCheck) return primary;
+    if (fHasCheck && !pHasCheck) return fallback;
+    return primary;
+  }
 
   function normalizeState(raw) {
     if (!raw || typeof raw !== "object") return null;
@@ -996,9 +1008,9 @@
     }
 
     let weekChanged = false;
-    if (raw.weekKey !== currentWeek) {
+    if (raw.weekKey && raw.weekKey !== currentWeek) {
       rosters.forEach(r => {
-        (r.chars || []).forEach(resetCharChecks);
+        (r.chars || []).forEach(c => resetCharChecks(c, 0));
       });
       weekChanged = true;
     }
@@ -1021,7 +1033,7 @@
 
   function mergeRemoteWithRecentLocal(remoteState, localState) {
     if (!localState || localState.weekKey !== remoteState.weekKey) return remoteState;
-    if ((Date.now() - lastLocalEditAt) > 15000 && !isSavingRemote) return remoteState;
+    const now = Date.now();
 
     const merged = {
       ...remoteState,
@@ -1043,12 +1055,29 @@
 
       const combinedChars = (remR.chars || []).map(remC => {
         const locC = locCharMap.get(remC.name);
-        if (locC && (locC.updatedAt || 0) >= (remC.updatedAt || 0)) {
-          return locC;
+        if (!locC) return remC;
+        const locAge = now - Number(locC.updatedAt || 0);
+        const isRecentLocal = locAge >= 0 && locAge <= LOCAL_PROTECT_MS;
+        if (isRecentLocal || Number(locC.updatedAt || 0) > Number(remC.updatedAt || 0)) {
+          return preferCharSnapshot(locC, remC);
         }
-        return remC;
+        return preferCharSnapshot(remC, locC);
       });
-      merged.rosters[idx] = { ...remR, chars: combinedChars };
+
+      (locR.chars || []).forEach(locC => {
+        if (!combinedChars.some(c => c.name === locC.name)) {
+          const locAge = now - Number(locC.updatedAt || 0);
+          if (locAge >= 0 && locAge <= LOCAL_PROTECT_MS) {
+            combinedChars.push(locC);
+          }
+        }
+      });
+
+      merged.rosters[idx] = {
+        ...remR,
+        chars: combinedChars,
+        updatedAt: Math.max(Number(remR.updatedAt || 0), Number(locR.updatedAt || 0))
+      };
     });
 
     return merged;
@@ -1057,10 +1086,12 @@
   function checkWeeklyAutoReset() {
     const currentWeek = getCurrentWeekKey();
     if (state.weekKey !== currentWeek) {
+      const nowTs = Date.now();
       state.weekKey = currentWeek;
-      state.updatedAt = Date.now();
+      state.updatedAt = nowTs;
       state.rosters.forEach(r => {
-        (r.chars || []).forEach(resetCharChecks);
+        r.updatedAt = nowTs;
+        (r.chars || []).forEach(c => resetCharChecks(c, nowTs));
       });
       render();
       saveState();
@@ -1219,8 +1250,9 @@
 
   let saveTimer = null;
   function saveState() {
-    state.updatedAt = Date.now();
-    lastLocalEditAt = state.updatedAt;
+    const nowTs = Date.now();
+    state.updatedAt = nowTs;
+    lastLocalEditAt = nowTs;
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
     clearTimeout(saveTimer);
     saveTimer = setTimeout(async () => {
@@ -1234,7 +1266,7 @@
       } catch (e) {} finally {
         isSavingRemote = false;
       }
-    }, 200);
+    }, 100);
   }
 
   function getActiveRoster() {
@@ -1270,7 +1302,7 @@
     const pop = document.getElementById("raidPickerPopover");
     if (!pop) return;
 
-    if (!pickerState.open) {
+    if (!pickerState.open || state.activeCat !== "raid") {
       pop.classList.remove("open");
       pop.innerHTML = "";
       return;
@@ -1418,6 +1450,7 @@
 
   function toggleRaidPicker(e) {
     if (e) e.stopPropagation();
+    if (state.activeCat !== "raid") return;
     closeCatMenu();
     if (pickerState.open) {
       closeRaidPicker();
@@ -1688,6 +1721,7 @@
       });
       delBtnEl.style.display = "flex";
       editBtnEl.style.display = (isRaid && activeRoster && activeRoster.chars.length > 0) ? "inline-flex" : "none";
+      if (!isRaid) closeRaidPicker();
     }
 
     const listEl = document.getElementById("charList");
