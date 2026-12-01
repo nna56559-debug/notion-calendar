@@ -245,6 +245,7 @@
   }
 
   .r-head {
+    position: relative;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -345,7 +346,6 @@
   }
 
   .sub-bar {
-    position: relative;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -531,7 +531,7 @@
     flex-shrink: 0;
   }
   .search-input {
-    width: 74px;
+    width: 78px;
     border: 1px solid var(--inp-border);
     background: var(--inp-bg);
     border-radius: 7px;
@@ -719,7 +719,7 @@
       gap: 4px;
     }
     .roster-select {
-      max-width: 78px;
+      max-width: 82px;
       font-size: 10px;
       padding: 3px 16px 3px 6px;
     }
@@ -729,7 +729,7 @@
       height: 20px;
     }
     .search-input {
-      width: 56px;
+      width: 60px;
       font-size: 10px;
       padding: 2.5px 5px;
     }
@@ -782,6 +782,9 @@
         </div>
         <button type="button" class="r-reset" id="resetBtn" onclick="handleManualReset()" title="현재 카테고리 체크 초기화">↻</button>
       </div>
+
+      <button type="button" class="raid-edit-btn" id="raidEditBtn" onclick="toggleRaidPicker(event)" title="캐릭터별 슬롯 레이드 변경">레이드 변경</button>
+      <div class="raid-picker-popover" id="raidPickerPopover" onclick="event.stopPropagation()"></div>
     </div>
 
     <div class="sub-bar">
@@ -790,11 +793,9 @@
         <button type="button" class="roster-del-btn" id="rosterDelBtn" onclick="handleDeleteRoster()" title="현재 원정대 목록 삭제">×</button>
       </div>
       <div class="search-box">
-        <button type="button" class="raid-edit-btn" id="raidEditBtn" onclick="toggleRaidPicker(event)" title="캐릭터별 슬롯 레이드 변경">레이드 변경</button>
         <input type="text" class="search-input" id="searchInput" onkeydown="if(event.key==='Enter') searchRoster()">
         <button type="button" class="search-btn" id="searchBtn" onclick="searchRoster()">검색</button>
       </div>
-      <div class="raid-picker-popover" id="raidPickerPopover" onclick="event.stopPropagation()"></div>
     </div>
 
     <div class="char-list" id="charList"></div>
