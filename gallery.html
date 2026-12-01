@@ -50,7 +50,7 @@
       --card-border: #3A3646;
       --card-hover-border: #F28BA8;
       --card-hover-shadow: 0 6px 16px rgba(0, 0, 0, 0.5);
-      --thumb-bg: #1F1E26;
+      --thumb-bg: #2B2933;
       --meta-bg: #24232B;
       --title-fg: #F4F2F8;
       --date-fg: #F5A3BC;
@@ -80,7 +80,7 @@
     --card-border: #3A3646;
     --card-hover-border: #F28BA8;
     --card-hover-shadow: 0 6px 16px rgba(0, 0, 0, 0.5);
-    --thumb-bg: #1F1E26;
+    --thumb-bg: #2B2933;
     --meta-bg: #24232B;
     --title-fg: #F4F2F8;
     --date-fg: #F5A3BC;
@@ -115,18 +115,18 @@
     overflow: hidden;
   }
 
-  /* 1줄에 6장 + 세로 스크롤 (1줄 높이에 맞춤) */
+  /* 1열(6장)만 딱 보이도록 JS에서 첫 줄 높이에 맞춰 고정 + 세로 스크롤 */
   .grid {
     --cols: 6;
     --gap: 8px;
     display: grid;
     grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
     gap: var(--gap);
-    max-height: 126px;
     overflow-y: auto;
     overflow-x: hidden;
     padding-right: 4px;
     scroll-behavior: smooth;
+    scroll-snap-type: y proximity;
   }
   .grid::-webkit-scrollbar { width: 5px; }
   .grid::-webkit-scrollbar-track { background: var(--scroll-track); border-radius: 999px; }
@@ -138,29 +138,26 @@
     border-radius: 12px;
     overflow: hidden;
     border: 1.5px solid var(--card-border);
-    background: var(--thumb-bg);
+    background: var(--card-bg);
     cursor: pointer;
-    transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
+    scroll-snap-align: start;
+    transition: transform 0.14s ease, box-shadow 0.14s ease, border-color 0.14s ease;
   }
   .g-card:hover {
-    transform: translateY(-1px);
     border-color: var(--card-hover-border);
     box-shadow: var(--card-hover-shadow);
   }
 
   .g-thumb {
     width: 100%;
-    aspect-ratio: 16 / 9;
+    aspect-ratio: 4 / 3;
     background: var(--thumb-bg);
     overflow: hidden;
-    display: flex;
-    align-items: center;
-    justify-content: center;
   }
   .g-thumb img {
     width: 100%;
     height: 100%;
-    object-fit: contain;
+    object-fit: cover;
     display: block;
   }
 
@@ -218,7 +215,7 @@
     width: auto;
     max-width: 34%;
     border-radius: 10px;
-    object-fit: contain;
+    object-fit: cover;
     background: var(--thumb-bg);
     display: block;
     flex-shrink: 0;
@@ -282,7 +279,6 @@
     }
     .grid {
       --gap: 6px;
-      max-height: 96px;
     }
     .g-card {
       border-radius: 10px;
@@ -324,6 +320,19 @@
   const modalImg = document.getElementById("modalImg");
   const modalTitle = document.getElementById("modalTitle");
   const modalDate = document.getElementById("modalDate");
+
+  let gridResizeObserver = null;
+
+  function syncOneRowHeight(gridEl) {
+    if (!gridEl) return;
+    const firstCard = gridEl.querySelector(".g-card");
+    if (!firstCard) return;
+    const rowHeight = Math.ceil(firstCard.getBoundingClientRect().height);
+    if (rowHeight > 0) {
+      gridEl.style.height = `${rowHeight}px`;
+      gridEl.style.maxHeight = `${rowHeight}px`;
+    }
+  }
 
   function openModal(item) {
     modalImg.src = item.url;
@@ -379,6 +388,16 @@
 
       box.innerHTML = "";
       box.appendChild(grid);
+
+      syncOneRowHeight(grid);
+      requestAnimationFrame(() => syncOneRowHeight(grid));
+
+      if (gridResizeObserver) gridResizeObserver.disconnect();
+      if (typeof ResizeObserver !== "undefined") {
+        gridResizeObserver = new ResizeObserver(() => syncOneRowHeight(grid));
+        gridResizeObserver.observe(grid);
+      }
+      window.addEventListener("resize", () => syncOneRowHeight(grid));
     } catch (e) {
       box.innerHTML = `<div class="empty">사진을 불러오지 못했습니다</div>`;
     }
