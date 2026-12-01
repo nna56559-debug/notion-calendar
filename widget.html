@@ -22,27 +22,22 @@
   :root {
     --page-bg: transparent;
     --card-bg: #FFFFFF;
-    --card-border: #F4DCE3;
-    --card-shadow: 0 6px 22px rgba(235, 168, 188, 0.14);
-    --header-fg: #5A4E52;
-    --month-fg: #D46A8A;
-    --wk-bg: #FDF5F8;
-    --wk-fg: #8E7E84;
-    --wknd-fg: #D46A8A;
-    --grid-line: #F6E5EA;
-    --day-bg: #FFFFFF;
-    --day-muted-bg: #FAF6F8;
-    --day-hover-bg: #FFF7FA;
+    --card-border: #F9E5E9;
+    --card-shadow: 0 4px 18px rgba(244, 182, 198, 0.12);
+    --month-fg: #AED9EB;
+    --wk-fg: #AED9EB;
+    --wknd-fg: #E5A5B4;
+    --sel-bg: #FBF1F4;
     --day-fg: #4A4442;
-    --muted-fg: #B8B0AE;
+    --day-hover-bg: #FCEEF2;
+    --muted-fg: #B5AEAB;
     --weekend-fg: #B85C6A;
-    --today-fg: #2E7FA3;
-    --today-bg: #E6F5FC;
-    --sel-outline: #E87A9B;
-    --reset-fg: #9E9296;
-    --nav-bg: #FDF2F5;
-    --nav-fg: #C95B7A;
-    --nav-hover-bg: #FCE3EA;
+    --sel-day-fg: #9E8F94;
+    --dot-fg: #9ED5EB;
+    --reset-fg: #B5ABA8;
+    --nav-fg: #AED9EB;
+    --nav-hover-bg: #FCEEF2;
+    --nav-hover-fg: #E58FA7;
     --detail-date-fg: #7CBCD9;
     --count-bg: #FFF0F3;
     --count-border: #F8DCE1;
@@ -51,11 +46,7 @@
     --back-border: #F6DCE2;
     --back-fg: #D96B8A;
 
-    /* 난이도 공통 팔레트 (태그 / 달력 일정 바 / 카드 / 말풍선) */
-    --lv-default-bg: #F6EFF4;
-    --lv-default-border: #E5D7E1;
-    --lv-default-fg: #5A4E56;
-
+    /* 난이도 공통 팔레트 (태그 / 카드 / 말풍선 라인) */
     --lv-purple-bg: #EAE2FA;
     --lv-purple-border: #D5C6F5;
     --lv-purple-fg: #684E94;
@@ -71,16 +62,13 @@
     --chip-bg: #FDF7F9;
     --chip-border: #F3DCE2;
     --chip-fg: #7B6F72;
-    --chip-active-bg: #F28BA8;
-    --chip-active-border: #F28BA8;
+    --chip-active-bg: #F6B4CA;
+    --chip-active-border: #F6B4CA;
     --chip-active-fg: #FFFFFF;
 
-    --more-fg: #8A7D82;
-    --more-bg: #FFF2F6;
-
     --tooltip-bg: #FFFFFF;
-    --tooltip-ring: #E8E4EC;
-    --tooltip-fg: #FFFFFF;
+    --tooltip-ring: #F8E3E9;
+    --tooltip-fg: #3D363A;
 
     --scroll-thumb: #F5D5DE;
     --empty-fg: #B8AFA9;
@@ -131,26 +119,21 @@
       --page-bg: #191919;
       --card-bg: #1B1A20;
       --card-border: #383342;
-      --card-shadow: 0 6px 22px rgba(0, 0, 0, 0.45);
-      --header-fg: #EFEAF0;
-      --month-fg: #F5A3BC;
-      --wk-bg: #23212B;
-      --wk-fg: #A8A0BA;
+      --card-shadow: 0 6px 20px rgba(0, 0, 0, 0.42);
+      --month-fg: #9BD0F0;
+      --wk-fg: #9BD0F0;
       --wknd-fg: #F5A3BC;
-      --grid-line: #322D3D;
-      --day-bg: #1E1D24;
-      --day-muted-bg: #18171D;
-      --day-hover-bg: #292633;
+      --sel-bg: #36232C;
       --day-fg: #EFEAF0;
-      --muted-fg: #6D677A;
+      --day-hover-bg: #2A2229;
+      --muted-fg: #7C7582;
       --weekend-fg: #F29BB5;
-      --today-fg: #9BD0F0;
-      --today-bg: #213442;
-      --sel-outline: #F28BA8;
+      --sel-day-fg: #F5A3BC;
+      --dot-fg: #9BD0F0;
       --reset-fg: #9E95A4;
-      --nav-bg: #282532;
-      --nav-fg: #F5A3BC;
-      --nav-hover-bg: #363042;
+      --nav-fg: #9BD0F0;
+      --nav-hover-bg: #2A2229;
+      --nav-hover-fg: #F5A3BC;
       --detail-date-fg: #9BD0F0;
       --count-bg: #36222B;
       --count-border: #573644;
@@ -158,10 +141,6 @@
       --back-bg: #2E2028;
       --back-border: #4D3340;
       --back-fg: #F5A3BC;
-
-      --lv-default-bg: #2B2836;
-      --lv-default-border: #413B52;
-      --lv-default-fg: #E2DDF0;
 
       --lv-purple-bg: #3A3154;
       --lv-purple-border: #56487D;
@@ -181,9 +160,6 @@
       --chip-active-bg: #D96B8A;
       --chip-active-border: #D96B8A;
       --chip-active-fg: #FFFFFF;
-
-      --more-fg: #F5A3BC;
-      --more-bg: #2E222B;
 
       --tooltip-bg: #FFFFFF;
       --tooltip-ring: #E8E4EC;
@@ -238,26 +214,21 @@
     --page-bg: #191919;
     --card-bg: #1B1A20;
     --card-border: #383342;
-    --card-shadow: 0 6px 22px rgba(0, 0, 0, 0.45);
-    --header-fg: #EFEAF0;
-    --month-fg: #F5A3BC;
-    --wk-bg: #23212B;
-    --wk-fg: #A8A0BA;
+    --card-shadow: 0 6px 20px rgba(0, 0, 0, 0.42);
+    --month-fg: #9BD0F0;
+    --wk-fg: #9BD0F0;
     --wknd-fg: #F5A3BC;
-    --grid-line: #322D3D;
-    --day-bg: #1E1D24;
-    --day-muted-bg: #18171D;
-    --day-hover-bg: #292633;
+    --sel-bg: #36232C;
     --day-fg: #EFEAF0;
-    --muted-fg: #6D677A;
+    --day-hover-bg: #2A2229;
+    --muted-fg: #7C7582;
     --weekend-fg: #F29BB5;
-    --today-fg: #9BD0F0;
-    --today-bg: #213442;
-    --sel-outline: #F28BA8;
+    --sel-day-fg: #F5A3BC;
+    --dot-fg: #9BD0F0;
     --reset-fg: #9E95A4;
-    --nav-bg: #282532;
-    --nav-fg: #F5A3BC;
-    --nav-hover-bg: #363042;
+    --nav-fg: #9BD0F0;
+    --nav-hover-bg: #2A2229;
+    --nav-hover-fg: #F5A3BC;
     --detail-date-fg: #9BD0F0;
     --count-bg: #36222B;
     --count-border: #573644;
@@ -265,10 +236,6 @@
     --back-bg: #2E2028;
     --back-border: #4D3340;
     --back-fg: #F5A3BC;
-
-    --lv-default-bg: #2B2836;
-    --lv-default-border: #413B52;
-    --lv-default-fg: #E2DDF0;
 
     --lv-purple-bg: #3A3154;
     --lv-purple-border: #56487D;
@@ -288,9 +255,6 @@
     --chip-active-bg: #D96B8A;
     --chip-active-border: #D96B8A;
     --chip-active-fg: #FFFFFF;
-
-    --more-fg: #F5A3BC;
-    --more-bg: #2E222B;
 
     --tooltip-bg: #FFFFFF;
     --tooltip-ring: #E8E4EC;
@@ -346,33 +310,32 @@
 
   .widget-shell {
     width: 100%;
-    max-width: 780px;
-    height: 660px;
+    max-width: 520px;
+    height: 605px;
     display: flex;
     flex-direction: column;
-    gap: 8px;
+    gap: 10px;
     overflow: hidden;
   }
 
   .card {
     background: var(--card-bg);
     border: 1.5px solid var(--card-border);
-    border-radius: 20px;
+    border-radius: 22px;
     box-shadow: var(--card-shadow);
   }
 
-  /* 상단 태그 필터 바 */
+  /* 1. 캘린더 위 깔끔한 태그 박스 */
   .tag-box-card {
-    padding: 9px 14px;
+    padding: 11px 14px;
     flex-shrink: 0;
   }
 
   .raid-tags-bar {
     display: flex;
     flex-wrap: wrap;
-    align-items: center;
     gap: 6px;
-    max-height: 54px;
+    max-height: 58px;
     overflow-y: auto;
     padding-right: 2px;
   }
@@ -384,10 +347,10 @@
     background: var(--chip-bg);
     color: var(--chip-fg);
     font-family: inherit;
-    font-size: 11px;
+    font-size: 10.5px;
     font-weight: 700;
-    padding: 4px 10px;
-    border-radius: 8px;
+    padding: 3.5px 10px;
+    border-radius: 999px;
     cursor: pointer;
     transition: all 0.14s ease;
     line-height: 1.2;
@@ -416,19 +379,19 @@
     border-color: var(--chip-active-border);
     color: var(--chip-active-fg);
     font-weight: 800;
-    box-shadow: 0 2px 8px rgba(242, 139, 168, 0.35);
+    box-shadow: 0 2px 8px rgba(246, 180, 202, 0.45);
   }
   .tag-empty-hint {
-    font-size: 11px;
+    font-size: 10.5px;
     color: var(--empty-fg);
-    padding: 2px 0;
+    padding: 1px 0;
   }
 
-  /* 메인 캘린더 카드 */
+  /* 2. 메인 카드 */
   .main-card {
     flex: 1 1 0;
     min-height: 0;
-    padding: 12px 14px 10px;
+    padding: 16px 20px 14px;
     display: flex;
     flex-direction: column;
     overflow: hidden;
@@ -441,226 +404,96 @@
     min-height: 0;
   }
 
-  .cal-top-bar {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 8px;
-    margin-bottom: 8px;
+  .cal-header {
+    text-align: center;
+    margin-bottom: 10px;
     flex-shrink: 0;
   }
-
   .month-title {
-    font-size: 16px;
+    font-size: 21px;
     font-weight: 800;
-    color: var(--header-fg);
-    letter-spacing: -0.3px;
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-  .month-sub {
-    font-size: 12px;
-    font-weight: 700;
     color: var(--month-fg);
-  }
-
-  .cal-controls {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-  }
-
-  .reset-label {
-    font-size: 10.5px;
-    font-weight: 700;
-    color: var(--reset-fg);
-    background: var(--wk-bg);
-    border: 1px solid var(--grid-line);
-    padding: 3px 8px;
-    border-radius: 7px;
-    white-space: nowrap;
-  }
-
-  .nav-btn {
-    border: 1px solid var(--chip-border);
-    background: var(--nav-bg);
-    color: var(--nav-fg);
-    font-family: inherit;
-    font-size: 12px;
-    font-weight: 800;
-    height: 24px;
-    min-width: 24px;
-    padding: 0 7px;
-    border-radius: 7px;
-    cursor: pointer;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    transition: all 0.14s ease;
-  }
-  .nav-btn:hover {
-    background: var(--nav-hover-bg);
-    border-color: var(--chip-active-border);
-  }
-
-  .cal-board {
-    flex: 1 1 0;
-    min-height: 0;
-    display: flex;
-    flex-direction: column;
-    border: 1px solid var(--grid-line);
-    border-radius: 12px;
-    overflow: hidden;
-    background: var(--grid-line);
+    letter-spacing: -0.3px;
   }
 
   .weekdays {
     display: grid;
-    grid-template-columns: repeat(7, minmax(0, 1fr));
-    gap: 1px;
-    background: var(--grid-line);
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+    margin-bottom: 8px;
     flex-shrink: 0;
   }
   .weekdays span {
-    background: var(--wk-bg);
-    font-size: 10.5px;
+    font-size: 12px;
     font-weight: 800;
     color: var(--wk-fg);
-    padding: 5px 6px;
-    letter-spacing: 0.4px;
   }
-  .weekdays span.wknd {
-    color: var(--wknd-fg);
-  }
+  .weekdays span.wknd { color: var(--wknd-fg); }
 
   .days {
     flex: 1 1 0;
     min-height: 0;
     display: grid;
-    grid-template-columns: repeat(7, minmax(0, 1fr));
-    grid-auto-rows: minmax(0, 1fr);
-    gap: 1px;
-    background: var(--grid-line);
+    grid-template-columns: repeat(7, 1fr);
+    grid-auto-rows: 1fr;
+    gap: 5px 6px;
+    text-align: center;
+    place-items: center;
   }
 
-  .day-cell {
-    background: var(--day-bg);
-    padding: 4px 4px 3px;
+  .day-wrap {
+    width: 100%;
+    height: 100%;
+    max-width: 56px;
+    max-height: 46px;
+    position: relative;
     display: flex;
     flex-direction: column;
-    gap: 2.5px;
-    min-width: 0;
-    min-height: 0;
-    overflow: hidden;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
     cursor: pointer;
-    transition: background 0.12s ease;
-  }
-  .day-cell.muted {
-    background: var(--day-muted-bg);
-  }
-  .day-cell:hover {
-    background: var(--day-hover-bg);
-  }
-  .day-cell.selected {
-    box-shadow: inset 0 0 0 1.5px var(--sel-outline);
+    transition: all 0.14s ease;
   }
 
-  .day-top {
+  .day {
+    width: 31px;
+    height: 27px;
     display: flex;
     align-items: center;
-    justify-content: space-between;
-    gap: 2px;
-    flex-shrink: 0;
-  }
-
-  .day-num {
-    font-size: 11px;
-    font-weight: 800;
-    color: var(--day-fg);
-    line-height: 1.1;
-    padding: 1px 4px;
-    border-radius: 5px;
-  }
-  .day-cell.muted .day-num {
-    color: var(--muted-fg);
-    font-weight: 600;
-  }
-  .day-cell.weekend .day-num {
-    color: var(--weekend-fg);
-  }
-  .day-cell.today .day-num {
-    background: var(--today-bg);
-    color: var(--today-fg);
-  }
-
-  .day-more {
-    font-size: 9px;
-    font-weight: 800;
-    color: var(--more-fg);
-    background: var(--more-bg);
-    padding: 0.5px 4px;
-    border-radius: 4px;
-    line-height: 1.1;
-    flex-shrink: 0;
-  }
-
-  .day-events {
-    flex: 1 1 0;
-    min-height: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 2px;
-    overflow: hidden;
-  }
-
-  .cal-ev-pill {
-    font-size: 10px;
+    justify-content: center;
+    font-size: 13px;
     font-weight: 700;
-    line-height: 1.25;
-    padding: 2px 5px;
-    border-radius: 5px;
-    background: var(--lv-default-bg);
-    border: 1px solid var(--lv-default-border);
-    color: var(--lv-default-fg);
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-    display: flex;
-    align-items: center;
-    gap: 3px;
-    flex-shrink: 0;
+    color: var(--day-fg);
+    border-radius: 9px;
+    transition: all 0.14s ease;
   }
-  .cal-ev-pill.lv-purple {
-    background: var(--lv-purple-bg);
-    border-color: var(--lv-purple-border);
-    color: var(--lv-purple-fg);
-  }
-  .cal-ev-pill.lv-yellow {
-    background: var(--lv-yellow-bg);
-    border-color: var(--lv-yellow-border);
-    color: var(--lv-yellow-fg);
-  }
-  .cal-ev-pill.lv-pink {
-    background: var(--lv-pink-bg);
-    border-color: var(--lv-pink-border);
-    color: var(--lv-pink-fg);
-  }
-  .cal-ev-pill.cleared {
-    opacity: 0.45;
-    text-decoration: line-through;
-  }
-  .cal-ev-time {
-    font-size: 9px;
+  .day-wrap:hover .day { background: var(--day-hover-bg); }
+  .day.muted { color: var(--muted-fg); font-weight: 500; }
+  .day.weekend { color: var(--weekend-fg); }
+
+  .day.selected:not(.has-event):not(.today) {
+    background: var(--sel-bg);
+    color: var(--sel-day-fg);
     font-weight: 800;
+  }
+
+  .day.has-event { background: #F6B4CA !important; color: #FFFFFF !important; font-weight: 800; }
+  .day.today {
+    background: #B0DFEF !important;
+    color: #FFFFFF !important;
+    font-weight: 800;
+  }
+
+  .dot {
+    width: 4px;
+    height: 4px;
+    border-radius: 50%;
+    background: var(--dot-fg);
+    margin-top: 2px;
     flex-shrink: 0;
-    opacity: 0.9;
   }
-  .cal-ev-text {
-    overflow: hidden;
-    text-overflow: ellipsis;
-    white-space: nowrap;
-  }
+  .dot.empty { background: transparent; }
 
   /* 호버 말풍선: 흰색 본체 + 난이도별 필 */
   .hover-tooltip {
@@ -709,6 +542,43 @@
   .tooltip-line + .tooltip-line {
     margin-top: 5px;
   }
+
+  .cal-footer {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    height: 22px;
+    margin-top: 8px;
+    padding: 0 4px;
+    flex-shrink: 0;
+  }
+  .reset-label {
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 10.5px;
+    font-weight: 700;
+    color: var(--reset-fg);
+    letter-spacing: 0.4px;
+    white-space: nowrap;
+  }
+  .nav-btns { display: flex; align-items: center; gap: 8px; position: relative; z-index: 1; }
+  .nav-btn {
+    border: none;
+    background: transparent;
+    color: var(--nav-fg);
+    font-size: 14px;
+    font-weight: 700;
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .nav-btn:hover { background: var(--nav-hover-bg); color: var(--nav-hover-fg); }
 
   /* 화면 전환 뷰 */
   .sub-view {
@@ -941,38 +811,35 @@
 </head>
 <body>
 <div class="widget-shell">
-  <!-- 상단 태그 필터 바 -->
+  <!-- 상단 태그 칸 (미체크 레이드 태그만 표시) -->
   <div class="card tag-box-card">
     <div class="raid-tags-bar" id="raidTagsBar">
       <span class="tag-empty-hint">일정 불러오는 중...</span>
     </div>
   </div>
 
-  <!-- 메인 캘린더 카드 -->
+  <!-- 메인 고정 카드 -->
   <div class="card main-card">
+    <!-- 뷰 1: 캘린더 (일요일 시작 영문 요일 S M T W T F S) -->
     <div class="cal-view" id="calView">
-      <div class="cal-top-bar">
-        <div class="month-title">
-          <span id="monthTitle">2026년 11월</span>
-          <span class="month-sub" id="monthSub">November</span>
-        </div>
-        <div class="cal-controls">
-          <span class="reset-label" id="resetTimer" title="매주 수요일 06:00 주간 초기화">D-1</span>
-          <button type="button" class="nav-btn" id="prevBtn" title="이전 달">‹</button>
-          <button type="button" class="nav-btn" id="refreshBtn" title="오늘 날짜로 복귀 및 새로고침">오늘</button>
-          <button type="button" class="nav-btn" id="nextBtn" title="다음 달">›</button>
-        </div>
+      <div class="cal-header">
+        <div class="month-title" id="monthTitle">November</div>
       </div>
-
-      <div class="cal-board">
-        <div class="weekdays">
-          <span class="wknd">SUN</span><span>MON</span><span>TUE</span><span>WED</span><span>THU</span><span>FRI</span><span class="wknd">SAT</span>
+      <div class="weekdays">
+        <span class="wknd">S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span class="wknd">S</span>
+      </div>
+      <div class="days" id="daysGrid"></div>
+      <div class="cal-footer">
+        <span class="reset-label" id="resetTimer" title="매주 수요일 06:00 주간 초기화">D-1</span>
+        <div class="nav-btns">
+          <button class="nav-btn" id="prevBtn" title="이전 달">←</button>
+          <button class="nav-btn" id="refreshBtn" title="오늘 날짜로 복귀 및 새로고침">↻</button>
+          <button class="nav-btn" id="nextBtn" title="다음 달">→</button>
         </div>
-        <div class="days" id="daysGrid"></div>
       </div>
     </div>
 
-    <!-- 화면 전환된 일정 목록 / 명단 -->
+    <!-- 뷰 2: 화면 전환된 일정 목록 / 명단 -->
     <div class="sub-view" id="subView">
       <div class="detail-header">
         <div class="header-left">
@@ -1004,13 +871,15 @@
   let todayStr = formatDate(new Date());
   let selectedDate = todayStr;
 
-  // viewMode: "calendar" | "tag" | "date" | "roster"
+  // viewMode: "calendar" | "date" | "roster"
   let viewMode = "calendar";
-  let selectedRaidTag = null;
+  let selectedRaidTag = null; // 달력 필터용 선택 태그 (별도 창 없이 달력만 필터링)
   let activeRaidId = null;
   let returnModeFromRoster = "date";
 
+  // 페이지별 로컬 변경 잠금
   const pendingMutations = new Map();
+
   const tooltipEl = document.getElementById("hoverTooltip");
 
   function formatDate(d) {
@@ -1020,16 +889,39 @@
     return `${y}-${m}-${day}`;
   }
 
+  function normalizeDate(rawDate) {
+    if (!rawDate) return "";
+    const s = String(rawDate).trim();
+    const isoMatch = s.match(/^(\d{4})-(\d{1,2})-(\d{1,2})/);
+    if (isoMatch) {
+      return `${isoMatch[1]}-${isoMatch[2].padStart(2, "0")}-${isoMatch[3].padStart(2, "0")}`;
+    }
+    const shortMatch = s.match(/^(\d{2})[./-](\d{1,2})[./-](\d{1,2})$/);
+    if (shortMatch) {
+      return `20${shortMatch[1]}-${shortMatch[2].padStart(2, "0")}-${shortMatch[3].padStart(2, "0")}`;
+    }
+    const dotMatch = s.match(/^(\d{4})[./](\d{1,2})[./](\d{1,2})/);
+    if (dotMatch) {
+      return `${dotMatch[1]}-${dotMatch[2].padStart(2, "0")}-${dotMatch[3].padStart(2, "0")}`;
+    }
+    const parsed = new Date(s);
+    if (!Number.isNaN(parsed.getTime())) {
+      return formatDate(parsed);
+    }
+    return s;
+  }
+
   function formatShortDate(dateStr) {
-    if (!dateStr) return "";
-    const parts = String(dateStr).split("-");
+    const norm = normalizeDate(dateStr);
+    if (!norm) return "";
+    const parts = norm.split("-");
     if (parts.length === 3) {
       const yy = parts[0].slice(-2);
       const mm = parts[1].padStart(2, "0");
       const dd = parts[2].padStart(2, "0");
       return `${yy}.${mm}.${dd}`;
     }
-    return dateStr;
+    return norm;
   }
 
   function isClearedStatus(status) {
@@ -1112,9 +1004,30 @@
   updateResetTimer();
   setInterval(updateResetTimer, 30000);
 
+  function extractEventList(payload) {
+    if (Array.isArray(payload)) return payload;
+    if (payload && Array.isArray(payload.events)) return payload.events;
+    if (payload && Array.isArray(payload.items)) return payload.items;
+    if (payload && Array.isArray(payload.data)) return payload.data;
+    return null;
+  }
+
+  function normalizeEventItem(ev) {
+    const rawDate = ev?.date || ev?.startDate || ev?.start || ev?.day || "";
+    const normDate = normalizeDate(rawDate);
+    return {
+      ...ev,
+      pageId: ev?.pageId || ev?.id || `${normDate}-${ev?.title || ""}-${ev?.time || ""}`,
+      date: normDate,
+      title: String(ev?.title || ev?.name || "").trim(),
+      time: String(ev?.time || ev?.startTime || "").trim()
+    };
+  }
+
   function mergeServerEventsWithPending(serverList) {
     const now = Date.now();
-    return serverList.map((ev) => {
+    return serverList.map((rawEv) => {
+      const ev = normalizeEventItem(rawEv);
       const pending = pendingMutations.get(ev.pageId);
       if (!pending) return ev;
       if (now - pending.ts > 10000) {
@@ -1134,8 +1047,9 @@
     try {
       const res = await fetch(`${API_URL}?_=${Date.now()}`, { cache: "no-store" });
       const data = await res.json();
-      if (Array.isArray(data)) {
-        allEvents = mergeServerEventsWithPending(data);
+      const list = extractEventList(data);
+      if (list) {
+        allEvents = mergeServerEventsWithPending(list);
       }
     } catch (e) {
       if (!Array.isArray(allEvents)) allEvents = [];
@@ -1189,6 +1103,12 @@
     return isClearedStatus(ev?.status);
   }
 
+  function getFilteredEvents() {
+    if (!selectedRaidTag) return allEvents;
+    return allEvents.filter((ev) => extractRaidTag(ev.title) === selectedRaidTag);
+  }
+
+  // 체크되지 않은 일정이 1개 이상 남아 있는 태그만 상단 태그 바에 표시
   function getActiveUncheckedTags() {
     const tagMap = new Map();
     allEvents.forEach((ev) => {
@@ -1222,18 +1142,14 @@
     activeTags.forEach(({ tag, lvClass }) => {
       const btn = document.createElement("button");
       btn.type = "button";
-      const isSelected = viewMode === "tag" && selectedRaidTag === tag;
+      const isSelected = selectedRaidTag === tag;
       btn.className = `raid-chip${lvClass ? ` ${lvClass}` : ""}${isSelected ? " active" : ""}`;
       btn.textContent = tag;
       btn.onclick = () => {
         hideDateTooltip();
-        if (isSelected) {
-          selectedRaidTag = null;
+        selectedRaidTag = isSelected ? null : tag;
+        if (viewMode !== "roster") {
           viewMode = "calendar";
-        } else {
-          selectedRaidTag = tag;
-          activeRaidId = null;
-          viewMode = "tag";
         }
         syncViews();
       };
@@ -1241,143 +1157,92 @@
     });
   }
 
-  function buildDayCell({ dayNum, dateStr, isMuted, isWeekend, isToday, dayEvs }) {
-    const cell = document.createElement("div");
-    cell.className = "day-cell";
-    if (isMuted) cell.classList.add("muted");
-    if (isWeekend) cell.classList.add("weekend");
-    if (isToday) cell.classList.add("today");
-    if (dateStr === selectedDate) cell.classList.add("selected");
-
-    const top = document.createElement("div");
-    top.className = "day-top";
-
-    const num = document.createElement("span");
-    num.className = "day-num";
-    num.textContent = dayNum;
-    top.appendChild(num);
-
-    const maxVisible = 3;
-    if (dayEvs.length > maxVisible) {
-      const more = document.createElement("span");
-      more.className = "day-more";
-      more.textContent = `+${dayEvs.length - maxVisible}`;
-      top.appendChild(more);
-    }
-
-    cell.appendChild(top);
-
-    const evWrap = document.createElement("div");
-    evWrap.className = "day-events";
-
-    dayEvs.slice(0, maxVisible).forEach((ev) => {
-      const pill = document.createElement("div");
-      const lvClass = getLevelColorClass(ev);
-      const cleared = isEventCleared(ev);
-      pill.className = `cal-ev-pill${lvClass ? ` ${lvClass}` : ""}${cleared ? " cleared" : ""}`;
-
-      const timeText = String(ev.time || "").trim();
-      if (timeText) {
-        const tSpan = document.createElement("span");
-        tSpan.className = "cal-ev-time";
-        tSpan.textContent = timeText;
-        pill.appendChild(tSpan);
-      }
-
-      const titleSpan = document.createElement("span");
-      titleSpan.className = "cal-ev-text";
-      titleSpan.textContent = ev.title;
-      pill.appendChild(titleSpan);
-
-      evWrap.appendChild(pill);
-    });
-
-    cell.appendChild(evWrap);
-
-    if (dayEvs.length > 0) {
-      cell.addEventListener("mouseenter", () => showDateTooltip(cell, dayEvs));
-      cell.addEventListener("mouseleave", hideDateTooltip);
-    }
-
-    cell.onclick = () => {
-      hideDateTooltip();
-      selectedDate = dateStr;
-      selectedRaidTag = null;
-      activeRaidId = null;
-      viewMode = "date";
-      syncViews();
-    };
-
-    return cell;
-  }
-
   function renderCalendar() {
     const year = current.getFullYear();
     const month = current.getMonth();
-    document.getElementById("monthTitle").textContent = `${year}년 ${month + 1}월`;
-    document.getElementById("monthSub").textContent = MONTHS[month];
+    document.getElementById("monthTitle").textContent = MONTHS[month];
 
     const grid = document.getElementById("daysGrid");
     grid.innerHTML = "";
 
+    // 일요일(0) 시작 오프셋
     const startOffset = new Date(year, month, 1).getDay();
     const daysInMonth = new Date(year, month + 1, 0).getDate();
-    const prevMonthDate = new Date(year, month, 0);
-    const prevYear = prevMonthDate.getFullYear();
-    const prevMonth = prevMonthDate.getMonth();
-    const prevMonthDays = prevMonthDate.getDate();
+    const prevMonthDays = new Date(year, month, 0).getDate();
 
-    const nextMonthDate = new Date(year, month + 1, 1);
-    const nextYear = nextMonthDate.getFullYear();
-    const nextMonth = nextMonthDate.getMonth();
-
+    const visibleEvents = getFilteredEvents();
     const eventsByDate = new Map();
-    allEvents.forEach((ev) => {
-      if (!ev.date) return;
-      if (!eventsByDate.has(ev.date)) eventsByDate.set(ev.date, []);
-      eventsByDate.get(ev.date).push(ev);
+    visibleEvents.forEach((ev) => {
+      const norm = normalizeDate(ev.date);
+      if (!norm) return;
+      if (!eventsByDate.has(norm)) eventsByDate.set(norm, []);
+      eventsByDate.get(norm).push(ev);
     });
 
     for (let i = startOffset - 1; i >= 0; i--) {
-      const d = prevMonthDays - i;
-      const dateStr = `${prevYear}-${String(prevMonth + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
-      const dow = new Date(prevYear, prevMonth, d).getDay();
-      grid.appendChild(buildDayCell({
-        dayNum: d,
-        dateStr,
-        isMuted: true,
-        isWeekend: dow === 0 || dow === 6,
-        isToday: dateStr === todayStr,
-        dayEvs: eventsByDate.get(dateStr) || []
-      }));
+      const wrap = document.createElement("div");
+      wrap.className = "day-wrap";
+      const cell = document.createElement("div");
+      cell.className = "day muted";
+      cell.textContent = prevMonthDays - i;
+      const dot = document.createElement("span");
+      dot.className = "dot empty";
+      wrap.appendChild(cell);
+      wrap.appendChild(dot);
+      grid.appendChild(wrap);
     }
 
     for (let d = 1; d <= daysInMonth; d++) {
       const dateStr = `${year}-${String(month + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
       const dow = new Date(year, month, d).getDay();
-      grid.appendChild(buildDayCell({
-        dayNum: d,
-        dateStr,
-        isMuted: false,
-        isWeekend: dow === 0 || dow === 6,
-        isToday: dateStr === todayStr,
-        dayEvs: eventsByDate.get(dateStr) || []
-      }));
+      const dayEvs = eventsByDate.get(dateStr) || [];
+      const hasEv = dayEvs.length > 0;
+
+      const wrap = document.createElement("div");
+      wrap.className = "day-wrap";
+
+      const cell = document.createElement("div");
+      cell.className = "day";
+      if (dow === 0 || dow === 6) cell.classList.add("weekend");
+      if (dateStr === selectedDate) cell.classList.add("selected");
+      if (hasEv) cell.classList.add("has-event");
+      if (dateStr === todayStr) cell.classList.add("today");
+      cell.textContent = d;
+
+      const dot = document.createElement("span");
+      dot.className = hasEv ? "dot" : "dot empty";
+
+      wrap.appendChild(cell);
+      wrap.appendChild(dot);
+
+      if (hasEv) {
+        wrap.addEventListener("mouseenter", () => showDateTooltip(wrap, dayEvs));
+        wrap.addEventListener("mouseleave", hideDateTooltip);
+      }
+
+      wrap.onclick = () => {
+        hideDateTooltip();
+        selectedDate = dateStr;
+        activeRaidId = null;
+        viewMode = "date";
+        syncViews();
+      };
+      grid.appendChild(wrap);
     }
 
     const totalCells = startOffset + daysInMonth;
     const nextDays = totalCells <= 35 ? (35 - totalCells) : (42 - totalCells);
-    for (let d = 1; d <= nextDays; d++) {
-      const dateStr = `${nextYear}-${String(nextMonth + 1).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
-      const dow = new Date(nextYear, nextMonth, d).getDay();
-      grid.appendChild(buildDayCell({
-        dayNum: d,
-        dateStr,
-        isMuted: true,
-        isWeekend: dow === 0 || dow === 6,
-        isToday: dateStr === todayStr,
-        dayEvs: eventsByDate.get(dateStr) || []
-      }));
+    for (let i = 1; i <= nextDays; i++) {
+      const wrap = document.createElement("div");
+      wrap.className = "day-wrap";
+      const cell = document.createElement("div");
+      cell.className = "day muted";
+      cell.textContent = i;
+      const dot = document.createElement("span");
+      dot.className = "dot empty";
+      wrap.appendChild(cell);
+      wrap.appendChild(dot);
+      grid.appendChild(wrap);
     }
   }
 
@@ -1566,23 +1431,19 @@
     }
 
     backBtn.textContent = "← 달력";
-    let listEvents = [];
-    if (viewMode === "tag") {
-      titleEl.textContent = `# ${selectedRaidTag}`;
-      titleEl.title = selectedRaidTag;
-      listEvents = allEvents.filter((e) => extractRaidTag(e.title) === selectedRaidTag);
-    } else {
-      titleEl.textContent = formatShortDate(selectedDate);
-      titleEl.title = selectedDate;
-      listEvents = allEvents.filter((e) => e.date === selectedDate);
-    }
+    const baseEvents = getFilteredEvents();
+    const listEvents = baseEvents.filter((e) => normalizeDate(e.date) === selectedDate);
+    titleEl.textContent = selectedRaidTag
+      ? `${formatShortDate(selectedDate)} · #${selectedRaidTag}`
+      : formatShortDate(selectedDate);
+    titleEl.title = titleEl.textContent;
 
     badgeEl.textContent = `${listEvents.length}건`;
 
     if (listEvents.length === 0) {
       contentEl.innerHTML = `<div class="empty-msg">${
-        viewMode === "tag"
-          ? `'${selectedRaidTag}' 일정이 없어요`
+        selectedRaidTag
+          ? `선택한 날짜에 '${selectedRaidTag}' 일정이 없어요`
           : "선택한 날짜에 일정이 없어요"
       }</div>`;
       return;
@@ -1670,7 +1531,9 @@
               status: nextStatus
             })
           });
-        } catch (err) {}
+        } catch (err) {
+          // 네트워크 오류 시에도 로컬 상태 유지
+        }
       };
 
       mainRow.appendChild(titleArea);
@@ -1713,7 +1576,9 @@
             headers: { "Content-Type": "application/json" },
             body: JSON.stringify({ pageId: ev.pageId, proficiency: sel.value })
           });
-        } catch (err) {}
+        } catch (err) {
+          // 네트워크 오류 시에도 로컬 상태 유지
+        }
       };
       tags.appendChild(sel);
       card.appendChild(tags);
@@ -1734,7 +1599,6 @@
       activeRaidId = null;
       viewMode = returnModeFromRoster;
     } else {
-      selectedRaidTag = null;
       activeRaidId = null;
       viewMode = "calendar";
     }
