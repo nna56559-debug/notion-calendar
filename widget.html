@@ -1830,3 +1830,19 @@
 </script>
 </body>
 </html>
+
+async function loadEvents() {
+  try {
+    const res = await fetch(`${API_URL}?_=${Date.now()}`, { cache: "no-store" });
+    const data = await res.json();
+    console.log("워커 응답 샘플:", data);
+    const list = extractEventList(data);
+    if (list) {
+      allEvents = mergeServerEventsWithPending(list);
+    }
+  } catch (e) {
+    console.error("일정 불러오기 실패:", e);
+    if (!Array.isArray(allEvents)) allEvents = [];
+  }
+  syncViews();
+}
