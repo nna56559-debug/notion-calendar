@@ -20,14 +20,14 @@
     --card-border: #FCE4E8;
     --card-hover-border: #F29CB4;
     --card-hover-shadow: 0 6px 14px rgba(244, 151, 182, 0.22);
-    --thumb-bg: #FFF5F7;
+    --thumb-bg: #FFF7F9;
     --meta-bg: #FFFDFC;
     --title-fg: #4A4442;
     --date-fg: #C95B7A;
     --date-bg: #FFF0F3;
     --date-border: #FADADD;
     --empty-fg: #B8AFA9;
-    --modal-backdrop: rgba(65, 52, 56, 0.68);
+    --modal-backdrop: rgba(65, 52, 56, 0.72);
     --modal-bg: #FFFDFB;
     --modal-border: #FADADD;
     --modal-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
@@ -50,14 +50,14 @@
       --card-border: #3A3646;
       --card-hover-border: #F28BA8;
       --card-hover-shadow: 0 6px 16px rgba(0, 0, 0, 0.5);
-      --thumb-bg: #2B2933;
+      --thumb-bg: #1F1E26;
       --meta-bg: #24232B;
       --title-fg: #F4F2F8;
       --date-fg: #F5A3BC;
       --date-bg: #36222B;
       --date-border: #573644;
       --empty-fg: #878296;
-      --modal-backdrop: rgba(15, 14, 20, 0.82);
+      --modal-backdrop: rgba(15, 14, 20, 0.84);
       --modal-bg: #1B1A20;
       --modal-border: #4A343D;
       --modal-shadow: 0 10px 26px rgba(0, 0, 0, 0.65);
@@ -80,14 +80,14 @@
     --card-border: #3A3646;
     --card-hover-border: #F28BA8;
     --card-hover-shadow: 0 6px 16px rgba(0, 0, 0, 0.5);
-    --thumb-bg: #2B2933;
+    --thumb-bg: #1F1E26;
     --meta-bg: #24232B;
     --title-fg: #F4F2F8;
     --date-fg: #F5A3BC;
     --date-bg: #36222B;
     --date-border: #573644;
     --empty-fg: #878296;
-    --modal-backdrop: rgba(15, 14, 20, 0.82);
+    --modal-backdrop: rgba(15, 14, 20, 0.84);
     --modal-bg: #1B1A20;
     --modal-border: #4A343D;
     --modal-shadow: 0 10px 26px rgba(0, 0, 0, 0.65);
@@ -115,14 +115,14 @@
     overflow: hidden;
   }
 
-  /* 1열에 6장 + 세로 스크롤 (1줄 높이에 맞춤) */
+  /* 1줄에 6장 + 세로 스크롤 (1줄 높이에 맞춤) */
   .grid {
     --cols: 6;
     --gap: 8px;
     display: grid;
     grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
     gap: var(--gap);
-    max-height: 112px;
+    max-height: 126px;
     overflow-y: auto;
     overflow-x: hidden;
     padding-right: 4px;
@@ -138,7 +138,7 @@
     border-radius: 12px;
     overflow: hidden;
     border: 1.5px solid var(--card-border);
-    background: var(--card-bg);
+    background: var(--thumb-bg);
     cursor: pointer;
     transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
   }
@@ -150,14 +150,17 @@
 
   .g-thumb {
     width: 100%;
-    aspect-ratio: 4 / 3;
+    aspect-ratio: 16 / 9;
     background: var(--thumb-bg);
     overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
   }
   .g-thumb img {
     width: 100%;
     height: 100%;
-    object-fit: cover;
+    object-fit: contain;
     display: block;
   }
 
@@ -213,9 +216,10 @@
     height: 100%;
     max-height: 100%;
     width: auto;
-    max-width: 36%;
+    max-width: 34%;
     border-radius: 10px;
-    object-fit: cover;
+    object-fit: contain;
+    background: var(--thumb-bg);
     display: block;
     flex-shrink: 0;
   }
@@ -227,7 +231,7 @@
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    padding-right: 26px;
+    padding-right: 28px;
   }
   .modal-title {
     font-size: 12px;
@@ -278,7 +282,7 @@
     }
     .grid {
       --gap: 6px;
-      max-height: 92px;
+      max-height: 96px;
     }
     .g-card {
       border-radius: 10px;
