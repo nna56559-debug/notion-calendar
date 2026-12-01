@@ -467,7 +467,7 @@
     white-space: nowrap;
   }
 
-  /* 날짜 오른쪽에 딱 붙는 태그 토글 버튼 및 드롭다운 패널 */
+  /* 날짜 오른쪽에 딱 붙는 레이드 선택 토글 버튼 및 드롭다운 패널 */
   .mobile-tag-toggle {
     display: none;
     align-items: center;
@@ -476,7 +476,7 @@
     background: var(--chip-bg);
     color: var(--chip-fg);
     font-family: inherit;
-    font-size: 10.5px;
+    font-size: 10px;
     font-weight: 800;
     height: 22px;
     padding: 0 7px;
@@ -1068,7 +1068,7 @@
     flex-shrink: 0;
   }
 
-  /* 모바일: 날짜 오른쪽에 딱 붙는 태그 버튼 + 우측 여백 확보 */
+  /* 모바일: 날짜 오른쪽에 딱 붙는 레이드 선택 버튼 + 우측 여백 확보 */
   @media (max-width: 600px) {
     body { padding: 3px; }
     .widget-shell { height: 640px; }
@@ -1109,11 +1109,11 @@
   <div class="main-card">
     <div class="cal-view" id="calView">
       <div class="cal-top-bar">
-        <!-- 날짜 + 바로 옆에 딱 붙는 태그 버튼 -->
+        <!-- 날짜 + 바로 옆에 딱 붙는 레이드 선택 버튼 -->
         <div class="title-tag-group">
           <div class="month-title" id="monthTitle">2026년 12월</div>
           <button type="button" class="mobile-tag-toggle" id="mobileTagToggle" aria-expanded="false">
-            <span class="mobile-tag-toggle-label" id="mobileTagToggleLabel">태그</span>
+            <span class="mobile-tag-toggle-label" id="mobileTagToggleLabel">레이드 선택</span>
             <span class="mobile-tag-toggle-arrow">▼</span>
           </button>
         </div>
@@ -1133,7 +1133,7 @@
         </div>
       </div>
 
-      <!-- 태그 버튼 클릭 시 쫘르륵 펼쳐지는 태그 목록 -->
+      <!-- 레이드 선택 버튼 클릭 시 쫘르륵 펼쳐지는 태그 목록 -->
       <div class="mobile-tag-dropdown" id="mobileTagDropdown"></div>
 
       <div class="cal-board">
@@ -1572,7 +1572,7 @@
 
     const activeTags = getActiveUncheckedTags();
 
-    mobileTagToggleLabel.textContent = selectedRaidTag ? `#${selectedRaidTag}` : "태그";
+    mobileTagToggleLabel.textContent = selectedRaidTag ? `#${selectedRaidTag}` : "레이드 선택";
     mobileTagToggle.classList.toggle("has-filter", Boolean(selectedRaidTag));
 
     if (activeTags.length === 0) {
