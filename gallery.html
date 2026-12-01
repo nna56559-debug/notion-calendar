@@ -108,21 +108,21 @@
     background: var(--box-bg);
     border: 1.5px solid var(--box-border);
     border-radius: 18px;
-    padding: 6px 8px;
+    padding: 8px 10px;
     box-shadow: var(--box-shadow);
     display: flex;
     flex-direction: column;
     overflow: hidden;
   }
 
-  /* 1열(6장)이 임베드 안에 딱 맞도록 구성 + 세로 스크롤 */
+  /* 1열(6장)이 임베드 안에 여유 있게 보이도록 구성 + 세로 스크롤 */
   .grid {
     --cols: 6;
     --gap: 6px;
     display: grid;
     grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
     gap: var(--gap);
-    max-height: 102px;
+    max-height: 138px;
     overflow-y: auto;
     overflow-x: hidden;
     padding-right: 3px;
@@ -278,7 +278,7 @@
     }
     .grid {
       --gap: 5px;
-      max-height: 88px;
+      max-height: 118px;
     }
     .g-card {
       border-radius: 9px;
