@@ -6,8 +6,8 @@
 <style>
   @import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.css');
   * { box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
-  html, body { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif; background: transparent; width: 100%; overflow-x: hidden; }
-  body { padding: 6px; }
+  html, body { font-family: 'Pretendard', -apple-system, BlinkMacSystemFont, sans-serif; background: transparent; width: 100%; overflow: hidden; }
+  body { padding: 4px; }
 
   :root {
     --page-bg: transparent;
@@ -27,13 +27,13 @@
     --date-bg: #FFF0F3;
     --date-border: #FADADD;
     --empty-fg: #B8AFA9;
-    --modal-backdrop: rgba(65, 52, 56, 0.55);
+    --modal-backdrop: rgba(65, 52, 56, 0.68);
     --modal-bg: #FFFDFB;
     --modal-border: #FADADD;
-    --modal-shadow: 0 14px 36px rgba(0, 0, 0, 0.2);
+    --modal-shadow: 0 10px 24px rgba(0, 0, 0, 0.22);
     --modal-title-fg: #5C5552;
     --modal-date-fg: #D96B8A;
-    --close-bg: rgba(255, 253, 251, 0.92);
+    --close-bg: rgba(255, 253, 251, 0.95);
     --close-fg: #D96B8A;
     --close-hover-bg: #FADADD;
   }
@@ -57,13 +57,13 @@
       --date-bg: #36222B;
       --date-border: #573644;
       --empty-fg: #878296;
-      --modal-backdrop: rgba(10, 9, 13, 0.72);
+      --modal-backdrop: rgba(15, 14, 20, 0.82);
       --modal-bg: #1B1A20;
       --modal-border: #4A343D;
-      --modal-shadow: 0 14px 36px rgba(0, 0, 0, 0.6);
+      --modal-shadow: 0 10px 26px rgba(0, 0, 0, 0.65);
       --modal-title-fg: #F4F2F8;
       --modal-date-fg: #F5A3BC;
-      --close-bg: rgba(36, 35, 43, 0.92);
+      --close-bg: rgba(36, 35, 43, 0.95);
       --close-fg: #F5A3BC;
       --close-hover-bg: #3B252E;
     }
@@ -87,13 +87,13 @@
     --date-bg: #36222B;
     --date-border: #573644;
     --empty-fg: #878296;
-    --modal-backdrop: rgba(10, 9, 13, 0.72);
+    --modal-backdrop: rgba(15, 14, 20, 0.82);
     --modal-bg: #1B1A20;
     --modal-border: #4A343D;
-    --modal-shadow: 0 14px 36px rgba(0, 0, 0, 0.6);
+    --modal-shadow: 0 10px 26px rgba(0, 0, 0, 0.65);
     --modal-title-fg: #F4F2F8;
     --modal-date-fg: #F5A3BC;
-    --close-bg: rgba(36, 35, 43, 0.92);
+    --close-bg: rgba(36, 35, 43, 0.95);
     --close-fg: #F5A3BC;
     --close-hover-bg: #3B252E;
   }
@@ -103,24 +103,26 @@
   }
 
   .gallery-box {
+    position: relative;
     width: 100%;
     background: var(--box-bg);
     border: 1.5px solid var(--box-border);
-    border-radius: 22px;
-    padding: 12px;
+    border-radius: 20px;
+    padding: 10px 12px;
     box-shadow: var(--box-shadow);
     display: flex;
     flex-direction: column;
+    overflow: hidden;
   }
 
-  /* 1줄에 6장 + 세로 스크롤 */
+  /* 1열에 6장 + 세로 스크롤 (1줄 높이에 맞춤) */
   .grid {
     --cols: 6;
     --gap: 8px;
     display: grid;
     grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
     gap: var(--gap);
-    max-height: 220px;
+    max-height: 112px;
     overflow-y: auto;
     overflow-x: hidden;
     padding-right: 4px;
@@ -133,7 +135,7 @@
   .g-card {
     display: flex;
     flex-direction: column;
-    border-radius: 14px;
+    border-radius: 12px;
     overflow: hidden;
     border: 1.5px solid var(--card-border);
     background: var(--card-bg);
@@ -141,7 +143,7 @@
     transition: transform 0.16s ease, box-shadow 0.16s ease, border-color 0.16s ease;
   }
   .g-card:hover {
-    transform: translateY(-2px);
+    transform: translateY(-1px);
     border-color: var(--card-hover-border);
     box-shadow: var(--card-hover-shadow);
   }
@@ -159,7 +161,7 @@
     display: block;
   }
 
-  /* 목록 카드의 제목·날짜만 숨김 */
+  /* 목록 카드의 제목·날짜 숨김 */
   .g-meta,
   .g-title,
   .g-date {
@@ -170,90 +172,99 @@
     text-align: center;
     font-size: 12px;
     color: var(--empty-fg);
-    padding: 24px 10px;
+    padding: 20px 10px;
   }
 
-  /* 원본 크게 보기 모달 */
+  /* 1열 카드 크기에 고정된 모달 */
   .modal {
     display: none;
-    position: fixed;
+    position: absolute;
     inset: 0;
     background: var(--modal-backdrop);
-    backdrop-filter: blur(4px);
-    z-index: 999;
+    backdrop-filter: blur(2px);
+    z-index: 50;
     align-items: center;
     justify-content: center;
-    padding: 16px;
+    padding: 6px 10px;
   }
   .modal.open { display: flex; }
 
   .modal-card {
     position: relative;
-    background: var(--modal-bg);
-    border: 2px solid var(--modal-border);
-    border-radius: 22px;
-    padding: 12px;
-    max-width: 92vw;
-    max-height: 90vh;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    box-shadow: var(--modal-shadow);
-    animation: popIn 0.18s ease;
-  }
-  @keyframes popIn { from { transform: scale(0.94); opacity: 0; } to { transform: scale(1); opacity: 1; } }
-
-  .modal-card img {
-    max-width: 100%;
-    max-height: calc(90vh - 76px);
-    border-radius: 14px;
-    object-fit: contain;
-    display: block;
-  }
-
-  .modal-info {
     width: 100%;
+    height: 100%;
+    max-width: 100%;
+    max-height: 100%;
+    background: var(--modal-bg);
+    border: 1.5px solid var(--modal-border);
+    border-radius: 15px;
+    padding: 6px 10px;
     display: flex;
+    flex-direction: row;
     align-items: center;
     justify-content: space-between;
     gap: 10px;
-    margin-top: 10px;
-    padding: 0 4px;
+    box-shadow: var(--modal-shadow);
+    animation: popIn 0.15s ease;
+  }
+  @keyframes popIn { from { transform: scale(0.97); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+  .modal-card img {
+    height: 100%;
+    max-height: 100%;
+    width: auto;
+    max-width: 36%;
+    border-radius: 10px;
+    object-fit: cover;
+    display: block;
+    flex-shrink: 0;
+  }
+
+  .modal-info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding-right: 26px;
   }
   .modal-title {
-    font-size: 12.5px;
-    font-weight: 700;
+    font-size: 12px;
+    font-weight: 800;
     color: var(--modal-title-fg);
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
   }
   .modal-date {
-    font-size: 11px;
+    font-size: 10.5px;
     font-weight: 700;
     color: var(--modal-date-fg);
     background: var(--date-bg);
     border: 1px solid var(--date-border);
-    padding: 2px 9px;
+    padding: 2px 8px;
     border-radius: 999px;
     flex-shrink: 0;
   }
   .close-btn {
     position: absolute;
-    top: 18px;
-    right: 18px;
-    width: 28px;
-    height: 28px;
+    top: 50%;
+    right: 8px;
+    transform: translateY(-50%);
+    width: 24px;
+    height: 24px;
     border-radius: 50%;
     border: 1.5px solid var(--modal-border);
     background: var(--close-bg);
     color: var(--close-fg);
-    font-size: 14px;
+    font-size: 12px;
     font-weight: 800;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
+    flex-shrink: 0;
   }
   .close-btn:hover { background: var(--close-hover-bg); }
 
@@ -267,10 +278,17 @@
     }
     .grid {
       --gap: 6px;
-      max-height: 185px;
+      max-height: 92px;
     }
     .g-card {
-      border-radius: 11px;
+      border-radius: 10px;
+    }
+    .modal-title {
+      font-size: 10.5px;
+    }
+    .modal-date {
+      font-size: 9px;
+      padding: 1.5px 6px;
     }
   }
 </style>
@@ -278,15 +296,15 @@
 <body>
   <div class="gallery-box">
     <div id="content"><div class="empty">사진을 불러오는 중...</div></div>
-  </div>
 
-  <div class="modal" id="photoModal">
-    <div class="modal-card" onclick="event.stopPropagation()">
-      <button class="close-btn" id="closeModal" title="닫기">✕</button>
-      <img id="modalImg" src="" alt="원본 사진">
-      <div class="modal-info">
-        <div class="modal-title" id="modalTitle"></div>
-        <div class="modal-date" id="modalDate"></div>
+    <div class="modal" id="photoModal" onclick="closeModal()">
+      <div class="modal-card" onclick="event.stopPropagation()">
+        <img id="modalImg" src="" alt="선택 사진">
+        <div class="modal-info">
+          <div class="modal-title" id="modalTitle"></div>
+          <div class="modal-date" id="modalDate"></div>
+        </div>
+        <button class="close-btn" id="closeModal" title="닫기">✕</button>
       </div>
     </div>
   </div>
@@ -320,7 +338,6 @@
     modalImg.src = "";
   }
 
-  modal.onclick = closeModal;
   document.getElementById("closeModal").onclick = closeModal;
   document.addEventListener("keydown", (e) => { if (e.key === "Escape") closeModal(); });
 
