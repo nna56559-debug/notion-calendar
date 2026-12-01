@@ -115,14 +115,14 @@
     overflow: hidden;
   }
 
-  /* 1열(6장)만 보이게 세로 높이 제한 + 세로 스크롤 */
+  /* 1열(6장) 크기에 맞춘 높이 + 세로 스크롤 */
   .grid {
     --cols: 6;
     --gap: 8px;
     display: grid;
     grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
     gap: var(--gap);
-    max-height: 82px;
+    max-height: 92px;
     overflow-y: auto;
     overflow-x: hidden;
     padding-right: 4px;
@@ -278,7 +278,7 @@
     }
     .grid {
       --gap: 6px;
-      max-height: 74px;
+      max-height: 84px;
     }
     .g-card {
       border-radius: 10px;
@@ -294,7 +294,7 @@
 </style>
 </head>
 <body>
-  <div class="gallery-box">
+  <div class="gallery-box" id="galleryBox">
     <div id="content"><div class="empty">사진을 불러오는 중...</div></div>
 
     <div class="modal" id="photoModal" onclick="closeModal()">
@@ -320,6 +320,14 @@
   const modalImg = document.getElementById("modalImg");
   const modalTitle = document.getElementById("modalTitle");
   const modalDate = document.getElementById("modalDate");
+  const galleryBox = document.getElementById("galleryBox");
+
+  function notifyHostHeight() {
+    const h = Math.ceil(galleryBox.getBoundingClientRect().height) + 8;
+    if (window.parent && window.parent !== window && h > 0) {
+      window.parent.postMessage({ type: "embed-resize", height: h }, "*");
+    }
+  }
 
   function openModal(item) {
     modalImg.src = item.url;
@@ -349,6 +357,7 @@
 
       if (!Array.isArray(photos) || photos.length === 0) {
         box.innerHTML = `<div class="empty">노션 갤러리 DB에 사진을 올려보세요</div>`;
+        notifyHostHeight();
         return;
       }
 
@@ -375,11 +384,17 @@
 
       box.innerHTML = "";
       box.appendChild(grid);
+      notifyHostHeight();
     } catch (e) {
       box.innerHTML = `<div class="empty">사진을 불러오지 못했습니다</div>`;
+      notifyHostHeight();
     }
   }
 
+  if (typeof ResizeObserver !== "undefined") {
+    new ResizeObserver(() => notifyHostHeight()).observe(galleryBox);
+  }
+  window.addEventListener("load", notifyHostHeight);
   loadGallery();
 </script>
 </body>
