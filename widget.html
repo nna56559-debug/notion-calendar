@@ -665,11 +665,12 @@
     min-width: 0;
   }
 
-  /* 선택한 일정 1개만 띄우는 말풍선 */
+  /* 선택한 일정 1개만 띄우는 말풍선 (클릭/터치 시 참가자 명단 이동 가능) */
   .hover-tooltip {
     position: fixed;
     z-index: 9999;
     pointer-events: none;
+    cursor: pointer;
     background: var(--tooltip-bg);
     color: var(--tooltip-fg);
     border: 1.5px solid var(--tooltip-ring);
@@ -688,6 +689,7 @@
   }
   .hover-tooltip.visible {
     opacity: 1;
+    pointer-events: auto;
   }
   .tooltip-line {
     padding: 5px 10px;
@@ -1025,7 +1027,7 @@
   </div>
 </div>
 
-<!-- 마우스/터치한 해당 일정 1개만 띄우는 말풍선 -->
+<!-- 마우스/터치한 해당 일정 1개만 띄우는 말풍선 (터치 시 참가자 명단 이동) -->
 <div class="hover-tooltip" id="hoverTooltip"></div>
 
 <script>
@@ -1047,6 +1049,9 @@
   let selectedRaidTag = null;
   let activeRaidId = null;
   let returnModeFromRoster = "date";
+
+  let activeTooltipEvent = null;
+  let activeTooltipDate = null;
 
   const pendingMutations = new Map();
   const tooltipEl = document.getElementById("hoverTooltip");
@@ -1298,12 +1303,25 @@
       .replace(/"/g, "&quot;");
   }
 
+  function openRosterForEvent(ev, fallbackDateStr) {
+    if (!ev) return;
+    hideDateTooltip();
+    selectedDate = normalizeDate(ev.date) || fallbackDateStr || selectedDate;
+    returnModeFromRoster = "calendar";
+    activeRaidId = ev.pageId;
+    viewMode = "roster";
+    syncViews();
+  }
+
   // 마우스/터치한 일정 1개만 말풍선 표시
-  function showSingleEventTooltip(targetEl, ev) {
+  function showSingleEventTooltip(targetEl, ev, dateStr) {
     if (!ev) {
       hideDateTooltip();
       return;
     }
+
+    activeTooltipEvent = ev;
+    activeTooltipDate = dateStr || normalizeDate(ev.date);
 
     const lvClass = getLevelColorClass(ev);
     const timeText = String(ev.time || "").trim();
@@ -1352,10 +1370,20 @@
 
   function hideDateTooltip() {
     tooltipEl.classList.remove("visible");
+    activeTooltipEvent = null;
+    activeTooltipDate = null;
   }
 
+  // 말풍선 클릭/터치 시 참가자 명단으로 이동
+  tooltipEl.addEventListener("click", (e) => {
+    e.stopPropagation();
+    if (activeTooltipEvent) {
+      openRosterForEvent(activeTooltipEvent, activeTooltipDate);
+    }
+  });
+
   document.addEventListener("pointerdown", (e) => {
-    if (!e.target.closest(".cal-ev-pill")) {
+    if (!e.target.closest(".cal-ev-pill") && !e.target.closest("#hoverTooltip")) {
       hideDateTooltip();
     }
   });
@@ -1460,8 +1488,11 @@
       pill.appendChild(titleSpan);
 
       // 해당 일정 1개에만 마우스/터치 말풍선 표시
-      pill.addEventListener("mouseenter", () => showSingleEventTooltip(pill, ev));
-      pill.addEventListener("mouseleave", hideDateTooltip);
+      pill.addEventListener("mouseenter", () => showSingleEventTooltip(pill, ev, dateStr));
+      pill.addEventListener("mouseleave", (e) => {
+        if (e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest("#hoverTooltip")) return;
+        hideDateTooltip();
+      });
 
       let lastTapTime = 0;
       pill.onclick = (e) => {
@@ -1470,25 +1501,15 @@
         const isTouchLike = window.matchMedia && window.matchMedia("(hover: none)").matches;
         if (isTouchLike) {
           if (now - lastTapTime < 350) {
-            hideDateTooltip();
-            selectedDate = dateStr;
-            returnModeFromRoster = "date";
-            activeRaidId = ev.pageId;
-            viewMode = "roster";
-            syncViews();
+            openRosterForEvent(ev, dateStr);
           } else {
-            showSingleEventTooltip(pill, ev);
+            showSingleEventTooltip(pill, ev, dateStr);
           }
           lastTapTime = now;
           return;
         }
 
-        hideDateTooltip();
-        selectedDate = dateStr;
-        returnModeFromRoster = "date";
-        activeRaidId = ev.pageId;
-        viewMode = "roster";
-        syncViews();
+        openRosterForEvent(ev, dateStr);
       };
 
       evWrap.appendChild(pill);
@@ -1675,7 +1696,7 @@
         return;
       }
 
-      backBtn.textContent = "← 뒤로";
+      backBtn.textContent = returnModeFromRoster === "calendar" ? "← 달력" : "← 뒤로";
       titleEl.textContent = activeEv.title;
       titleEl.title = activeEv.title;
 
