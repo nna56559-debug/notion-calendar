@@ -345,6 +345,7 @@
   }
 
   .main-card {
+    position: relative;
     flex: 1 1 0;
     min-height: 0;
     background: var(--card-bg);
@@ -358,6 +359,7 @@
   }
 
   .cal-view {
+    position: relative;
     display: flex;
     flex-direction: column;
     height: 100%;
@@ -455,6 +457,111 @@
     font-size: 11px;
     color: var(--empty-fg);
     white-space: nowrap;
+  }
+
+  /* 모바일 전용 태그 토글 버튼 및 드롭다운 패널 */
+  .mobile-tag-toggle {
+    display: none;
+    align-items: center;
+    gap: 4px;
+    border: 1px solid var(--chip-border);
+    background: var(--chip-bg);
+    color: var(--chip-fg);
+    font-family: inherit;
+    font-size: 10.5px;
+    font-weight: 800;
+    height: 22px;
+    padding: 0 8px;
+    border-radius: 7px;
+    cursor: pointer;
+    max-width: 110px;
+    flex-shrink: 1;
+    min-width: 0;
+  }
+  .mobile-tag-toggle.has-filter {
+    background: var(--chip-active-bg);
+    border-color: var(--chip-active-border);
+    color: var(--chip-active-fg);
+  }
+  .mobile-tag-toggle-label {
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .mobile-tag-toggle-arrow {
+    font-size: 9px;
+    flex-shrink: 0;
+    transition: transform 0.14s ease;
+  }
+  .mobile-tag-toggle.open .mobile-tag-toggle-arrow {
+    transform: rotate(180deg);
+  }
+
+  .mobile-tag-dropdown {
+    display: none;
+    position: absolute;
+    top: 30px;
+    left: 0;
+    right: 0;
+    z-index: 60;
+    background: var(--card-bg);
+    border: 1.5px solid var(--card-border);
+    border-radius: 14px;
+    padding: 8px;
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.25);
+    flex-direction: column;
+    gap: 5px;
+    max-height: 240px;
+    overflow-y: auto;
+  }
+  .mobile-tag-dropdown.open {
+    display: flex;
+  }
+  .mobile-tag-dropdown::-webkit-scrollbar { width: 4px; }
+  .mobile-tag-dropdown::-webkit-scrollbar-thumb { background: var(--scroll-thumb); border-radius: 99px; }
+
+  .mobile-tag-row {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 7px 10px;
+    border-radius: 9px;
+    border: 1px solid var(--chip-border);
+    background: var(--chip-bg);
+    color: var(--chip-fg);
+    font-family: inherit;
+    font-size: 11px;
+    font-weight: 800;
+    cursor: pointer;
+    text-align: left;
+  }
+  .mobile-tag-row.lv-purple {
+    background: var(--lv-purple-bg);
+    border-color: var(--lv-purple-border);
+    color: var(--lv-purple-fg);
+  }
+  .mobile-tag-row.lv-yellow {
+    background: var(--lv-yellow-bg);
+    border-color: var(--lv-yellow-border);
+    color: var(--lv-yellow-fg);
+  }
+  .mobile-tag-row.lv-pink {
+    background: var(--lv-pink-bg);
+    border-color: var(--lv-pink-border);
+    color: var(--lv-pink-fg);
+  }
+  .mobile-tag-row.active {
+    background: var(--chip-active-bg);
+    border-color: var(--chip-active-border);
+    color: var(--chip-active-fg);
+  }
+  .mobile-tag-count {
+    font-size: 10px;
+    font-weight: 800;
+    opacity: 0.9;
+    flex-shrink: 0;
   }
 
   .cal-controls {
@@ -665,7 +772,7 @@
     min-width: 0;
   }
 
-  /* 선택한 일정 1개만 띄우는 말풍선 (클릭/터치 시 참가자 명단 이동 가능) */
+  /* 선택한 일정 1개만 띄우는 말풍선 (클릭/터치 시 참가자 명단 이동) */
   .hover-tooltip {
     position: fixed;
     z-index: 9999;
@@ -953,12 +1060,15 @@
     flex-shrink: 0;
   }
 
-  /* 모바일에서 레이드 이름/태그 시인성 확보 */
+  /* 모바일: 가로 칩 대신 태그 버튼(누르면 태그 목록이 쫘르륵 펼쳐짐) */
   @media (max-width: 600px) {
     body { padding: 3px; }
     .widget-shell { height: 640px; }
     .main-card { padding: 9px 8px; border-radius: 16px; }
-    .month-title { font-size: 13.5px; }
+    .cal-top-bar { gap: 5px; margin-bottom: 8px; }
+    .raid-tags-wrap { display: none; }
+    .mobile-tag-toggle { display: inline-flex; }
+    .month-title { font-size: 13px; }
     .reset-label { font-size: 9.5px; padding: 2.5px 6px; }
     .nav-btn { height: 22px; min-width: 22px; font-size: 11px; padding: 0 5px; }
     .day-cell { padding: 3px 2px 2px; }
@@ -991,11 +1101,18 @@
       <div class="cal-top-bar">
         <div class="month-title" id="monthTitle">2026년 12월</div>
 
+        <!-- PC 가로 스크롤 태그 칩 -->
         <div class="raid-tags-wrap">
           <div class="raid-tags-bar" id="raidTagsBar">
             <span class="tag-empty-hint">일정 불러오는 중...</span>
           </div>
         </div>
+
+        <!-- 모바일 태그 목록 열기 버튼 -->
+        <button type="button" class="mobile-tag-toggle" id="mobileTagToggle" aria-expanded="false">
+          <span class="mobile-tag-toggle-label" id="mobileTagToggleLabel">태그</span>
+          <span class="mobile-tag-toggle-arrow">▼</span>
+        </button>
 
         <div class="cal-controls">
           <span class="reset-label" id="resetTimer" title="매주 수요일 06:00 주간 초기화">D-1</span>
@@ -1004,6 +1121,9 @@
           <button type="button" class="nav-btn" id="nextBtn" title="다음 달">›</button>
         </div>
       </div>
+
+      <!-- 모바일 태그 버튼 클릭 시 쫘르륵 펼쳐지는 태그 목록 -->
+      <div class="mobile-tag-dropdown" id="mobileTagDropdown"></div>
 
       <div class="cal-board">
         <div class="weekdays">
@@ -1056,6 +1176,23 @@
   const pendingMutations = new Map();
   const tooltipEl = document.getElementById("hoverTooltip");
   const raidTagsBar = document.getElementById("raidTagsBar");
+  const mobileTagToggle = document.getElementById("mobileTagToggle");
+  const mobileTagToggleLabel = document.getElementById("mobileTagToggleLabel");
+  const mobileTagDropdown = document.getElementById("mobileTagDropdown");
+
+  function closeMobileTagDropdown() {
+    mobileTagDropdown.classList.remove("open");
+    mobileTagToggle.classList.remove("open");
+    mobileTagToggle.setAttribute("aria-expanded", "false");
+  }
+
+  mobileTagToggle.addEventListener("click", (e) => {
+    e.stopPropagation();
+    hideDateTooltip();
+    const isOpen = mobileTagDropdown.classList.toggle("open");
+    mobileTagToggle.classList.toggle("open", isOpen);
+    mobileTagToggle.setAttribute("aria-expanded", isOpen ? "true" : "false");
+  });
 
   raidTagsBar.addEventListener("wheel", (e) => {
     if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
@@ -1306,6 +1443,7 @@
   function openRosterForEvent(ev, fallbackDateStr) {
     if (!ev) return;
     hideDateTooltip();
+    closeMobileTagDropdown();
     selectedDate = normalizeDate(ev.date) || fallbackDateStr || selectedDate;
     returnModeFromRoster = "calendar";
     activeRaidId = ev.pageId;
@@ -1313,7 +1451,6 @@
     syncViews();
   }
 
-  // 마우스/터치한 일정 1개만 말풍선 표시
   function showSingleEventTooltip(targetEl, ev, dateStr) {
     if (!ev) {
       hideDateTooltip();
@@ -1374,7 +1511,6 @@
     activeTooltipDate = null;
   }
 
-  // 말풍선 클릭/터치 시 참가자 명단으로 이동
   tooltipEl.addEventListener("click", (e) => {
     e.stopPropagation();
     if (activeTooltipEvent) {
@@ -1385,6 +1521,9 @@
   document.addEventListener("pointerdown", (e) => {
     if (!e.target.closest(".cal-ev-pill") && !e.target.closest("#hoverTooltip")) {
       hideDateTooltip();
+    }
+    if (!e.target.closest("#mobileTagToggle") && !e.target.closest("#mobileTagDropdown")) {
+      closeMobileTagDropdown();
     }
   });
 
@@ -1406,31 +1545,45 @@
       if (!tag) return;
       const lvClass = getLevelColorClass(ev);
       if (!tagMap.has(tag)) {
-        tagMap.set(tag, lvClass);
-      } else if (!tagMap.get(tag) && lvClass) {
-        tagMap.set(tag, lvClass);
+        tagMap.set(tag, { tag, lvClass, count: 1 });
+      } else {
+        const prev = tagMap.get(tag);
+        prev.count += 1;
+        if (!prev.lvClass && lvClass) prev.lvClass = lvClass;
       }
     });
-    return Array.from(tagMap.entries()).map(([tag, lvClass]) => ({ tag, lvClass }));
+    return Array.from(tagMap.values());
   }
 
   function renderRaidTags() {
     raidTagsBar.innerHTML = "";
+    mobileTagDropdown.innerHTML = "";
 
     const activeTags = getActiveUncheckedTags();
+
+    mobileTagToggleLabel.textContent = selectedRaidTag ? `#${selectedRaidTag}` : "태그";
+    mobileTagToggle.classList.toggle("has-filter", Boolean(selectedRaidTag));
 
     if (activeTags.length === 0) {
       const hint = document.createElement("span");
       hint.className = "tag-empty-hint";
       hint.textContent = "남은 미체크 일정 태그가 없어요";
       raidTagsBar.appendChild(hint);
+
+      const mHint = document.createElement("div");
+      mHint.className = "empty-msg";
+      mHint.style.padding = "12px 6px";
+      mHint.textContent = "남은 미체크 일정 태그가 없어요";
+      mobileTagDropdown.appendChild(mHint);
       return;
     }
 
-    activeTags.forEach(({ tag, lvClass }) => {
+    activeTags.forEach(({ tag, lvClass, count }) => {
+      const isSelected = selectedRaidTag === tag;
+
+      // PC 가로 칩
       const btn = document.createElement("button");
       btn.type = "button";
-      const isSelected = selectedRaidTag === tag;
       btn.className = `raid-chip${lvClass ? ` ${lvClass}` : ""}${isSelected ? " active" : ""}`;
       btn.textContent = tag;
       btn.onclick = () => {
@@ -1442,6 +1595,26 @@
         syncViews();
       };
       raidTagsBar.appendChild(btn);
+
+      // 모바일 드롭다운 태그 목록 행 (선택 시 해당 태그로 달력 필터링)
+      const mRow = document.createElement("button");
+      mRow.type = "button";
+      mRow.className = `mobile-tag-row${lvClass ? ` ${lvClass}` : ""}${isSelected ? " active" : ""}`;
+      mRow.innerHTML = `
+        <span>#${escapeHtml(tag)}</span>
+        <span class="mobile-tag-count">${count}건</span>
+      `;
+      mRow.onclick = (e) => {
+        e.stopPropagation();
+        hideDateTooltip();
+        selectedRaidTag = isSelected ? null : tag;
+        closeMobileTagDropdown();
+        if (viewMode !== "roster") {
+          viewMode = "calendar";
+        }
+        syncViews();
+      };
+      mobileTagDropdown.appendChild(mRow);
     });
   }
 
@@ -1487,7 +1660,6 @@
       titleSpan.textContent = ev.title;
       pill.appendChild(titleSpan);
 
-      // 해당 일정 1개에만 마우스/터치 말풍선 표시
       pill.addEventListener("mouseenter", () => showSingleEventTooltip(pill, ev, dateStr));
       pill.addEventListener("mouseleave", (e) => {
         if (e.relatedTarget && e.relatedTarget.closest && e.relatedTarget.closest("#hoverTooltip")) return;
@@ -1497,6 +1669,7 @@
       let lastTapTime = 0;
       pill.onclick = (e) => {
         e.stopPropagation();
+        closeMobileTagDropdown();
         const now = Date.now();
         const isTouchLike = window.matchMedia && window.matchMedia("(hover: none)").matches;
         if (isTouchLike) {
@@ -1519,6 +1692,7 @@
 
     cell.onclick = () => {
       hideDateTooltip();
+      closeMobileTagDropdown();
       selectedDate = dateStr;
       activeRaidId = null;
       viewMode = "date";
@@ -1956,18 +2130,21 @@
 
   document.getElementById("prevBtn").onclick = () => {
     hideDateTooltip();
+    closeMobileTagDropdown();
     current.setMonth(current.getMonth() - 1);
     renderCalendar();
   };
 
   document.getElementById("nextBtn").onclick = () => {
     hideDateTooltip();
+    closeMobileTagDropdown();
     current.setMonth(current.getMonth() + 1);
     renderCalendar();
   };
 
   document.getElementById("refreshBtn").onclick = () => {
     hideDateTooltip();
+    closeMobileTagDropdown();
     const now = new Date();
     current = new Date(now.getFullYear(), now.getMonth(), 1);
     todayStr = formatDate(now);
