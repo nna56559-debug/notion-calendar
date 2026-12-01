@@ -364,12 +364,12 @@
     min-height: 0;
   }
 
-  /* 상단 헤더: 월 제목 + 태그 필터 바 + 컨트롤 */
+  /* 상단 헤더: 월 제목 + 태그 필터 바(좌우 화살표 포함) + 컨트롤 */
   .cal-top-bar {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
+    gap: 8px;
     margin-bottom: 10px;
     flex-shrink: 0;
     min-width: 0;
@@ -381,15 +381,43 @@
     color: var(--header-fg);
     letter-spacing: -0.3px;
     display: flex;
-    align-items: baseline;
-    gap: 6px;
+    align-items: center;
     white-space: nowrap;
     flex-shrink: 0;
   }
-  .month-sub {
-    font-size: 12.5px;
-    font-weight: 700;
-    color: var(--month-fg);
+
+  .raid-tags-wrap {
+    flex: 1 1 auto;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .tag-scroll-btn {
+    border: 1px solid var(--chip-border);
+    background: var(--nav-bg);
+    color: var(--nav-fg);
+    font-family: inherit;
+    font-size: 12px;
+    font-weight: 800;
+    width: 22px;
+    height: 22px;
+    border-radius: 6px;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: all 0.14s ease;
+  }
+  .tag-scroll-btn:hover:not(:disabled) {
+    background: var(--nav-hover-bg);
+    border-color: var(--chip-active-border);
+  }
+  .tag-scroll-btn:disabled {
+    opacity: 0.3;
+    cursor: default;
   }
 
   .raid-tags-bar {
@@ -401,6 +429,7 @@
     overflow-x: auto;
     overflow-y: hidden;
     padding: 2px 2px;
+    scroll-behavior: smooth;
     scrollbar-width: none;
   }
   .raid-tags-bar::-webkit-scrollbar { display: none; }
@@ -937,13 +966,14 @@
   <div class="main-card">
     <div class="cal-view" id="calView">
       <div class="cal-top-bar">
-        <div class="month-title">
-          <span id="monthTitle">2026년 12월</span>
-          <span class="month-sub" id="monthSub">December</span>
-        </div>
+        <div class="month-title" id="monthTitle">2026년 12월</div>
 
-        <div class="raid-tags-bar" id="raidTagsBar">
-          <span class="tag-empty-hint">일정 불러오는 중...</span>
+        <div class="raid-tags-wrap">
+          <button type="button" class="tag-scroll-btn" id="tagPrevBtn" title="태그 왼쪽으로 넘기기" disabled>‹</button>
+          <div class="raid-tags-bar" id="raidTagsBar">
+            <span class="tag-empty-hint">일정 불러오는 중...</span>
+          </div>
+          <button type="button" class="tag-scroll-btn" id="tagNextBtn" title="태그 오른쪽으로 넘기기" disabled>›</button>
         </div>
 
         <div class="cal-controls">
@@ -986,7 +1016,6 @@
   })();
 
   const API_URL = "https://notion-cal.binhaha329.workers.dev";
-  const MONTHS = ["January","February","March","April","May","June","July","August","September","October","November","December"];
   const PROF_OPTIONS = ["숙제", "반숙", "클경", "트라이"];
 
   let allEvents = [];
@@ -1002,6 +1031,26 @@
 
   const pendingMutations = new Map();
   const tooltipEl = document.getElementById("hoverTooltip");
+  const raidTagsBar = document.getElementById("raidTagsBar");
+  const tagPrevBtn = document.getElementById("tagPrevBtn");
+  const tagNextBtn = document.getElementById("tagNextBtn");
+
+  function updateTagScrollButtons() {
+    const maxScroll = Math.max(0, raidTagsBar.scrollWidth - raidTagsBar.clientWidth);
+    tagPrevBtn.disabled = raidTagsBar.scrollLeft <= 1;
+    tagNextBtn.disabled = raidTagsBar.scrollLeft >= maxScroll - 1;
+  }
+
+  tagPrevBtn.onclick = () => {
+    raidTagsBar.scrollBy({ left: -160, behavior: "smooth" });
+  };
+
+  tagNextBtn.onclick = () => {
+    raidTagsBar.scrollBy({ left: 160, behavior: "smooth" });
+  };
+
+  raidTagsBar.addEventListener("scroll", updateTagScrollButtons, { passive: true });
+  window.addEventListener("resize", updateTagScrollButtons);
 
   function formatDate(d) {
     const y = d.getFullYear();
@@ -1264,8 +1313,7 @@
   }
 
   function renderRaidTags() {
-    const bar = document.getElementById("raidTagsBar");
-    bar.innerHTML = "";
+    raidTagsBar.innerHTML = "";
 
     const activeTags = getActiveUncheckedTags();
 
@@ -1273,7 +1321,8 @@
       const hint = document.createElement("span");
       hint.className = "tag-empty-hint";
       hint.textContent = "남은 미체크 일정 태그가 없어요";
-      bar.appendChild(hint);
+      raidTagsBar.appendChild(hint);
+      requestAnimationFrame(updateTagScrollButtons);
       return;
     }
 
@@ -1291,8 +1340,10 @@
         }
         syncViews();
       };
-      bar.appendChild(btn);
+      raidTagsBar.appendChild(btn);
     });
+
+    requestAnimationFrame(updateTagScrollButtons);
   }
 
   function buildDayCell({ dayNum, dateStr, isMuted, isWeekend, isToday, dayEvs }) {
@@ -1372,7 +1423,6 @@
     const year = current.getFullYear();
     const month = current.getMonth();
     document.getElementById("monthTitle").textContent = `${year}년 ${month + 1}월`;
-    document.getElementById("monthSub").textContent = MONTHS[month];
 
     const grid = document.getElementById("daysGrid");
     grid.innerHTML = "";
