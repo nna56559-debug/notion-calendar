@@ -113,25 +113,24 @@
     flex-direction: column;
   }
 
-  /* 1열에 6장 노출 + 가로 스크롤 */
+  /* 1줄에 6장 + 세로 스크롤 */
   .grid {
     --cols: 6;
     --gap: 8px;
-    display: flex;
-    flex-direction: row;
-    align-items: stretch;
+    display: grid;
+    grid-template-columns: repeat(var(--cols), minmax(0, 1fr));
     gap: var(--gap);
-    overflow-x: auto;
-    overflow-y: hidden;
-    padding-bottom: 6px;
+    max-height: 220px;
+    overflow-y: auto;
+    overflow-x: hidden;
+    padding-right: 4px;
     scroll-behavior: smooth;
   }
-  .grid::-webkit-scrollbar { height: 5px; }
+  .grid::-webkit-scrollbar { width: 5px; }
   .grid::-webkit-scrollbar-track { background: var(--scroll-track); border-radius: 999px; }
   .grid::-webkit-scrollbar-thumb { background: var(--scroll-thumb); border-radius: 999px; }
 
   .g-card {
-    flex: 0 0 calc((100% - (var(--cols) - 1) * var(--gap)) / var(--cols));
     display: flex;
     flex-direction: column;
     border-radius: 14px;
@@ -160,13 +159,10 @@
     display: block;
   }
 
-  /* 제목·날짜 숨김 */
+  /* 목록 카드의 제목·날짜만 숨김 */
   .g-meta,
   .g-title,
-  .g-date,
-  .modal-info,
-  .modal-title,
-  .modal-date {
+  .g-date {
     display: none !important;
   }
 
@@ -209,12 +205,39 @@
 
   .modal-card img {
     max-width: 100%;
-    max-height: calc(90vh - 36px);
+    max-height: calc(90vh - 76px);
     border-radius: 14px;
     object-fit: contain;
     display: block;
   }
 
+  .modal-info {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin-top: 10px;
+    padding: 0 4px;
+  }
+  .modal-title {
+    font-size: 12.5px;
+    font-weight: 700;
+    color: var(--modal-title-fg);
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+  .modal-date {
+    font-size: 11px;
+    font-weight: 700;
+    color: var(--modal-date-fg);
+    background: var(--date-bg);
+    border: 1px solid var(--date-border);
+    padding: 2px 9px;
+    border-radius: 999px;
+    flex-shrink: 0;
+  }
   .close-btn {
     position: absolute;
     top: 18px;
@@ -244,6 +267,7 @@
     }
     .grid {
       --gap: 6px;
+      max-height: 185px;
     }
     .g-card {
       border-radius: 11px;
@@ -281,8 +305,13 @@
 
   function openModal(item) {
     modalImg.src = item.url;
-    modalTitle.textContent = item.title || "";
-    modalDate.textContent = item.date || "";
+    modalTitle.textContent = item.title || "제목 없음";
+    if (item.date) {
+      modalDate.textContent = item.date;
+      modalDate.style.display = "inline-block";
+    } else {
+      modalDate.style.display = "none";
+    }
     modal.classList.add("open");
   }
 
