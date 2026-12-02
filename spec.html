@@ -59,6 +59,16 @@
     --grid-fg: #266A99;
     --grid-bold: #1A4E75;
     --grid-dot: #38BDF8;
+    --grid-sup-bg: #EEF9F2;
+    --grid-sup-border: #C5E8D2;
+    --grid-sup-fg: #2B734B;
+    --grid-sup-bold: #1B5434;
+    --grid-sup-dot: #34B872;
+    --grid-dps-bg: #FFF0F2;
+    --grid-dps-border: #F8CED5;
+    --grid-dps-fg: #B83B52;
+    --grid-dps-bold: #8C2337;
+    --grid-dps-dot: #F0627D;
     --br-box-bg: #FAF9FB;
     --br-box-border: #EFEAF3;
     --gem-bg: #FDF4F7;
@@ -119,6 +129,16 @@
       --grid-fg: #9BD0F0;
       --grid-bold: #E2F3FD;
       --grid-dot: #56CCF2;
+      --grid-sup-bg: #1A3327;
+      --grid-sup-border: #2B523F;
+      --grid-sup-fg: #8CE0B2;
+      --grid-sup-bold: #C9F5DD;
+      --grid-sup-dot: #4AD68A;
+      --grid-dps-bg: #361F28;
+      --grid-dps-border: #572E3E;
+      --grid-dps-fg: #F7A3B8;
+      --grid-dps-bold: #FFD6E0;
+      --grid-dps-dot: #F27494;
       --br-box-bg: #24232B;
       --br-box-border: #3A3646;
       --gem-bg: #2E2028;
@@ -179,6 +199,16 @@
     --grid-fg: #9BD0F0;
     --grid-bold: #E2F3FD;
     --grid-dot: #56CCF2;
+    --grid-sup-bg: #1A3327;
+    --grid-sup-border: #2B523F;
+    --grid-sup-fg: #8CE0B2;
+    --grid-sup-bold: #C9F5DD;
+    --grid-sup-dot: #4AD68A;
+    --grid-dps-bg: #361F28;
+    --grid-dps-border: #572E3E;
+    --grid-dps-fg: #F7A3B8;
+    --grid-dps-bold: #FFD6E0;
+    --grid-dps-dot: #F27494;
     --br-box-bg: #24232B;
     --br-box-border: #3A3646;
     --gem-bg: #2E2028;
@@ -415,6 +445,30 @@
     color: var(--grid-bold);
   }
 
+  .grid-pill.grid-sup {
+    background: var(--grid-sup-bg);
+    border-color: var(--grid-sup-border);
+    color: var(--grid-sup-fg);
+  }
+  .grid-pill.grid-sup .grid-dot {
+    background: var(--grid-sup-dot);
+  }
+  .grid-pill.grid-sup b {
+    color: var(--grid-sup-bold);
+  }
+
+  .grid-pill.grid-dps {
+    background: var(--grid-dps-bg);
+    border-color: var(--grid-dps-border);
+    color: var(--grid-dps-fg);
+  }
+  .grid-pill.grid-dps .grid-dot {
+    background: var(--grid-dps-dot);
+  }
+  .grid-pill.grid-dps b {
+    color: var(--grid-dps-bold);
+  }
+
   .br-box {
     background: var(--br-box-bg);
     border: 1px solid var(--br-box-border);
@@ -536,6 +590,13 @@
 
   const API_BASE = "https://notion-cal.binhaha329.workers.dev";
   const STATS_KEYWORDS = ["치명", "특화", "신속", "제압", "인내", "숙련"];
+
+  function getGridToneClass(name) {
+    const clean = String(name || "").replace(/\s+/g, "");
+    if (/낙인력|아군피해강화|아군공격강화/.test(clean)) return "grid-sup";
+    if (/공격력|추가피해|보스피해/.test(clean)) return "grid-dps";
+    return "";
+  }
 
   function buildEquipments(data) {
     const rawList = Array.isArray(data.equipments) ? [...data.equipments] : [];
@@ -664,9 +725,10 @@
           : `<div class="acc-item"><span class="acc-part">장착 악세 없음</span></div>`;
 
         const gridHtml = (data.arkGridEffects || []).length > 0
-          ? data.arkGridEffects.map(g =>
-              `<span class="grid-pill"><span class="grid-dot"></span>${g.name} <b>Lv.${g.level}</b></span>`
-            ).join("")
+          ? data.arkGridEffects.map(g => {
+              const toneCls = getGridToneClass(g.name);
+              return `<span class="grid-pill ${toneCls}"><span class="grid-dot"></span>${g.name} <b>Lv.${g.level}</b></span>`;
+            }).join("")
           : `<span class="grid-pill">미적용</span>`;
 
         const brData = buildBraceletData(data);
