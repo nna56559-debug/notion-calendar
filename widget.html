@@ -400,11 +400,29 @@
     min-width: 0;
     display: flex;
     align-items: center;
-    cursor: grab;
+    gap: 6px;
     user-select: none;
   }
-  .raid-tags-wrap:active {
-    cursor: grabbing;
+
+  .pc-all-btn {
+    border: 1px solid var(--chip-border);
+    background: var(--nav-bg);
+    color: var(--nav-fg);
+    font-family: inherit;
+    font-size: 10.5px;
+    font-weight: 800;
+    padding: 3.5px 9px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.14s ease;
+    line-height: 1.2;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .pc-all-btn:hover {
+    background: var(--nav-hover-bg);
+    border-color: var(--chip-active-border);
+    transform: translateY(-1px);
   }
 
   .raid-tags-bar {
@@ -417,6 +435,10 @@
     overflow-y: hidden;
     padding: 2px 2px;
     scrollbar-width: none;
+    cursor: grab;
+  }
+  .raid-tags-bar:active {
+    cursor: grabbing;
   }
   .raid-tags-bar::-webkit-scrollbar { display: none; }
 
@@ -646,7 +668,9 @@
     min-height: 0;
     display: flex;
     flex-direction: column;
-    border: none;
+    border-left: 1px solid var(--grid-line);
+    border-right: 1px solid var(--grid-line);
+    border-bottom: none;
     border-radius: 0;
     overflow: hidden;
     background: transparent;
@@ -700,6 +724,9 @@
   }
   .day-cell:nth-child(7n) {
     border-right: none;
+  }
+  .day-cell:nth-last-child(-n+7) {
+    border-bottom: none;
   }
   .day-cell.muted {
     background: var(--day-muted-bg);
@@ -1140,7 +1167,7 @@
         <div class="title-tag-group">
           <div class="month-title" id="monthTitle">2026년 12월</div>
           <div class="mobile-action-group">
-            <button type="button" class="mobile-all-btn" id="mobileAllBtn" title="남은 레이드 전체 보기">ALL</button>
+            <button type="button" class="mobile-all-btn" id="mobileAllBtn" title="전체 레이드 보기">ALL</button>
             <button type="button" class="mobile-tag-toggle" id="mobileTagToggle" aria-expanded="false">
               <span class="mobile-tag-toggle-label" id="mobileTagToggleLabel">레이드 선택</span>
               <span class="mobile-tag-toggle-arrow">▼</span>
@@ -1148,8 +1175,9 @@
           </div>
         </div>
 
-        <!-- PC 가로 스크롤 태그 칩 -->
+        <!-- PC ALL 버튼 + 가로 스크롤 태그 칩 -->
         <div class="raid-tags-wrap">
+          <button type="button" class="pc-all-btn" id="pcAllBtn" title="전체 레이드 보기">ALL</button>
           <div class="raid-tags-bar" id="raidTagsBar">
             <span class="tag-empty-hint">일정 불러오는 중...</span>
           </div>
@@ -1174,7 +1202,7 @@
       </div>
     </div>
 
-    <!-- 날짜 / 남은 레이드 전체 / 참가자 명단 뷰 -->
+    <!-- 날짜 / 전체 레이드 / 참가자 명단 뷰 -->
     <div class="sub-view" id="subView">
       <div class="detail-header">
         <div class="header-left">
@@ -1217,10 +1245,19 @@
   const pendingMutations = new Map();
   const tooltipEl = document.getElementById("hoverTooltip");
   const raidTagsBar = document.getElementById("raidTagsBar");
+  const pcAllBtn = document.getElementById("pcAllBtn");
   const mobileAllBtn = document.getElementById("mobileAllBtn");
   const mobileTagToggle = document.getElementById("mobileTagToggle");
   const mobileTagToggleLabel = document.getElementById("mobileTagToggleLabel");
   const mobileTagDropdown = document.getElementById("mobileTagDropdown");
+
+  function openAllRemainingView() {
+    hideDateTooltip();
+    closeMobileTagDropdown();
+    activeRaidId = null;
+    viewMode = "allRemaining";
+    syncViews();
+  }
 
   function closeMobileTagDropdown() {
     mobileTagDropdown.classList.remove("open");
@@ -1228,13 +1265,14 @@
     mobileTagToggle.setAttribute("aria-expanded", "false");
   }
 
+  pcAllBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    openAllRemainingView();
+  });
+
   mobileAllBtn.addEventListener("click", (e) => {
     e.stopPropagation();
-    hideDateTooltip();
-    closeMobileTagDropdown();
-    activeRaidId = null;
-    viewMode = "allRemaining";
-    syncViews();
+    openAllRemainingView();
   });
 
   mobileTagToggle.addEventListener("click", (e) => {
@@ -1901,7 +1939,6 @@
         renderSubView();
       };
 
-      // 날짜 오른쪽에 시간, 숙련도 배치
       const metaTop = document.createElement("div");
       metaTop.className = "ev-meta-top";
 
@@ -2031,7 +2068,7 @@
 
     if (viewMode === "allRemaining") {
       backBtn.textContent = "← 달력";
-      titleEl.textContent = "남은 레이드 전체";
+      titleEl.textContent = "전체 레이드";
       titleEl.title = titleEl.textContent;
 
       const remainingEvents = getRemainingEvents();
