@@ -467,9 +467,37 @@
     white-space: nowrap;
   }
 
+  /* 모바일 ALL + 레이드 선택 버튼 그룹 */
+  .mobile-action-group {
+    display: none;
+    align-items: center;
+    gap: 4px;
+    min-width: 0;
+    flex-shrink: 1;
+  }
+
+  .mobile-all-btn {
+    border: 1px solid var(--chip-border);
+    background: var(--nav-bg);
+    color: var(--nav-fg);
+    font-family: inherit;
+    font-size: 9.5px;
+    font-weight: 800;
+    height: 22px;
+    padding: 0 6px;
+    border-radius: 7px;
+    cursor: pointer;
+    white-space: nowrap;
+    flex-shrink: 0;
+  }
+  .mobile-all-btn:hover {
+    background: var(--nav-hover-bg);
+    border-color: var(--chip-active-border);
+  }
+
   /* 날짜 오른쪽에 딱 붙는 레이드 선택 토글 버튼 및 드롭다운 패널 */
   .mobile-tag-toggle {
-    display: none;
+    display: inline-flex;
     align-items: center;
     gap: 3px;
     border: 1px solid var(--chip-border);
@@ -482,7 +510,7 @@
     padding: 0 7px;
     border-radius: 7px;
     cursor: pointer;
-    max-width: 96px;
+    max-width: 86px;
     flex-shrink: 1;
     min-width: 0;
   }
@@ -780,7 +808,7 @@
     min-width: 0;
   }
 
-  /* 선택한 일정 1개만 띄우는 말풍선 (클릭/터치 시 참가자 명단 이동) */
+  /* 말풍선: 시간 + 숙련도만 상단에, 본문은 레이드 제목만 */
   .hover-tooltip {
     position: fixed;
     z-index: 9999;
@@ -792,7 +820,7 @@
     font-size: 11.5px;
     font-weight: 800;
     line-height: 1.35;
-    padding: 7px 10px;
+    padding: 6px 8px;
     border-radius: 14px;
     box-shadow: 0 8px 22px rgba(0, 0, 0, 0.24);
     max-width: min(260px, calc(100vw - 16px));
@@ -807,13 +835,13 @@
     pointer-events: auto;
   }
   .tooltip-line {
-    padding: 5px 10px;
+    padding: 6px 10px;
     border-radius: 10px;
     background: var(--lv-default-bg);
     color: var(--lv-default-fg);
     display: flex;
     flex-direction: column;
-    gap: 3px;
+    gap: 4px;
   }
   .tooltip-line.lv-purple { background: var(--lv-purple-bg); color: var(--lv-purple-fg); }
   .tooltip-line.lv-yellow { background: var(--lv-yellow-bg); color: var(--lv-yellow-fg); }
@@ -821,21 +849,24 @@
   .tooltip-top {
     display: flex;
     align-items: center;
-    gap: 5px;
+    gap: 6px;
     flex-wrap: wrap;
     font-size: 10px;
     font-weight: 800;
-    opacity: 0.92;
   }
-  .tooltip-tag-pill {
-    padding: 1px 6px;
-    border-radius: 999px;
-    background: rgba(255, 255, 255, 0.45);
+  .tooltip-prof-pill {
+    padding: 1.5px 7px;
+    border-radius: 6px;
+    background: var(--prof-bg);
+    color: var(--prof-fg);
     font-size: 9.5px;
     font-weight: 800;
   }
+  .tooltip-prof-pill.st-bansuk { background: var(--prof-bansuk-bg); color: var(--prof-bansuk-fg); }
+  .tooltip-prof-pill.st-clgyeong { background: var(--prof-clgyeong-bg); color: var(--prof-clgyeong-fg); }
+  .tooltip-prof-pill.st-try { background: var(--prof-try-bg); color: var(--prof-try-fg); }
   .tooltip-title {
-    font-size: 11.5px;
+    font-size: 12px;
     font-weight: 800;
     line-height: 1.3;
   }
@@ -940,11 +971,13 @@
   .ev-item.bg-pink { background: var(--ev-pink-bg); border-color: var(--lv-pink-border); }
   .ev-item.cleared { opacity: 0.45; }
 
+  /* 날짜 오른쪽에 시간, 숙련도 배치 */
   .ev-meta-top {
     display: flex;
     align-items: center;
     gap: 6px;
-    margin-bottom: 6px;
+    flex-wrap: wrap;
+    margin-bottom: 7px;
   }
   .ev-date-badge {
     font-size: 10.5px;
@@ -968,7 +1001,6 @@
     align-items: center;
     justify-content: space-between;
     gap: 8px;
-    margin-bottom: 8px;
   }
   .ev-title-area { display: flex; align-items: center; gap: 5px; flex: 1; min-width: 0; }
   .ev-title { font-size: 13px; font-weight: 800; color: var(--ev-title-fg); line-height: 1.3; word-break: keep-all; }
@@ -986,15 +1018,10 @@
   .clear-check svg { width: 11px; height: 11px; stroke: #FFFFFF; stroke-width: 2.8; fill: none; opacity: 0; }
   .clear-check.checked svg { opacity: 1; }
 
-  .ev-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
-  .tag-diff { font-size: 10.5px; font-weight: 700; padding: 3px 9px; border-radius: 7px; background: var(--lv-purple-bg); color: var(--lv-purple-fg); }
-  .tag-diff.normal { background: var(--lv-yellow-bg); color: var(--lv-yellow-fg); }
-  .tag-diff.hard { background: var(--lv-pink-bg); color: var(--lv-pink-fg); }
-
   .prof-select {
-    font-family: inherit; font-size: 10.5px; font-weight: 700;
+    font-family: inherit; font-size: 10px; font-weight: 700;
     background: var(--prof-bg); color: var(--prof-fg);
-    border: none; border-radius: 7px; padding: 3px 8px; cursor: pointer; outline: none;
+    border: none; border-radius: 7px; padding: 2px 7px; cursor: pointer; outline: none;
   }
   .prof-select.st-bansuk { background: var(--prof-bansuk-bg); color: var(--prof-bansuk-fg); }
   .prof-select.st-clgyeong { background: var(--prof-clgyeong-bg); color: var(--prof-clgyeong-fg); }
@@ -1068,19 +1095,19 @@
     flex-shrink: 0;
   }
 
-  /* 모바일: 날짜 오른쪽에 딱 붙는 레이드 선택 버튼 + 우측 여백 확보 */
+  /* 모바일: 날짜 오른쪽에 ALL + 레이드 선택 버튼 배치 */
   @media (max-width: 600px) {
     body { padding: 3px; }
     .widget-shell { height: 640px; }
     .main-card { padding: 9px 10px 9px 8px; border-radius: 16px; }
     .cal-top-bar { gap: 4px; margin-bottom: 8px; padding-right: 4px; }
-    .title-tag-group { gap: 5px; }
+    .title-tag-group { gap: 4px; }
     .raid-tags-wrap { display: none; }
-    .mobile-tag-toggle { display: inline-flex; }
-    .month-title { font-size: 12.5px; letter-spacing: -0.4px; }
-    .cal-controls { gap: 4px; }
-    .reset-label { font-size: 9px; padding: 2.5px 5px; }
-    .nav-btn { height: 21px; min-width: 21px; font-size: 10.5px; padding: 0 5px; }
+    .mobile-action-group { display: inline-flex; }
+    .month-title { font-size: 12px; letter-spacing: -0.4px; }
+    .cal-controls { gap: 3.5px; }
+    .reset-label { font-size: 8.5px; padding: 2.5px 5px; }
+    .nav-btn { height: 21px; min-width: 20px; font-size: 10px; padding: 0 4.5px; }
     .day-cell { padding: 3px 2px 2px; }
     .day-num { font-size: 9.5px; padding: 1px 3px; }
     .cal-ev-pill {
@@ -1109,13 +1136,16 @@
   <div class="main-card">
     <div class="cal-view" id="calView">
       <div class="cal-top-bar">
-        <!-- 날짜 + 바로 옆에 딱 붙는 레이드 선택 버튼 -->
+        <!-- 날짜 + 바로 옆에 딱 붙는 ALL / 레이드 선택 버튼 -->
         <div class="title-tag-group">
           <div class="month-title" id="monthTitle">2026년 12월</div>
-          <button type="button" class="mobile-tag-toggle" id="mobileTagToggle" aria-expanded="false">
-            <span class="mobile-tag-toggle-label" id="mobileTagToggleLabel">레이드 선택</span>
-            <span class="mobile-tag-toggle-arrow">▼</span>
-          </button>
+          <div class="mobile-action-group">
+            <button type="button" class="mobile-all-btn" id="mobileAllBtn" title="남은 레이드 전체 보기">ALL</button>
+            <button type="button" class="mobile-tag-toggle" id="mobileTagToggle" aria-expanded="false">
+              <span class="mobile-tag-toggle-label" id="mobileTagToggleLabel">레이드 선택</span>
+              <span class="mobile-tag-toggle-arrow">▼</span>
+            </button>
+          </div>
         </div>
 
         <!-- PC 가로 스크롤 태그 칩 -->
@@ -1144,7 +1174,7 @@
       </div>
     </div>
 
-    <!-- 날짜 클릭 시 상세 목록 / 명단 -->
+    <!-- 날짜 / 남은 레이드 전체 / 참가자 명단 뷰 -->
     <div class="sub-view" id="subView">
       <div class="detail-header">
         <div class="header-left">
@@ -1175,7 +1205,7 @@
   let todayStr = formatDate(new Date());
   let selectedDate = todayStr;
 
-  // viewMode: "calendar" | "date" | "roster"
+  // viewMode: "calendar" | "date" | "allRemaining" | "roster"
   let viewMode = "calendar";
   let selectedRaidTag = null;
   let activeRaidId = null;
@@ -1187,6 +1217,7 @@
   const pendingMutations = new Map();
   const tooltipEl = document.getElementById("hoverTooltip");
   const raidTagsBar = document.getElementById("raidTagsBar");
+  const mobileAllBtn = document.getElementById("mobileAllBtn");
   const mobileTagToggle = document.getElementById("mobileTagToggle");
   const mobileTagToggleLabel = document.getElementById("mobileTagToggleLabel");
   const mobileTagDropdown = document.getElementById("mobileTagDropdown");
@@ -1196,6 +1227,15 @@
     mobileTagToggle.classList.remove("open");
     mobileTagToggle.setAttribute("aria-expanded", "false");
   }
+
+  mobileAllBtn.addEventListener("click", (e) => {
+    e.stopPropagation();
+    hideDateTooltip();
+    closeMobileTagDropdown();
+    activeRaidId = null;
+    viewMode = "allRemaining";
+    syncViews();
+  });
 
   mobileTagToggle.addEventListener("click", (e) => {
     e.stopPropagation();
@@ -1331,13 +1371,6 @@
     return "";
   }
 
-  function getDiffClass(ev) {
-    const tier = detectDifficultyTier(ev);
-    if (tier === "yellow") return "normal";
-    if (tier === "pink") return "hard";
-    return "";
-  }
-
   function getLevelColorClass(ev) {
     const tier = detectDifficultyTier(ev);
     if (tier === "purple") return "lv-purple";
@@ -1451,12 +1484,19 @@
       .replace(/"/g, "&quot;");
   }
 
+  function getProfClass(prof) {
+    if (prof === "반숙") return "st-bansuk";
+    if (prof === "클경") return "st-clgyeong";
+    if (prof === "트라이") return "st-try";
+    return "";
+  }
+
   function openRosterForEvent(ev, fallbackDateStr) {
     if (!ev) return;
     hideDateTooltip();
     closeMobileTagDropdown();
     selectedDate = normalizeDate(ev.date) || fallbackDateStr || selectedDate;
-    returnModeFromRoster = "calendar";
+    returnModeFromRoster = viewMode === "allRemaining" ? "allRemaining" : "calendar";
     activeRaidId = ev.pageId;
     viewMode = "roster";
     syncViews();
@@ -1473,18 +1513,16 @@
 
     const lvClass = getLevelColorClass(ev);
     const timeText = String(ev.time || "").trim();
-    const tagText = extractRaidTag(ev.title);
-    const diffText = String(ev.difficulty || "").trim();
-
-    const metaParts = [];
-    if (timeText) metaParts.push(`<span>${escapeHtml(timeText)}</span>`);
-    if (tagText) metaParts.push(`<span class="tooltip-tag-pill">${escapeHtml(tagText)}</span>`);
-    if (diffText) metaParts.push(`<span class="tooltip-tag-pill">${escapeHtml(diffText)}</span>`);
+    const profText = String(ev.proficiency || "").trim() || "숙련도 미지정";
+    const profClass = getProfClass(ev.proficiency);
 
     tooltipEl.className = "hover-tooltip";
     tooltipEl.innerHTML = `
       <div class="tooltip-line ${lvClass}">
-        ${metaParts.length ? `<div class="tooltip-top">${metaParts.join("")}</div>` : ""}
+        <div class="tooltip-top">
+          ${timeText ? `<span>${escapeHtml(timeText)}</span>` : ""}
+          <span class="tooltip-prof-pill ${profClass}">${escapeHtml(profText)}</span>
+        </div>
         <div class="tooltip-title">${escapeHtml(ev.title)}</div>
       </div>
     `;
@@ -1546,6 +1584,10 @@
   function getFilteredEvents() {
     if (!selectedRaidTag) return allEvents;
     return allEvents.filter((ev) => extractRaidTag(ev.title) === selectedRaidTag);
+  }
+
+  function getRemainingEvents() {
+    return allEvents.filter((ev) => !isEventCleared(ev));
   }
 
   function getActiveUncheckedTags() {
@@ -1782,13 +1824,6 @@
     }
   }
 
-  function getProfClass(prof) {
-    if (prof === "반숙") return "st-bansuk";
-    if (prof === "클경") return "st-clgyeong";
-    if (prof === "트라이") return "st-try";
-    return "";
-  }
-
   function parseParticipantGroups(raw) {
     const text = (raw || "").trim();
     if (!text) return null;
@@ -1853,6 +1888,129 @@
     return groups;
   }
 
+  function appendRaidCardsToContainer(containerEl, listEvents) {
+    listEvents.forEach((ev) => {
+      const cleared = isEventCleared(ev);
+      const card = document.createElement("div");
+      card.className = `ev-item ${getCardBgClass(ev)}${cleared ? " cleared" : ""}`;
+
+      card.onclick = () => {
+        returnModeFromRoster = viewMode;
+        activeRaidId = ev.pageId;
+        viewMode = "roster";
+        renderSubView();
+      };
+
+      // 날짜 오른쪽에 시간, 숙련도 배치
+      const metaTop = document.createElement("div");
+      metaTop.className = "ev-meta-top";
+
+      if (ev.date) {
+        const dateBadge = document.createElement("span");
+        dateBadge.className = "ev-date-badge";
+        dateBadge.textContent = formatShortDate(ev.date);
+        metaTop.appendChild(dateBadge);
+      }
+
+      if (ev.time) {
+        const timeBadge = document.createElement("span");
+        timeBadge.className = "ev-time-badge";
+        timeBadge.textContent = ev.time;
+        metaTop.appendChild(timeBadge);
+      }
+
+      const sel = document.createElement("select");
+      sel.className = `prof-select ${getProfClass(ev.proficiency)}`;
+      const opts = PROF_OPTIONS.includes(ev.proficiency) ? PROF_OPTIONS : [ev.proficiency, ...PROF_OPTIONS];
+      opts.forEach((opt) => {
+        const o = document.createElement("option");
+        o.value = opt;
+        o.textContent = opt;
+        if (opt === ev.proficiency) o.selected = true;
+        sel.appendChild(o);
+      });
+      sel.onclick = (e) => e.stopPropagation();
+      sel.onchange = async (e) => {
+        e.stopPropagation();
+        ev.proficiency = sel.value;
+        sel.className = `prof-select ${getProfClass(sel.value)}`;
+        pendingMutations.set(ev.pageId, {
+          ...(pendingMutations.get(ev.pageId) || {}),
+          proficiency: sel.value,
+          ts: Date.now()
+        });
+        try {
+          await fetch(API_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ pageId: ev.pageId, proficiency: sel.value })
+          });
+        } catch (err) {}
+      };
+      metaTop.appendChild(sel);
+
+      card.appendChild(metaTop);
+
+      const mainRow = document.createElement("div");
+      mainRow.className = "ev-main-row";
+
+      const titleArea = document.createElement("div");
+      titleArea.className = "ev-title-area";
+
+      const title = document.createElement("span");
+      title.className = "ev-title";
+      title.textContent = ev.title;
+
+      const arrowHint = document.createElement("span");
+      arrowHint.className = "arrow-hint";
+      arrowHint.textContent = "›";
+
+      titleArea.appendChild(title);
+      titleArea.appendChild(arrowHint);
+
+      const checkBtn = document.createElement("button");
+      checkBtn.type = "button";
+      checkBtn.className = `clear-check${cleared ? " checked" : ""}`;
+      checkBtn.title = cleared ? "🚀출발 완료 (클릭 시 해제)" : "🚀출발 체크";
+      checkBtn.innerHTML = `<svg viewBox="0 0 16 16"><polyline points="3.5 8.5 6.8 11.8 12.8 4.5"></polyline></svg>`;
+      checkBtn.onclick = async (e) => {
+        e.stopPropagation();
+        const nextCleared = !isEventCleared(ev);
+        const nextStatus = nextCleared ? "🚀출발" : "";
+        ev.cleared = nextCleared;
+        ev.status = nextStatus;
+
+        pendingMutations.set(ev.pageId, {
+          cleared: nextCleared,
+          status: nextStatus,
+          ts: Date.now()
+        });
+
+        renderRaidTags();
+        renderCalendar();
+        renderSubView();
+
+        try {
+          await fetch(API_URL, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+              pageId: ev.pageId,
+              cleared: nextCleared,
+              status: nextStatus
+            })
+          });
+        } catch (err) {}
+      };
+
+      mainRow.appendChild(titleArea);
+      mainRow.appendChild(checkBtn);
+      card.appendChild(mainRow);
+
+      containerEl.appendChild(card);
+    });
+  }
+
   function renderSubView() {
     const calView = document.getElementById("calView");
     const subView = document.getElementById("subView");
@@ -1870,6 +2028,23 @@
     calView.classList.add("hidden");
     subView.classList.add("active");
     contentEl.innerHTML = "";
+
+    if (viewMode === "allRemaining") {
+      backBtn.textContent = "← 달력";
+      titleEl.textContent = "남은 레이드 전체";
+      titleEl.title = titleEl.textContent;
+
+      const remainingEvents = getRemainingEvents();
+      badgeEl.textContent = `${remainingEvents.length}건`;
+
+      if (remainingEvents.length === 0) {
+        contentEl.innerHTML = `<div class="empty-msg">남은 레이드 일정이 없어요</div>`;
+        return;
+      }
+
+      appendRaidCardsToContainer(contentEl, remainingEvents);
+      return;
+    }
 
     if (viewMode === "roster") {
       const activeEv = allEvents.find((e) => e.pageId === activeRaidId);
@@ -1985,138 +2160,7 @@
       return;
     }
 
-    listEvents.forEach((ev) => {
-      const cleared = isEventCleared(ev);
-      const card = document.createElement("div");
-      card.className = `ev-item ${getCardBgClass(ev)}${cleared ? " cleared" : ""}`;
-
-      card.onclick = () => {
-        returnModeFromRoster = viewMode;
-        activeRaidId = ev.pageId;
-        viewMode = "roster";
-        renderSubView();
-      };
-
-      const metaTop = document.createElement("div");
-      metaTop.className = "ev-meta-top";
-
-      if (ev.date) {
-        const dateBadge = document.createElement("span");
-        dateBadge.className = "ev-date-badge";
-        dateBadge.textContent = formatShortDate(ev.date);
-        metaTop.appendChild(dateBadge);
-      }
-
-      if (ev.time) {
-        const timeBadge = document.createElement("span");
-        timeBadge.className = "ev-time-badge";
-        timeBadge.textContent = ev.time;
-        metaTop.appendChild(timeBadge);
-      }
-
-      if (metaTop.children.length > 0) {
-        card.appendChild(metaTop);
-      }
-
-      const mainRow = document.createElement("div");
-      mainRow.className = "ev-main-row";
-
-      const titleArea = document.createElement("div");
-      titleArea.className = "ev-title-area";
-
-      const title = document.createElement("span");
-      title.className = "ev-title";
-      title.textContent = ev.title;
-
-      const arrowHint = document.createElement("span");
-      arrowHint.className = "arrow-hint";
-      arrowHint.textContent = "›";
-
-      titleArea.appendChild(title);
-      titleArea.appendChild(arrowHint);
-
-      const checkBtn = document.createElement("button");
-      checkBtn.type = "button";
-      checkBtn.className = `clear-check${cleared ? " checked" : ""}`;
-      checkBtn.title = cleared ? "🚀출발 완료 (클릭 시 해제)" : "🚀출발 체크";
-      checkBtn.innerHTML = `<svg viewBox="0 0 16 16"><polyline points="3.5 8.5 6.8 11.8 12.8 4.5"></polyline></svg>`;
-      checkBtn.onclick = async (e) => {
-        e.stopPropagation();
-        const nextCleared = !isEventCleared(ev);
-        const nextStatus = nextCleared ? "🚀출발" : "";
-        ev.cleared = nextCleared;
-        ev.status = nextStatus;
-
-        pendingMutations.set(ev.pageId, {
-          cleared: nextCleared,
-          status: nextStatus,
-          ts: Date.now()
-        });
-
-        renderRaidTags();
-        renderCalendar();
-        renderSubView();
-
-        try {
-          await fetch(API_URL, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({
-              pageId: ev.pageId,
-              cleared: nextCleared,
-              status: nextStatus
-            })
-          });
-        } catch (err) {}
-      };
-
-      mainRow.appendChild(titleArea);
-      mainRow.appendChild(checkBtn);
-      card.appendChild(mainRow);
-
-      const tags = document.createElement("div");
-      tags.className = "ev-tags";
-
-      if (ev.difficulty) {
-        const diff = document.createElement("span");
-        diff.className = `tag-diff ${getDiffClass(ev)}`;
-        diff.textContent = ev.difficulty;
-        tags.appendChild(diff);
-      }
-
-      const sel = document.createElement("select");
-      sel.className = `prof-select ${getProfClass(ev.proficiency)}`;
-      const opts = PROF_OPTIONS.includes(ev.proficiency) ? PROF_OPTIONS : [ev.proficiency, ...PROF_OPTIONS];
-      opts.forEach((opt) => {
-        const o = document.createElement("option");
-        o.value = opt;
-        o.textContent = opt;
-        if (opt === ev.proficiency) o.selected = true;
-        sel.appendChild(o);
-      });
-      sel.onclick = (e) => e.stopPropagation();
-      sel.onchange = async (e) => {
-        e.stopPropagation();
-        ev.proficiency = sel.value;
-        sel.className = `prof-select ${getProfClass(sel.value)}`;
-        pendingMutations.set(ev.pageId, {
-          ...(pendingMutations.get(ev.pageId) || {}),
-          proficiency: sel.value,
-          ts: Date.now()
-        });
-        try {
-          await fetch(API_URL, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify({ pageId: ev.pageId, proficiency: sel.value })
-          });
-        } catch (err) {}
-      };
-      tags.appendChild(sel);
-      card.appendChild(tags);
-
-      contentEl.appendChild(card);
-    });
+    appendRaidCardsToContainer(contentEl, listEvents);
   }
 
   function syncViews() {
