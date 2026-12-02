@@ -998,13 +998,20 @@
   .ev-item.bg-pink { background: var(--ev-pink-bg); border-color: var(--lv-pink-border); }
   .ev-item.cleared { opacity: 0.45; }
 
-  /* 날짜 오른쪽에 시간, 숙련도 배치 */
+  /* 상단 줄: 왼쪽(날짜 · 시간 · 숙련도) + 오른쪽(체크박스) */
   .ev-meta-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    margin-bottom: 7px;
+  }
+  .ev-meta-left {
     display: flex;
     align-items: center;
     gap: 6px;
     flex-wrap: wrap;
-    margin-bottom: 7px;
+    min-width: 0;
   }
   .ev-date-badge {
     font-size: 10.5px;
@@ -1026,7 +1033,6 @@
   .ev-main-row {
     display: flex;
     align-items: center;
-    justify-content: space-between;
     gap: 8px;
   }
   .ev-title-area { display: flex; align-items: center; gap: 5px; flex: 1; min-width: 0; }
@@ -1944,18 +1950,21 @@
       const metaTop = document.createElement("div");
       metaTop.className = "ev-meta-top";
 
+      const metaLeft = document.createElement("div");
+      metaLeft.className = "ev-meta-left";
+
       if (ev.date) {
         const dateBadge = document.createElement("span");
         dateBadge.className = "ev-date-badge";
         dateBadge.textContent = formatShortDate(ev.date);
-        metaTop.appendChild(dateBadge);
+        metaLeft.appendChild(dateBadge);
       }
 
       if (ev.time) {
         const timeBadge = document.createElement("span");
         timeBadge.className = "ev-time-badge";
         timeBadge.textContent = ev.time;
-        metaTop.appendChild(timeBadge);
+        metaLeft.appendChild(timeBadge);
       }
 
       const sel = document.createElement("select");
@@ -1986,26 +1995,7 @@
           });
         } catch (err) {}
       };
-      metaTop.appendChild(sel);
-
-      card.appendChild(metaTop);
-
-      const mainRow = document.createElement("div");
-      mainRow.className = "ev-main-row";
-
-      const titleArea = document.createElement("div");
-      titleArea.className = "ev-title-area";
-
-      const title = document.createElement("span");
-      title.className = "ev-title";
-      title.textContent = ev.title;
-
-      const arrowHint = document.createElement("span");
-      arrowHint.className = "arrow-hint";
-      arrowHint.textContent = "›";
-
-      titleArea.appendChild(title);
-      titleArea.appendChild(arrowHint);
+      metaLeft.appendChild(sel);
 
       const checkBtn = document.createElement("button");
       checkBtn.type = "button";
@@ -2042,8 +2032,28 @@
         } catch (err) {}
       };
 
+      metaTop.appendChild(metaLeft);
+      metaTop.appendChild(checkBtn);
+      card.appendChild(metaTop);
+
+      const mainRow = document.createElement("div");
+      mainRow.className = "ev-main-row";
+
+      const titleArea = document.createElement("div");
+      titleArea.className = "ev-title-area";
+
+      const title = document.createElement("span");
+      title.className = "ev-title";
+      title.textContent = ev.title;
+
+      const arrowHint = document.createElement("span");
+      arrowHint.className = "arrow-hint";
+      arrowHint.textContent = "›";
+
+      titleArea.appendChild(title);
+      titleArea.appendChild(arrowHint);
+
       mainRow.appendChild(titleArea);
-      mainRow.appendChild(checkBtn);
       card.appendChild(mainRow);
 
       containerEl.appendChild(card);
