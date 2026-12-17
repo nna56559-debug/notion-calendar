@@ -961,6 +961,8 @@
 
   let lastLocalEditAt = 0;
   let isSavingRemote = false;
+  let isLoadingRemote = false;
+  let hasUnsyncedSave = false;
 
   let pickerState = {
     open: false,
@@ -1058,10 +1060,11 @@
         if (!locC) return remC;
         const locAge = now - Number(locC.updatedAt || 0);
         const isRecentLocal = locAge >= 0 && locAge <= LOCAL_PROTECT_MS;
-        if (isRecentLocal || Number(locC.updatedAt || 0) > Number(remC.updatedAt || 0)) {
-          return preferCharSnapshot(locC, remC);
+        // 최근 10분 이내에 직접 수정한 캐릭터는 서버 응답으로 체크가 풀리지 않게 로컬 상태 우선 유지
+        if (isRecentLocal) {
+          return locC;
         }
-        return preferCharSnapshot(remC, locC);
+        return preferCharSnapshot(locC, remC);
       });
 
       (locR.chars || []).forEach(locC => {
@@ -1159,7 +1162,7 @@
   }
 
   async function syncActiveRosterFullChars() {
-    if (isSavingRemote || (Date.now() - lastLocalEditAt) < 5000) return;
+    if (isSavingRemote || hasUnsyncedSave || (Date.now() - lastLocalEditAt) < 5000) return;
     const active = getActiveRoster();
     if (!active) return;
     const queryName = active.chars?.[0]?.name || active.id;
@@ -1198,7 +1201,7 @@
       const oldSig = active.chars.map(c => `${c.name}:${c.lvText}:${(c.raidNames || []).join(",")}`).join("|");
       const newSig = newChars.map(c => `${c.name}:${c.lvText}:${(c.raidNames || []).join(",")}`).join("|");
 
-      if (oldSig !== newSig && !isSavingRemote && (Date.now() - lastLocalEditAt) >= 5000) {
+      if (oldSig !== newSig && !isSavingRemote && !hasUnsyncedSave && (Date.now() - lastLocalEditAt) >= 5000) {
         active.chars = newChars;
         active.id = list[0].name;
         active.label = list[0].name;
@@ -1221,10 +1224,11 @@
       }
     } catch (e) {}
 
-    if (isSavingRemote || (Date.now() - lastLocalEditAt) < 1500) {
+    if (isSavingRemote || isLoadingRemote || hasUnsyncedSave || (Date.now() - lastLocalEditAt) < 1500) {
       return;
     }
 
+    isLoadingRemote = true;
     try {
       const res = await fetch(`${API_BASE}/raid-check?t=${Date.now()}`, { cache: "no-store" });
       const data = await res.json();
@@ -1243,7 +1247,9 @@
         render();
         if (resNorm.weekChanged) saveState();
       }
-    } catch (e) {}
+    } catch (e) {} finally {
+      isLoadingRemote = false;
+    }
 
     syncActiveRosterFullChars();
   }
@@ -1253,16 +1259,20 @@
     const nowTs = Date.now();
     state.updatedAt = nowTs;
     lastLocalEditAt = nowTs;
+    hasUnsyncedSave = true;
     try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
     clearTimeout(saveTimer);
     saveTimer = setTimeout(async () => {
       isSavingRemote = true;
       try {
-        await fetch(`${API_BASE}/raid-check`, {
+        const res = await fetch(`${API_BASE}/raid-check`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ state })
         });
+        if (res.ok) {
+          hasUnsyncedSave = false;
+        }
       } catch (e) {} finally {
         isSavingRemote = false;
       }
@@ -1473,7 +1483,7 @@
   });
 
   setInterval(() => {
-    if (!document.hidden && !isSavingRemote && !pickerState.open && (Date.now() - lastLocalEditAt) > 3000) {
+    if (!document.hidden && !isSavingRemote && !isLoadingRemote && !pickerState.open && (Date.now() - lastLocalEditAt) > 3000) {
       loadState();
     }
   }, 5000);
