@@ -1336,6 +1336,20 @@
     return `${y}-${m}-${day}`;
   }
 
+  // 자정(00:00) 기준으로 오늘 날짜를 즉시 반영
+  function syncTodayDate() {
+    const now = new Date();
+    const nextTodayStr = formatDate(now);
+    if (nextTodayStr !== todayStr) {
+      const prevTodayStr = todayStr;
+      todayStr = nextTodayStr;
+      if (selectedDate === prevTodayStr) {
+        selectedDate = todayStr;
+      }
+      renderCalendar();
+    }
+  }
+
   function normalizeDate(rawDate) {
     if (!rawDate) return "";
     if (rawDate instanceof Date && !Number.isNaN(rawDate.getTime())) {
@@ -1426,6 +1440,7 @@
   }
 
   function updateResetTimer() {
+    syncTodayDate();
     const now = new Date();
     const kstNow = new Date(now.getTime() + (now.getTimezoneOffset() + 540) * 60000);
     const target = new Date(kstNow);
@@ -1502,6 +1517,7 @@
   }
 
   async function loadEvents() {
+    syncTodayDate();
     try {
       const res = await fetch(`${API_URL}?_=${Date.now()}`, { cache: "no-store" });
       const data = await res.json();
@@ -1517,6 +1533,7 @@
 
   document.addEventListener("visibilitychange", () => {
     if (document.visibilityState === "visible") {
+      syncTodayDate();
       loadEvents();
     }
   });
