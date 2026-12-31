@@ -45,9 +45,16 @@
     --lock-bg: #EEF1F5;
     --lock-fg: #9AA3B2;
 
-    --g-hero-bg: #EFE5FF;     --g-hero-fg: #6E2EC4;     --g-hero-bd: #C49BFF;
-    --g-legend-bg: #FFF3D1;   --g-legend-fg: #996B00;   --g-legend-bd: #E8C563;
-    --g-relic-bg: #FFE6D9;    --g-relic-fg: #B34714;    --g-relic-bd: #F29C6B;
+    /* 통일 등급 컬러: 최하 회색 / 하 초록 / 중 파랑 / 최상 주황 */
+    --t-low-bg: #E5E7EB;  --t-low-fg: #4B5563;  --t-low-bd: #CBD5E1;
+    --t-mid-bg: #DCFCE7;  --t-mid-fg: #15803D;  --t-mid-bd: #86EFAC;
+    --t-high-bg: #DBEAFE; --t-high-fg: #1D4ED8; --t-high-bd: #93C5FD;
+    --t-max-bg: #FFEDD5;  --t-max-fg: #C2410C;  --t-max-bd: #FDBA74;
+
+    /* 아이템 외곽 등급 */
+    --g-hero-bg: #EFE5FF;     --g-hero-fg: #6E2EC4;     --g-hero-bd: #C084FC;
+    --g-legend-bg: #FFF3D1;   --g-legend-fg: #996B00;   --g-legend-bd: #EAB308;
+    --g-relic-bg: #FFE6D9;    --g-relic-fg: #B34714;    --g-relic-bd: #F97316;
     --g-ancient-bg: #ECE6DF;  --g-ancient-fg: #4D3F32;  --g-ancient-bd: #C7B7A5;
 
     --gem-bg: #FDF4F7;        --gem-border: #F5DCE3;    --gem-fg: #C95B7A;
@@ -67,6 +74,10 @@
       --cp-bg: #352F20; --cp-border: #524830; --cp-fg: #F2C46D;
       --panel-bg: #201F27; --panel-border: #343042; --slot-bg: #26252F; --slot-border: #3B374B;
       --lock-bg: #2E2C38; --lock-fg: #847F96;
+      --t-low-bg: #374151;  --t-low-fg: #D1D5DB;  --t-low-bd: #4B5563;
+      --t-mid-bg: #14532D;  --t-mid-fg: #86EFAC;  --t-mid-bd: #22C55E;
+      --t-high-bg: #1E3A8A; --t-high-fg: #93C5FD; --t-high-bd: #3B82F6;
+      --t-max-bg: #7C2D12;  --t-max-fg: #FDBA74;  --t-max-bd: #F97316;
       --g-hero-bg: #352052; --g-hero-fg: #D8B4FE; --g-hero-bd: #8B5CF6;
       --g-legend-bg: #3E3317; --g-legend-fg: #F7D477; --g-legend-bd: #C99A2E;
       --g-relic-bg: #4A2416; --g-relic-fg: #FFB28A; --g-relic-bd: #D96B38;
@@ -88,6 +99,10 @@
     --cp-bg: #352F20; --cp-border: #524830; --cp-fg: #F2C46D;
     --panel-bg: #201F27; --panel-border: #343042; --slot-bg: #26252F; --slot-border: #3B374B;
     --lock-bg: #2E2C38; --lock-fg: #847F96;
+    --t-low-bg: #374151;  --t-low-fg: #D1D5DB;  --t-low-bd: #4B5563;
+    --t-mid-bg: #14532D;  --t-mid-fg: #86EFAC;  --t-mid-bd: #22C55E;
+    --t-high-bg: #1E3A8A; --t-high-fg: #93C5FD; --t-high-bd: #3B82F6;
+    --t-max-bg: #7C2D12;  --t-max-fg: #FDBA74;  --t-max-bd: #F97316;
     --g-hero-bg: #352052; --g-hero-fg: #D8B4FE; --g-hero-bd: #8B5CF6;
     --g-legend-bg: #3E3317; --g-legend-fg: #F7D477; --g-legend-bd: #C99A2E;
     --g-relic-bg: #4A2416; --g-relic-fg: #FFB28A; --g-relic-bd: #D96B38;
@@ -112,10 +127,12 @@
     width: 130px; border: 1px solid var(--inp-border); background: var(--inp-bg);
     border-radius: 8px; padding: 4.5px 9px; font-family: inherit; font-size: 11.5px; font-weight: 700; color: var(--txt-main); outline: none;
   }
+  .search-input:focus { border-color: #F29CB4; background: var(--inp-focus-bg); }
   .search-btn {
     border: none; background: var(--btn-bg); color: var(--btn-fg);
     font-family: inherit; font-size: 11px; font-weight: 800; padding: 5px 11px; border-radius: 8px; cursor: pointer;
   }
+  .search-btn:hover { background: var(--btn-hover-bg); }
   #contentArea { flex: 1; min-height: 0; overflow-y: auto; padding-right: 4px; display: flex; flex-direction: column; gap: 10px; }
   #contentArea::-webkit-scrollbar { width: 5px; }
   #contentArea::-webkit-scrollbar-thumb { background: var(--scroll-thumb); border-radius: 999px; }
@@ -144,34 +161,40 @@
   .item-card.grade-ancient { border-color: var(--g-ancient-bd); }
 
   .item-left { display: flex; align-items: flex-start; gap: 7px; min-width: 0; }
-  .icon-box { width: 44px; display: flex; flex-direction: column; align-items: center; gap: 3px; flex-shrink: 0; }
-  .item-icon { width: 42px; height: 42px; border-radius: 8px; object-fit: cover; border: 1px solid var(--slot-border); background: var(--prof-bg); }
-  .grade-tag { width: 100%; text-align: center; font-size: 9px; font-weight: 900; padding: 1.5px 3px; border-radius: 4px; }
+  .icon-box { position: relative; width: 46px; display: flex; flex-direction: column; align-items: center; gap: 3px; flex-shrink: 0; }
+  .item-icon { width: 44px; height: 44px; border-radius: 8px; object-fit: cover; border: 1px solid var(--slot-border); background: var(--prof-bg); }
+  .special-overlay {
+    position: absolute; top: -5px; right: -5px;
+    width: 19px; height: 19px; border-radius: 999px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.28);
+    border: 1.5px solid #FFFFFF;
+    display: flex; align-items: center; justify-content: center;
+    pointer-events: none;
+  }
+  .grade-tag { width: 100%; text-align: center; font-size: 9px; font-weight: 900; padding: 1.5px 3px; border-radius: 4px; background: var(--t-low-bg); color: var(--t-low-fg); }
   .grade-tag.grade-hero { background: var(--g-hero-bg); color: var(--g-hero-fg); }
   .grade-tag.grade-legend { background: var(--g-legend-bg); color: var(--g-legend-fg); }
   .grade-tag.grade-relic { background: var(--g-relic-bg); color: var(--g-relic-fg); }
   .grade-tag.grade-ancient { background: var(--g-ancient-bg); color: var(--g-ancient-fg); }
 
   .meta-col { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-  .meta-title { font-size: 11px; font-weight: 900; color: var(--txt-main); display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
+  .meta-title { font-size: 11px; font-weight: 900; color: var(--txt-main); }
   .meta-sub { font-size: 9.5px; font-weight: 700; color: var(--txt-sub); }
-
-  .sp-badge {
-    display: inline-flex; align-items: center; gap: 3px;
-    font-size: 8.5px; font-weight: 900; padding: 1px 5px; border-radius: 999px;
-  }
-  .sp-purple  { background: #F3E8FF; border: 1px solid #C084FC; color: #6B21A8; }
-  .sp-yellow  { background: #FEF9C3; border: 1px solid #EAB308; color: #854D0E; }
-  .sp-rainbow { background: linear-gradient(90deg, #FFE4E6, #FEF3C7, #DCFCE7, #DBEAFE, #EDE9FE); border: 1px solid #EC4899; color: #3B0764; }
-  .sp-icon { width: 12px; height: 12px; flex-shrink: 0; }
 
   .item-right { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
   .opt-row { display: flex; align-items: center; gap: 5px; font-size: 9.8px; font-weight: 800; color: var(--txt-main); }
-  .opt-pill { font-size: 8.6px; font-weight: 900; padding: 1px 5px; border-radius: 4px; background: var(--inp-bg); border: 1px solid var(--slot-border); color: var(--txt-sub); flex-shrink: 0; }
-  .opt-pill.magic { background: #E9F2FF; border-color: #9EC2FA; color: #1D4ED8; }
-  .opt-pill.tier-high { background: #FCE4D6; border-color: #F29C6B; color: #A84012; }
-  .opt-pill.tier-mid  { background: #F3E5FF; border-color: #C49BFF; color: #6E2EC4; }
-  .opt-pill.tier-low  { background: #E3F0FF; border-color: #9CC5F5; color: #2563A6; }
+  .opt-pill {
+    font-size: 8.6px; font-weight: 900; padding: 1px 5px; border-radius: 4px;
+    border: 1px solid var(--t-low-bd); background: var(--t-low-bg); color: var(--t-low-fg); flex-shrink: 0;
+  }
+  .opt-pill.t-low  { background: var(--t-low-bg);  color: var(--t-low-fg);  border-color: var(--t-low-bd); }
+  .opt-pill.t-mid  { background: var(--t-mid-bg);  color: var(--t-mid-fg);  border-color: var(--t-mid-bd); }
+  .opt-pill.t-high { background: var(--t-high-bg); color: var(--t-high-fg); border-color: var(--t-high-bd); }
+  .opt-pill.t-max  { background: var(--t-max-bg);  color: var(--t-max-fg);  border-color: var(--t-max-bd); }
+  .opt-val.t-low   { color: var(--t-low-fg); }
+  .opt-val.t-mid   { color: var(--t-mid-fg); }
+  .opt-val.t-high  { color: var(--t-high-fg); }
+  .opt-val.t-max   { color: var(--t-max-fg); }
   .lock-bar { height: 15px; border-radius: 4px; background: var(--lock-bg); color: var(--lock-fg); font-size: 8.5px; display: flex; align-items: center; justify-content: center; }
 
   .grid-wrap, .gem-summary { display: flex; flex-wrap: wrap; gap: 5px; }
@@ -206,15 +229,15 @@
 
   const API_BASE = "https://notion-cal.binhaha329.workers.dev";
 
-  function specialBadgeHtml(tier) {
+  function specialOverlaySvg(tier) {
     if (!tier) return "";
     if (tier === "rainbow") {
-      return `<span class="sp-badge sp-rainbow"><svg class="sp-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#ec4899"/></svg>+10%</span>`;
+      return `<span class="special-overlay" style="background:conic-gradient(#ef4444,#f59e0b,#10b981,#3b82f6,#a855f7,#ef4444);" title="특수장비 +10%"><svg width="12" height="12" viewBox="0 0 24 24"><circle cx="12" cy="12" r="5" fill="#fff"/></svg></span>`;
     }
     if (tier === "yellow") {
-      return `<span class="sp-badge sp-yellow"><svg class="sp-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#f59e0b"/></svg>+6%</span>`;
+      return `<span class="special-overlay" style="background:#f59e0b;" title="특수장비 +6%"><svg width="12" height="12" viewBox="0 0 24 24"><path d="M12 4l2.4 5.2L20 12l-5.6 2.8L12 20l-2.4-5.2L4 12l5.6-2.8z" fill="#fef9c3"/></svg></span>`;
     }
-    return `<span class="sp-badge sp-purple"><svg class="sp-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#9333ea"/></svg>+3%</span>`;
+    return `<span class="special-overlay" style="background:#9333ea;" title="특수장비 +3%"><svg width="12" height="12" viewBox="0 0 24 24"><path d="M12 4l2.4 5.2L20 12l-5.6 2.8L12 20l-2.4-5.2L4 12l5.6-2.8z" fill="#f3e8ff"/></svg></span>`;
   }
 
   function gradeClass(grade) {
@@ -225,51 +248,159 @@
     return "grade-ancient";
   }
 
+  function classifyOptTier(part, text, lineIdx) {
+    const clean = String(text || "");
+    const numMatch = clean.match(/\+?([\d,]+(?:\.\d+)?)\s*(%)?/);
+    if (!numMatch) return "t-low";
+    const val = parseFloat(numMatch[1].replace(/,/g, ""));
+    const isPct = Boolean(numMatch[2]);
+    const isWeaponGroup = /무기|완갑|성물|인장/.test(part);
+    const isSpecialLine = lineIdx === 2 || lineIdx === 4;
+
+    if ((clean.includes("무기 공격력") || clean.includes("무공")) && isPct) {
+      if (isWeaponGroup) {
+        const maxV = isSpecialLine ? 1.2 : 0.9;
+        if (val >= maxV - 1e-6) return "t-max";
+        if (val >= (isSpecialLine ? 0.8 : 0.6) - 1e-6) return "t-high";
+        if (val >= (isSpecialLine ? 0.4 : 0.3) - 1e-6) return "t-mid";
+        return "t-low";
+      }
+      const maxV = isSpecialLine ? 0.4 : 0.3;
+      if (val >= maxV - 1e-6) return "t-max";
+      if (val >= (isSpecialLine ? 0.26 : 0.2) - 1e-6) return "t-high";
+      if (val >= (isSpecialLine ? 0.13 : 0.1) - 1e-6) return "t-mid";
+      return "t-low";
+    }
+
+    if (clean.includes("기본 공격력") || clean.includes("기본공")) {
+      if (isWeaponGroup) {
+        if (val >= 1800) return "t-max";
+        if (val >= 1200) return "t-high";
+        if (val >= 600) return "t-mid";
+        return "t-low";
+      }
+      if (val >= 600) return "t-max";
+      if (val >= 400) return "t-high";
+      if (val >= 200) return "t-mid";
+      return "t-low";
+    }
+
+    if (clean.includes("힘/민첩/지능") || clean.includes("힘·민첩·지능")) {
+      if (isWeaponGroup) {
+        if (val >= 11700) return "t-max";
+        if (val >= 7800) return "t-high";
+        if (val >= 3900) return "t-mid";
+        return "t-low";
+      }
+      if (val >= 3900) return "t-max";
+      if (val >= 2600) return "t-high";
+      if (val >= 1300) return "t-mid";
+      return "t-low";
+    }
+
+    if (clean.includes("최대 마나")) {
+      const maxV = isWeaponGroup ? (isSpecialLine ? 72 : 36) : (isSpecialLine ? 24 : 12);
+      const highV = isWeaponGroup ? (isSpecialLine ? 48 : 24) : (isSpecialLine ? 16 : 8);
+      const midV = isWeaponGroup ? (isSpecialLine ? 19 : 9) : (isSpecialLine ? 6 : 3);
+      if (val >= maxV) return "t-max";
+      if (val >= highV) return "t-high";
+      if (val >= midV) return "t-mid";
+      return "t-low";
+    }
+
+    if (clean.includes("최대 생명력")) {
+      const maxV = isWeaponGroup ? (isSpecialLine ? 3000 : 1500) : (isSpecialLine ? 1000 : 500);
+      const highV = isWeaponGroup ? (isSpecialLine ? 2000 : 1000) : (isSpecialLine ? 660 : 330);
+      const midV = isWeaponGroup ? (isSpecialLine ? 1000 : 500) : (isSpecialLine ? 330 : 160);
+      if (val >= maxV) return "t-max";
+      if (val >= highV) return "t-high";
+      if (val >= midV) return "t-mid";
+      return "t-low";
+    }
+
+    if (clean.includes("무력화 피해")) {
+      const maxV = isWeaponGroup ? (isSpecialLine ? 1.0 : 0.5) : (isSpecialLine ? 0.33 : 0.17);
+      const highV = isWeaponGroup ? (isSpecialLine ? 0.67 : 0.33) : (isSpecialLine ? 0.22 : 0.11);
+      const midV = isWeaponGroup ? (isSpecialLine ? 0.33 : 0.17) : (isSpecialLine ? 0.11 : 0.05);
+      if (val >= maxV - 1e-6) return "t-max";
+      if (val >= highV - 1e-6) return "t-high";
+      if (val >= midV - 1e-6) return "t-mid";
+      return "t-low";
+    }
+
+    if (clean.includes("극대화") || clean.includes("숙련도")) {
+      if (isWeaponGroup) {
+        if (val >= 45) return "t-max";
+        if (val >= 30) return "t-high";
+        if (val >= 15) return "t-mid";
+        return "t-low";
+      }
+      if (val >= 15) return "t-max";
+      if (val >= 10) return "t-high";
+      if (val >= 5) return "t-mid";
+      return "t-low";
+    }
+
+    return "t-low";
+  }
+
+  function tierLabel(cls) {
+    if (cls === "t-max") return "최상";
+    if (cls === "t-high") return "중";
+    if (cls === "t-mid") return "하";
+    return "최하";
+  }
+
+  function renderOptionRows(part, rawList) {
+    const rows = [];
+    (rawList || []).slice(0, 5).forEach((item, idx) => {
+      const text = typeof item === "string" ? item : (item?.text || "");
+      if (!text) return;
+      const tCls = classifyOptTier(part, text, idx);
+      rows.push(`<div class="opt-row"><span class="opt-pill ${tCls}">${tierLabel(tCls)}</span><span class="opt-val ${tCls}">${text}</span></div>`);
+    });
+    while (rows.length < 3) rows.push(`<div class="lock-bar">🔒</div>`);
+    return rows.join("");
+  }
+
   function renderEqCard(e) {
     const gCls = gradeClass(e.grade);
-    const rows = [];
-    (e.polish || []).slice(0, 3).forEach(p => rows.push(`<div class="opt-row"><span class="opt-pill tier-mid">연마</span><span>${p.text}</span></div>`));
-    (e.magicInfusion || []).slice(0, 2).forEach(m => rows.push(`<div class="opt-row"><span class="opt-pill magic">마력</span><span>${m.text}</span></div>`));
-    while (rows.length < 3) rows.push(`<div class="lock-bar">🔒</div>`);
-
+    const merged = [...(e.polish || []), ...(e.magicInfusion || [])];
     return `
       <div class="item-card ${gCls}">
         <div class="item-left">
           <div class="icon-box">
             ${e.icon ? `<img class="item-icon" src="${e.icon}" alt="${e.part}">` : `<div class="item-icon"></div>`}
+            ${specialOverlaySvg(e.specialTier)}
             <span class="grade-tag ${gCls}">${e.grade || "고대"}</span>
           </div>
           <div class="meta-col">
-            <div class="meta-title">${e.part} ${e.hone || ""} ${specialBadgeHtml(e.specialTier)}</div>
+            <div class="meta-title">${e.part} ${e.hone || ""}</div>
             ${e.extra ? `<div class="meta-sub">${e.extra}</div>` : ""}
           </div>
         </div>
-        <div class="item-right">${rows.join("")}</div>
+        <div class="item-right">${renderOptionRows(e.part, merged)}</div>
       </div>
     `;
   }
 
   function renderAccCard(a) {
     const gCls = gradeClass(a.grade);
-    const rows = [];
-    (a.magicOpts || []).slice(0, 3).forEach(m => rows.push(`<div class="opt-row"><span class="opt-pill magic">마력</span><span>${m.text}</span></div>`));
-    (a.opts || []).slice(0, 3).forEach(o => rows.push(`<div class="opt-row"><span class="opt-pill tier-${o.tier || "low"}">연마</span><span>${o.text}</span></div>`));
-    if (/팔찌|인장|성물/.test(a.part) && rows.length === 0) rows.push(`<div class="meta-sub">연마 불가 장비</div>`);
-    else while (rows.length < 3) rows.push(`<div class="lock-bar">🔒</div>`);
-
+    const merged = [...(a.magicOpts || []), ...(a.opts || [])];
     return `
       <div class="item-card ${gCls}">
         <div class="item-left">
           <div class="icon-box">
             ${a.icon ? `<img class="item-icon" src="${a.icon}" alt="${a.part}">` : `<div class="item-icon"></div>`}
+            ${specialOverlaySvg(a.specialTier)}
             <span class="grade-tag ${gCls}">${a.grade || "고대"}</span>
           </div>
           <div class="meta-col">
-            <div class="meta-title">${a.part} ${specialBadgeHtml(a.specialTier)}</div>
+            <div class="meta-title">${a.part}</div>
             ${a.name ? `<div class="meta-sub">${a.name}</div>` : ""}
           </div>
         </div>
-        <div class="item-right">${rows.join("")}</div>
+        <div class="item-right">${renderOptionRows(a.part, merged)}</div>
       </div>
     `;
   }
