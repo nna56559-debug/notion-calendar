@@ -19,7 +19,9 @@
     --panel-bg: #FCFBFD; --panel-border: #EAE4EE; --slot-bg: #FFFFFF; --slot-border: #E6ECF5;
     --lock-bg: #EEF1F5; --lock-fg: #9AA3B2;
 
+    /* 5단계 등급 색: 최하(회색) / 하(연두) / 중(초록) / 상(파랑) / 최상(주황) */
     --t-low-bg: #E5E7EB;  --t-low-fg: #4B5563;  --t-low-bd: #CBD5E1;
+    --t-sub-bg: #ECFCCB;  --t-sub-fg: #4D7C0F;  --t-sub-bd: #BEF264;
     --t-mid-bg: #DCFCE7;  --t-mid-fg: #15803D;  --t-mid-bd: #86EFAC;
     --t-high-bg: #DBEAFE; --t-high-fg: #1D4ED8; --t-high-bd: #93C5FD;
     --t-max-bg: #FFEDD5;  --t-max-fg: #C2410C;  --t-max-bd: #FDBA74;
@@ -89,10 +91,12 @@
   .opt-row { display: flex; align-items: center; gap: 5px; font-size: 9.8px; font-weight: 800; }
   .opt-pill { font-size: 8.6px; font-weight: 900; padding: 1px 5px; border-radius: 4px; border: 1px solid var(--t-low-bd); background: var(--t-low-bg); color: var(--t-low-fg); }
   .opt-pill.t-low  { background: var(--t-low-bg);  color: var(--t-low-fg);  border-color: var(--t-low-bd); }
+  .opt-pill.t-sub  { background: var(--t-sub-bg);  color: var(--t-sub-fg);  border-color: var(--t-sub-bd); }
   .opt-pill.t-mid  { background: var(--t-mid-bg);  color: var(--t-mid-fg);  border-color: var(--t-mid-bd); }
   .opt-pill.t-high { background: var(--t-high-bg); color: var(--t-high-fg); border-color: var(--t-high-bd); }
   .opt-pill.t-max  { background: var(--t-max-bg);  color: var(--t-max-fg);  border-color: var(--t-max-bd); }
   .opt-val.t-low   { color: var(--t-low-fg); }
+  .opt-val.t-sub   { color: var(--t-sub-fg); }
   .opt-val.t-mid   { color: var(--t-mid-fg); }
   .opt-val.t-high  { color: var(--t-high-fg); }
   .opt-val.t-max   { color: var(--t-max-fg); }
@@ -124,22 +128,6 @@
   const API_BASE = "https://notion-cal.binhaha329.workers.dev";
   const TIER_ORDER = ["최상급", "상급", "중급", "하급", "최하급"];
 
-  function inferSpecialTier(item) {
-    if (item?.specialTier) return item.specialTier;
-    const pool = [
-      ...(item?.extraOpts || []),
-      ...(item?.polish || []),
-      ...(item?.magicInfusion || []),
-      ...(item?.opts || []),
-      ...(item?.magicOpts || []),
-    ];
-    const joined = pool.map(x => `${x?.color || ""} ${x?.text || ""}`).join(" ").toLowerCase();
-    if (joined.includes("rainbow") || joined.includes("무지개") || joined.includes("10%")) return "rainbow";
-    if (joined.includes("yellow") || joined.includes("노랑") || joined.includes("6%")) return "yellow";
-    if (joined.includes("purple") || joined.includes("보라") || joined.includes("3%")) return "purple";
-    return null;
-  }
-
   function specialOverlaySvg(tier) {
     if (!tier) return "";
     if (tier === "rainbow") {
@@ -148,7 +136,10 @@
     if (tier === "yellow") {
       return `<span class="special-overlay" style="background:#f59e0b;" title="특수장비 +6%"><svg width="11" height="11" viewBox="0 0 24 24"><path d="M12 4l2.4 5.2L20 12l-5.6 2.8L12 20l-2.4-5.2L4 12l5.6-2.8z" fill="#fef9c3"/></svg></span>`;
     }
-    return `<span class="special-overlay" style="background:#9333ea;" title="특수장비 +3%"><svg width="11" height="11" viewBox="0 0 24 24"><path d="M12 4l2.4 5.2L20 12l-5.6 2.8L12 20l-2.4-5.2L4 12l5.6-2.8z" fill="#f3e8ff"/></svg></span>`;
+    if (tier === "purple") {
+      return `<span class="special-overlay" style="background:#9333ea;" title="특수장비 +3%"><svg width="11" height="11" viewBox="0 0 24 24"><path d="M12 4l2.4 5.2L20 12l-5.6 2.8L12 20l-2.4-5.2L4 12l5.6-2.8z" fill="#f3e8ff"/></svg></span>`;
+    }
+    return "";
   }
 
   function gradeClass(grade) {
@@ -162,18 +153,19 @@
   function tierClsFromGrade(gradeText) {
     if (gradeText === "최상급") return "t-max";
     if (gradeText === "상급") return "t-high";
-    if (gradeText === "중급" || gradeText === "하급") return "t-mid";
+    if (gradeText === "중급") return "t-mid";
+    if (gradeText === "하급") return "t-sub";
     return "t-low";
   }
 
   function renderEqCard(e) {
     const gCls = gradeClass(e.grade);
-    const spTier = inferSpecialTier(e);
     const merged = [...(e.polish || []), ...(e.magicInfusion || [])];
     const rows = merged.slice(0, 5).map(item => {
       const text = typeof item === "string" ? item : (item?.text || "");
-      const cls = item?.color === "rainbow" || item?.color === "yellow" ? "t-max" : item?.color === "purple" ? "t-high" : "t-mid";
-      return `<div class="opt-row"><span class="opt-pill ${cls}">옵션</span><span class="opt-val ${cls}">${text}</span></div>`;
+      const cls = item?.tier || tierClsFromGrade(item?.grade);
+      const label = item?.grade || "중급";
+      return `<div class="opt-row"><span class="opt-pill ${cls}">${label}</span><span class="opt-val ${cls}">${text}</span></div>`;
     });
     while (rows.length < 3) rows.push(`<div class="lock-bar">🔒</div>`);
 
@@ -182,7 +174,7 @@
         <div class="item-left">
           <div class="icon-box">
             ${e.icon ? `<img class="item-icon" src="${e.icon}" alt="${e.part}">` : `<div class="item-icon"></div>`}
-            ${specialOverlaySvg(spTier)}
+            ${specialOverlaySvg(e.specialTier)}
             <span class="grade-tag">${e.grade || "고대"}</span>
           </div>
           <div>
@@ -197,12 +189,11 @@
 
   function renderAccCard(a) {
     const gCls = gradeClass(a.grade);
-    const spTier = inferSpecialTier(a);
     const allOpts = [...(a.opts || []), ...(a.magicOpts || [])];
     const grouped = {};
 
     for (const opt of allOpts) {
-      const gName = opt.grade || (opt.tier === "t-max" ? "최상급" : opt.tier === "t-high" ? "상급" : opt.tier === "t-mid" ? "중급" : "최하급");
+      const gName = opt.grade || "최하급";
       if (!grouped[gName]) grouped[gName] = [];
       grouped[gName].push(opt);
     }
@@ -214,7 +205,10 @@
         return `
           <div class="tier-group">
             <div class="tier-group-title">${gName}</div>
-            ${grouped[gName].map(o => `<div class="opt-row"><span class="opt-pill ${cls}">${gName}</span><span class="opt-val ${cls}">${o.text}</span></div>`).join("")}
+            ${grouped[gName].map(o => {
+              const rowCls = o.tier || cls;
+              return `<div class="opt-row"><span class="opt-pill ${rowCls}">${gName}</span><span class="opt-val ${rowCls}">${o.text}</span></div>`;
+            }).join("")}
           </div>
         `;
       }).join("");
@@ -224,7 +218,7 @@
         <div class="item-left">
           <div class="icon-box">
             ${a.icon ? `<img class="item-icon" src="${a.icon}" alt="${a.part}">` : `<div class="item-icon"></div>`}
-            ${specialOverlaySvg(spTier)}
+            ${specialOverlaySvg(a.specialTier)}
             <span class="grade-tag">${a.grade || "고대"}</span>
           </div>
           <div>
