@@ -38,7 +38,6 @@
     --cp-bg: #FCF6E3;
     --cp-border: #F3E5BE;
     --cp-fg: #B37E22;
-
     --panel-bg: #FCFBFD;
     --panel-border: #EAE4EE;
     --slot-bg: #FFFFFF;
@@ -46,7 +45,6 @@
     --lock-bg: #EEF1F5;
     --lock-fg: #9AA3B2;
 
-    /* 등급 컬러: 영웅 / 전설 / 유물 / 고대 */
     --g-hero-bg: #EFE5FF;     --g-hero-fg: #6E2EC4;     --g-hero-bd: #C49BFF;
     --g-legend-bg: #FFF3D1;   --g-legend-fg: #996B00;   --g-legend-bd: #E8C563;
     --g-relic-bg: #FFE6D9;    --g-relic-fg: #B34714;    --g-relic-bd: #F29C6B;
@@ -60,258 +58,132 @@
 
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      --page-bg: #191919;
-      --card-bg: #1B1A20;
-      --card-border: #383342;
-      --card-shadow: 0 8px 24px rgba(0, 0, 0, 0.48);
-      --scroll-thumb: #4B3846;
-      --badge-bg: #3B252E;
-      --badge-fg: #F5A3BC;
-      --inp-border: #3A3646;
-      --inp-bg: #24232B;
-      --inp-focus-bg: #2C2A35;
-      --txt-main: #F4F2F8;
-      --txt-sub: #B8B3C8;
-      --sec-label: #C4BED4;
-      --btn-bg: #243947;
-      --btn-fg: #9BD0F0;
-      --btn-hover-bg: #2E495C;
-      --prof-bg: #24232B;
-      --prof-border: #3A3646;
-      --lv-bg: #3B252E;
-      --lv-fg: #F5A3BC;
-      --cp-bg: #352F20;
-      --cp-border: #524830;
-      --cp-fg: #F2C46D;
-      --panel-bg: #201F27;
-      --panel-border: #343042;
-      --slot-bg: #26252F;
-      --slot-border: #3B374B;
-      --lock-bg: #2E2C38;
-      --lock-fg: #847F96;
-      --g-hero-bg: #352052;     --g-hero-fg: #D8B4FE;     --g-hero-bd: #8B5CF6;
-      --g-legend-bg: #3E3317;   --g-legend-fg: #F7D477;   --g-legend-bd: #C99A2E;
-      --g-relic-bg: #4A2416;    --g-relic-fg: #FFB28A;    --g-relic-bd: #D96B38;
-      --g-ancient-bg: #38322C;  --g-ancient-fg: #E6D8C8;  --g-ancient-bd: #8C7A68;
-      --gem-bg: #2E2028;        --gem-border: #4A313E;    --gem-fg: #F5A3BC;
-      --gem-cd-bg: #1C352B;     --gem-cd-border: #2E5243; --gem-cd-fg: #8EE0B5;
-      --gem-rad-bg: #352F20;    --gem-rad-border: #524830;--gem-rad-fg: #F2C46D;
+      --page-bg: #191919; --card-bg: #1B1A20; --card-border: #383342;
+      --scroll-thumb: #4B3846; --badge-bg: #3B252E; --badge-fg: #F5A3BC;
+      --inp-border: #3A3646; --inp-bg: #24232B; --inp-focus-bg: #2C2A35;
+      --txt-main: #F4F2F8; --txt-sub: #B8B3C8; --sec-label: #C4BED4;
+      --btn-bg: #243947; --btn-fg: #9BD0F0; --btn-hover-bg: #2E495C;
+      --prof-bg: #24232B; --prof-border: #3A3646; --lv-bg: #3B252E; --lv-fg: #F5A3BC;
+      --cp-bg: #352F20; --cp-border: #524830; --cp-fg: #F2C46D;
+      --panel-bg: #201F27; --panel-border: #343042; --slot-bg: #26252F; --slot-border: #3B374B;
+      --lock-bg: #2E2C38; --lock-fg: #847F96;
+      --g-hero-bg: #352052; --g-hero-fg: #D8B4FE; --g-hero-bd: #8B5CF6;
+      --g-legend-bg: #3E3317; --g-legend-fg: #F7D477; --g-legend-bd: #C99A2E;
+      --g-relic-bg: #4A2416; --g-relic-fg: #FFB28A; --g-relic-bd: #D96B38;
+      --g-ancient-bg: #38322C; --g-ancient-fg: #E6D8C8; --g-ancient-bd: #8C7A68;
+      --gem-bg: #2E2028; --gem-border: #4A313E; --gem-fg: #F5A3BC;
+      --gem-cd-bg: #1C352B; --gem-cd-border: #2E5243; --gem-cd-fg: #8EE0B5;
+      --gem-rad-bg: #352F20; --gem-rad-border: #524830; --gem-rad-fg: #F2C46D;
       --empty-fg: #878296;
     }
   }
 
   :root[data-theme="dark"] {
-    --page-bg: #191919;
-    --card-bg: #1B1A20;
-    --card-border: #383342;
-    --card-shadow: 0 8px 24px rgba(0, 0, 0, 0.48);
-    --scroll-thumb: #4B3846;
-    --badge-bg: #3B252E;
-    --badge-fg: #F5A3BC;
-    --inp-border: #3A3646;
-    --inp-bg: #24232B;
-    --inp-focus-bg: #2C2A35;
-    --txt-main: #F4F2F8;
-    --txt-sub: #B8B3C8;
-    --sec-label: #C4BED4;
-    --btn-bg: #243947;
-    --btn-fg: #9BD0F0;
-    --btn-hover-bg: #2E495C;
-    --prof-bg: #24232B;
-    --prof-border: #3A3646;
-    --lv-bg: #3B252E;
-    --lv-fg: #F5A3BC;
-    --cp-bg: #352F20;
-    --cp-border: #524830;
-    --cp-fg: #F2C46D;
-    --panel-bg: #201F27;
-    --panel-border: #343042;
-    --slot-bg: #26252F;
-    --slot-border: #3B374B;
-    --lock-bg: #2E2C38;
-    --lock-fg: #847F96;
-    --g-hero-bg: #352052;     --g-hero-fg: #D8B4FE;     --g-hero-bd: #8B5CF6;
-    --g-legend-bg: #3E3317;   --g-legend-fg: #F7D477;   --g-legend-bd: #C99A2E;
-    --g-relic-bg: #4A2416;    --g-relic-fg: #FFB28A;    --g-relic-bd: #D96B38;
-    --g-ancient-bg: #38322C;  --g-ancient-fg: #E6D8C8;  --g-ancient-bd: #8C7A68;
-    --gem-bg: #2E2028;        --gem-border: #4A313E;    --gem-fg: #F5A3BC;
-    --gem-cd-bg: #1C352B;     --gem-cd-border: #2E5243; --gem-cd-fg: #8EE0B5;
-    --gem-rad-bg: #352F20;    --gem-rad-border: #524830;--gem-rad-fg: #F2C46D;
+    --page-bg: #191919; --card-bg: #1B1A20; --card-border: #383342;
+    --scroll-thumb: #4B3846; --badge-bg: #3B252E; --badge-fg: #F5A3BC;
+    --inp-border: #3A3646; --inp-bg: #24232B; --inp-focus-bg: #2C2A35;
+    --txt-main: #F4F2F8; --txt-sub: #B8B3C8; --sec-label: #C4BED4;
+    --btn-bg: #243947; --btn-fg: #9BD0F0; --btn-hover-bg: #2E495C;
+    --prof-bg: #24232B; --prof-border: #3A3646; --lv-bg: #3B252E; --lv-fg: #F5A3BC;
+    --cp-bg: #352F20; --cp-border: #524830; --cp-fg: #F2C46D;
+    --panel-bg: #201F27; --panel-border: #343042; --slot-bg: #26252F; --slot-border: #3B374B;
+    --lock-bg: #2E2C38; --lock-fg: #847F96;
+    --g-hero-bg: #352052; --g-hero-fg: #D8B4FE; --g-hero-bd: #8B5CF6;
+    --g-legend-bg: #3E3317; --g-legend-fg: #F7D477; --g-legend-bd: #C99A2E;
+    --g-relic-bg: #4A2416; --g-relic-fg: #FFB28A; --g-relic-bd: #D96B38;
+    --g-ancient-bg: #38322C; --g-ancient-fg: #E6D8C8; --g-ancient-bd: #8C7A68;
+    --gem-bg: #2E2028; --gem-border: #4A313E; --gem-fg: #F5A3BC;
+    --gem-cd-bg: #1C352B; --gem-cd-border: #2E5243; --gem-cd-fg: #8EE0B5;
+    --gem-rad-bg: #352F20; --gem-rad-border: #524830; --gem-rad-fg: #F2C46D;
     --empty-fg: #878296;
   }
 
   html, body { background: var(--page-bg); }
 
   .spec-card {
-    width: 100%;
-    height: 540px;
-    background: var(--card-bg);
-    border: 1.5px solid var(--card-border);
-    border-radius: 22px;
-    padding: 14px 16px;
-    box-shadow: var(--card-shadow);
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    overflow: hidden;
+    width: 100%; height: 550px; background: var(--card-bg); border: 1.5px solid var(--card-border);
+    border-radius: 22px; padding: 14px 16px; box-shadow: var(--card-shadow);
+    display: flex; flex-direction: column; gap: 10px; overflow: hidden;
   }
-
   .s-head { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
-  .s-badge {
-    font-size: 11px; font-weight: 900; padding: 3px 9px; border-radius: 8px;
-    background: var(--badge-bg); color: var(--badge-fg);
-  }
+  .s-badge { font-size: 11px; font-weight: 900; padding: 3px 9px; border-radius: 8px; background: var(--badge-bg); color: var(--badge-fg); }
   .search-box { display: flex; align-items: center; gap: 5px; }
   .search-input {
     width: 130px; border: 1px solid var(--inp-border); background: var(--inp-bg);
-    border-radius: 8px; padding: 4.5px 9px; font-family: inherit; font-size: 11.5px;
-    font-weight: 700; color: var(--txt-main); outline: none;
+    border-radius: 8px; padding: 4.5px 9px; font-family: inherit; font-size: 11.5px; font-weight: 700; color: var(--txt-main); outline: none;
   }
-  .search-input:focus { border-color: #F29CB4; background: var(--inp-focus-bg); }
   .search-btn {
     border: none; background: var(--btn-bg); color: var(--btn-fg);
-    font-family: inherit; font-size: 11px; font-weight: 800; padding: 5px 11px;
-    border-radius: 8px; cursor: pointer;
+    font-family: inherit; font-size: 11px; font-weight: 800; padding: 5px 11px; border-radius: 8px; cursor: pointer;
   }
-  .search-btn:hover { background: var(--btn-hover-bg); }
-
-  #contentArea {
-    flex: 1; min-height: 0; overflow-y: auto; padding-right: 4px;
-    display: flex; flex-direction: column; gap: 10px;
-  }
+  #contentArea { flex: 1; min-height: 0; overflow-y: auto; padding-right: 4px; display: flex; flex-direction: column; gap: 10px; }
   #contentArea::-webkit-scrollbar { width: 5px; }
   #contentArea::-webkit-scrollbar-thumb { background: var(--scroll-thumb); border-radius: 999px; }
 
-  .prof-box {
-    background: var(--prof-bg); border: 1px solid var(--prof-border);
-    border-radius: 14px; padding: 9px 12px; display: flex; align-items: center; gap: 11px; flex-shrink: 0;
-  }
-  .char-avatar {
-    width: 52px; height: 52px; border-radius: 12px; object-fit: cover; object-position: top;
-    border: 1px solid var(--prof-border); flex-shrink: 0;
-  }
+  .prof-box { background: var(--prof-bg); border: 1px solid var(--prof-border); border-radius: 14px; padding: 9px 12px; display: flex; align-items: center; gap: 11px; flex-shrink: 0; }
+  .char-avatar { width: 52px; height: 52px; border-radius: 12px; object-fit: cover; object-position: top; border: 1px solid var(--prof-border); flex-shrink: 0; }
   .prof-info { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 4px; }
   .prof-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
   .p-name { font-size: 13.5px; font-weight: 900; color: var(--txt-main); }
   .p-lv { font-size: 11px; font-weight: 900; color: var(--lv-fg); background: var(--lv-bg); padding: 2.5px 8px; border-radius: 7px; }
   .prof-sub { display: flex; align-items: center; gap: 7px; font-size: 10.5px; font-weight: 700; color: var(--txt-sub); flex-wrap: wrap; }
-  .cp-tag {
-    color: var(--cp-fg); background: var(--cp-bg); border: 1px solid var(--cp-border);
-    padding: 1px 7px; border-radius: 6px; font-size: 10px; font-weight: 800;
-  }
+  .cp-tag { color: var(--cp-fg); background: var(--cp-bg); border: 1px solid var(--cp-border); padding: 1px 7px; border-radius: 6px; font-size: 10px; font-weight: 800; }
 
-  /* 특수장비 3종 아이콘 바 */
-  .special-legend {
-    display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
-    background: var(--panel-bg); border: 1px solid var(--panel-border);
-    border-radius: 10px; padding: 6px 10px;
-  }
-  .sp-chip {
-    display: inline-flex; align-items: center; gap: 5px;
-    font-size: 10px; font-weight: 900; padding: 2px 8px; border-radius: 999px;
-    border: 1px solid transparent;
-  }
-  .sp-purple  { background: #F3E8FF; border-color: #C084FC; color: #6B21A8; }
-  .sp-yellow  { background: #FEF9C3; border-color: #EAB308; color: #854D0E; }
-  .sp-rainbow {
-    background: linear-gradient(90deg, #FFE4E6, #FEF3C7, #DCFCE7, #DBEAFE, #EDE9FE);
-    border-color: #EC4899; color: #3B0764;
-  }
-  .sp-icon { width: 15px; height: 15px; flex-shrink: 0; }
-
-  /* 1. 왼쪽 장비 / 오른쪽 악세 */
-  .dual-layout {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-  }
-  @media (max-width: 720px) {
-    .dual-layout { grid-template-columns: 1fr; }
-  }
-
-  .col-panel {
-    background: var(--panel-bg);
-    border: 1px solid var(--panel-border);
-    border-radius: 14px;
-    padding: 9px 10px;
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-  }
+  .dual-layout { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  @media (max-width: 720px) { .dual-layout { grid-template-columns: 1fr; } }
+  .col-panel { background: var(--panel-bg); border: 1px solid var(--panel-border); border-radius: 14px; padding: 9px 10px; display: flex; flex-direction: column; gap: 7px; }
   .sec-label { font-size: 11px; font-weight: 900; color: var(--sec-label); }
 
   .item-card {
-    background: var(--slot-bg);
-    border: 1.5px solid var(--slot-border);
-    border-radius: 11px;
-    padding: 7px 9px;
-    display: grid;
-    grid-template-columns: 132px minmax(0, 1fr);
-    gap: 9px;
-    align-items: center;
+    background: var(--slot-bg); border: 1.5px solid var(--slot-border); border-radius: 11px;
+    padding: 7px 9px; display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 9px; align-items: center;
   }
-  .item-card.grade-hero    { border-color: var(--g-hero-bd); }
-  .item-card.grade-legend  { border-color: var(--g-legend-bd); }
-  .item-card.grade-relic   { border-color: var(--g-relic-bd); }
+  .item-card.grade-hero { border-color: var(--g-hero-bd); }
+  .item-card.grade-legend { border-color: var(--g-legend-bd); }
+  .item-card.grade-relic { border-color: var(--g-relic-bd); }
   .item-card.grade-ancient { border-color: var(--g-ancient-bd); }
 
   .item-left { display: flex; align-items: flex-start; gap: 7px; min-width: 0; }
   .icon-box { width: 44px; display: flex; flex-direction: column; align-items: center; gap: 3px; flex-shrink: 0; }
-  .item-icon {
-    width: 42px; height: 42px; border-radius: 8px; object-fit: cover;
-    border: 1px solid var(--slot-border); background: var(--prof-bg);
-  }
-  .grade-tag {
-    width: 100%; text-align: center; font-size: 9px; font-weight: 900;
-    padding: 1.5px 3px; border-radius: 4px;
-  }
-  .grade-tag.grade-hero    { background: var(--g-hero-bg);    color: var(--g-hero-fg); }
-  .grade-tag.grade-legend  { background: var(--g-legend-bg);  color: var(--g-legend-fg); }
-  .grade-tag.grade-relic   { background: var(--g-relic-bg);   color: var(--g-relic-fg); }
+  .item-icon { width: 42px; height: 42px; border-radius: 8px; object-fit: cover; border: 1px solid var(--slot-border); background: var(--prof-bg); }
+  .grade-tag { width: 100%; text-align: center; font-size: 9px; font-weight: 900; padding: 1.5px 3px; border-radius: 4px; }
+  .grade-tag.grade-hero { background: var(--g-hero-bg); color: var(--g-hero-fg); }
+  .grade-tag.grade-legend { background: var(--g-legend-bg); color: var(--g-legend-fg); }
+  .grade-tag.grade-relic { background: var(--g-relic-bg); color: var(--g-relic-fg); }
   .grade-tag.grade-ancient { background: var(--g-ancient-bg); color: var(--g-ancient-fg); }
 
   .meta-col { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
-  .meta-title { font-size: 11px; font-weight: 900; color: var(--txt-main); display: flex; align-items: center; gap: 4px; }
+  .meta-title { font-size: 11px; font-weight: 900; color: var(--txt-main); display: flex; align-items: center; gap: 4px; flex-wrap: wrap; }
   .meta-sub { font-size: 9.5px; font-weight: 700; color: var(--txt-sub); }
+
+  .sp-badge {
+    display: inline-flex; align-items: center; gap: 3px;
+    font-size: 8.5px; font-weight: 900; padding: 1px 5px; border-radius: 999px;
+  }
+  .sp-purple  { background: #F3E8FF; border: 1px solid #C084FC; color: #6B21A8; }
+  .sp-yellow  { background: #FEF9C3; border: 1px solid #EAB308; color: #854D0E; }
+  .sp-rainbow { background: linear-gradient(90deg, #FFE4E6, #FEF3C7, #DCFCE7, #DBEAFE, #EDE9FE); border: 1px solid #EC4899; color: #3B0764; }
+  .sp-icon { width: 12px; height: 12px; flex-shrink: 0; }
 
   .item-right { display: flex; flex-direction: column; gap: 3px; min-width: 0; }
   .opt-row { display: flex; align-items: center; gap: 5px; font-size: 9.8px; font-weight: 800; color: var(--txt-main); }
-  .opt-pill {
-    font-size: 8.8px; font-weight: 900; padding: 1px 5px; border-radius: 4px;
-    background: var(--inp-bg); border: 1px solid var(--slot-border); color: var(--txt-sub); flex-shrink: 0;
-  }
+  .opt-pill { font-size: 8.6px; font-weight: 900; padding: 1px 5px; border-radius: 4px; background: var(--inp-bg); border: 1px solid var(--slot-border); color: var(--txt-sub); flex-shrink: 0; }
+  .opt-pill.magic { background: #E9F2FF; border-color: #9EC2FA; color: #1D4ED8; }
   .opt-pill.tier-high { background: #FCE4D6; border-color: #F29C6B; color: #A84012; }
   .opt-pill.tier-mid  { background: #F3E5FF; border-color: #C49BFF; color: #6E2EC4; }
   .opt-pill.tier-low  { background: #E3F0FF; border-color: #9CC5F5; color: #2563A6; }
-  .lock-bar {
-    height: 15px; border-radius: 4px; background: var(--lock-bg); color: var(--lock-fg);
-    font-size: 8.5px; display: flex; align-items: center; justify-content: center;
-  }
+  .lock-bar { height: 15px; border-radius: 4px; background: var(--lock-bg); color: var(--lock-fg); font-size: 8.5px; display: flex; align-items: center; justify-content: center; }
 
   .grid-wrap, .gem-summary { display: flex; flex-wrap: wrap; gap: 5px; }
-  .grid-pill {
-    font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 7px;
-    background: #F0F9FF; border: 1px solid #CBE8FA; color: #266A99;
-  }
-  .gem-pill {
-    font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 7px;
-    background: var(--gem-bg); border: 1px solid var(--gem-border); color: var(--gem-fg);
-  }
+  .grid-pill { font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 7px; background: #F0F9FF; border: 1px solid #CBE8FA; color: #266A99; }
+  .gem-pill { font-size: 10px; font-weight: 800; padding: 3px 8px; border-radius: 7px; background: var(--gem-bg); border: 1px solid var(--gem-border); color: var(--gem-fg); }
   .gem-pill.cd { background: var(--gem-cd-bg); border-color: var(--gem-cd-border); color: var(--gem-cd-fg); }
   .gem-pill.radiant { background: var(--gem-rad-bg); border-color: var(--gem-rad-border); color: var(--gem-rad-fg); }
-
   .gem-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr)); gap: 5px; }
-  .gem-card {
-    display: flex; align-items: center; gap: 6px;
-    background: var(--slot-bg); border: 1px solid var(--slot-border); border-radius: 9px; padding: 5px 7px;
-  }
+  .gem-card { display: flex; align-items: center; gap: 6px; background: var(--slot-bg); border: 1px solid var(--slot-border); border-radius: 9px; padding: 5px 7px; }
   .gem-icon { width: 26px; height: 26px; border-radius: 6px; object-fit: cover; background: var(--gem-bg); flex-shrink: 0; }
   .gem-name { font-size: 9.8px; font-weight: 800; color: var(--txt-main); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
-  .empty-txt {
-    flex: 1; display: flex; align-items: center; justify-content: center;
-    font-size: 11.5px; font-weight: 700; color: var(--empty-fg); padding: 32px 0;
-  }
+  .empty-txt { flex: 1; display: flex; align-items: center; justify-content: center; font-size: 11.5px; font-weight: 700; color: var(--empty-fg); padding: 32px 0; }
 </style>
 </head>
 <body>
@@ -323,10 +195,7 @@
         <button type="button" class="search-btn" id="searchBtn" onclick="fetchSpec()">검색</button>
       </div>
     </div>
-
-    <div id="contentArea">
-      <div class="empty-txt">닉네임을 검색해 주세요</div>
-    </div>
+    <div id="contentArea"><div class="empty-txt">닉네임을 검색해 주세요</div></div>
   </div>
 
 <script>
@@ -337,14 +206,15 @@
 
   const API_BASE = "https://notion-cal.binhaha329.workers.dev";
 
-  function specialIconSvg(tier) {
+  function specialBadgeHtml(tier) {
+    if (!tier) return "";
     if (tier === "rainbow") {
-      return `<svg class="sp-icon" viewBox="0 0 24 24"><defs><linearGradient id="rb" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#ff595e"/><stop offset="33%" stop-color="#ffca3a"/><stop offset="66%" stop-color="#8ac926"/><stop offset="100%" stop-color="#6a4c93"/></linearGradient></defs><circle cx="12" cy="12" r="9" fill="url(#rb)" stroke="#fff" stroke-width="1.5"/><path d="M12 6l1.8 4.2L18 12l-4.2 1.8L12 18l-1.8-4.2L6 12l4.2-1.8z" fill="#fff"/></svg>`;
+      return `<span class="sp-badge sp-rainbow"><svg class="sp-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#ec4899"/></svg>+10%</span>`;
     }
     if (tier === "yellow") {
-      return `<svg class="sp-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#f59e0b" stroke="#fef08a" stroke-width="1.5"/><path d="M12 6.5l1.6 3.9L17.5 12l-3.9 1.6L12 17.5l-1.6-3.9L6.5 12l3.9-1.6z" fill="#fef9c3"/></svg>`;
+      return `<span class="sp-badge sp-yellow"><svg class="sp-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#f59e0b"/></svg>+6%</span>`;
     }
-    return `<svg class="sp-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#9333ea" stroke="#e9d5ff" stroke-width="1.5"/><path d="M12 6.5l1.6 3.9L17.5 12l-3.9 1.6L12 17.5l-1.6-3.9L6.5 12l3.9-1.6z" fill="#f3e8ff"/></svg>`;
+    return `<span class="sp-badge sp-purple"><svg class="sp-icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="#9333ea"/></svg>+3%</span>`;
   }
 
   function gradeClass(grade) {
@@ -357,15 +227,9 @@
 
   function renderEqCard(e) {
     const gCls = gradeClass(e.grade);
-    const spTier = e.specialTier || e.extraOpts?.[0]?.color || null;
     const rows = [];
-
-    (e.polish || []).slice(0, 3).forEach(p => {
-      rows.push(`<div class="opt-row"><span class="opt-pill tier-mid">연마</span><span>${p.text}</span></div>`);
-    });
-    (e.magicInfusion || []).slice(0, 2).forEach(m => {
-      rows.push(`<div class="opt-row"><span class="opt-pill tier-high">마력</span><span>${m.text}</span></div>`);
-    });
+    (e.polish || []).slice(0, 3).forEach(p => rows.push(`<div class="opt-row"><span class="opt-pill tier-mid">연마</span><span>${p.text}</span></div>`));
+    (e.magicInfusion || []).slice(0, 2).forEach(m => rows.push(`<div class="opt-row"><span class="opt-pill magic">마력</span><span>${m.text}</span></div>`));
     while (rows.length < 3) rows.push(`<div class="lock-bar">🔒</div>`);
 
     return `
@@ -376,7 +240,7 @@
             <span class="grade-tag ${gCls}">${e.grade || "고대"}</span>
           </div>
           <div class="meta-col">
-            <div class="meta-title">${e.part} ${e.hone || ""} ${spTier ? specialIconSvg(spTier) : ""}</div>
+            <div class="meta-title">${e.part} ${e.hone || ""} ${specialBadgeHtml(e.specialTier)}</div>
             ${e.extra ? `<div class="meta-sub">${e.extra}</div>` : ""}
           </div>
         </div>
@@ -387,14 +251,11 @@
 
   function renderAccCard(a) {
     const gCls = gradeClass(a.grade);
-    const rows = (a.opts || []).slice(0, 3).map(o =>
-      `<div class="opt-row"><span class="opt-pill tier-${o.tier || "low"}">${o.tier === "high" ? "최상" : o.tier === "mid" ? "상" : "하"}</span><span>${o.text}</span></div>`
-    );
-    if (/팔찌|인장|성물/.test(a.part) && rows.length === 0) {
-      rows.push(`<div class="meta-sub">연마 불가 장비</div>`);
-    } else {
-      while (rows.length < 3) rows.push(`<div class="lock-bar">🔒</div>`);
-    }
+    const rows = [];
+    (a.magicOpts || []).slice(0, 3).forEach(m => rows.push(`<div class="opt-row"><span class="opt-pill magic">마력</span><span>${m.text}</span></div>`));
+    (a.opts || []).slice(0, 3).forEach(o => rows.push(`<div class="opt-row"><span class="opt-pill tier-${o.tier || "low"}">연마</span><span>${o.text}</span></div>`));
+    if (/팔찌|인장|성물/.test(a.part) && rows.length === 0) rows.push(`<div class="meta-sub">연마 불가 장비</div>`);
+    else while (rows.length < 3) rows.push(`<div class="lock-bar">🔒</div>`);
 
     return `
       <div class="item-card ${gCls}">
@@ -404,7 +265,7 @@
             <span class="grade-tag ${gCls}">${a.grade || "고대"}</span>
           </div>
           <div class="meta-col">
-            <div class="meta-title">${a.part}</div>
+            <div class="meta-title">${a.part} ${specialBadgeHtml(a.specialTier)}</div>
             ${a.name ? `<div class="meta-sub">${a.name}</div>` : ""}
           </div>
         </div>
@@ -432,7 +293,6 @@
       } else {
         const eqHtml = (data.equipments || []).map(renderEqCard).join("") || `<div class="empty-txt">장착 장비 없음</div>`;
         const accHtml = (data.accessories || []).map(renderAccCard).join("") || `<div class="empty-txt">장착 악세 없음</div>`;
-
         const gridHtml = (data.arkGridEffects || []).length > 0
           ? data.arkGridEffects.map(g => `<span class="grid-pill">${g.name} <b>Lv.${g.level}</b></span>`).join("")
           : `<span class="grid-pill">미적용</span>`;
@@ -445,22 +305,14 @@
 
         const gemDetails = Array.isArray(data.gemDetails) ? data.gemDetails : [];
         const gemCards = gemDetails.length > 0
-          ? `<div class="gem-grid">${gemDetails.map(d => `
-              <div class="gem-card">
-                ${d.icon ? `<img class="gem-icon" src="${d.icon}" alt="${d.name}">` : `<div class="gem-icon"></div>`}
-                <div class="gem-name" title="${d.name}">${d.name}</div>
-              </div>
-            `).join("")}</div>`
+          ? `<div class="gem-grid">${gemDetails.map(d => `<div class="gem-card">${d.icon ? `<img class="gem-icon" src="${d.icon}" alt="${d.name}">` : `<div class="gem-icon"></div>`}<div class="gem-name">${d.name}</div></div>`).join("")}</div>`
           : (gemSummary ? "" : `<span class="gem-pill">장착 보석 없음</span>`);
 
         area.innerHTML = `
           <div class="prof-box">
             ${data.characterImage ? `<img class="char-avatar" src="${data.characterImage}" alt="${data.name}">` : ""}
             <div class="prof-info">
-              <div class="prof-top">
-                <span class="p-name">${data.name}</span>
-                <span class="p-lv">Lv.${data.lv}</span>
-              </div>
+              <div class="prof-top"><span class="p-name">${data.name}</span><span class="p-lv">Lv.${data.lv}</span></div>
               <div class="prof-sub">
                 <span>${[data.server, data.job, data.guild ? `길드 ${data.guild}` : ""].filter(Boolean).join(" · ")}</span>
                 ${data.combatPower ? `<span class="cp-tag">전투력 ${data.combatPower}</span>` : ""}
@@ -468,28 +320,12 @@
             </div>
           </div>
 
-          <div class="special-legend">
-            <span class="sp-chip sp-purple">${specialIconSvg("purple")} 보라 +3%</span>
-            <span class="sp-chip sp-yellow">${specialIconSvg("yellow")} 노랑 +6%</span>
-            <span class="sp-chip sp-rainbow">${specialIconSvg("rainbow")} 무지개 +10%</span>
-          </div>
-
           <div class="dual-layout">
-            <div class="col-panel">
-              <span class="sec-label">장비</span>
-              ${eqHtml}
-            </div>
-            <div class="col-panel">
-              <span class="sec-label">악세 · 팔찌 · 인장 · 성물</span>
-              ${accHtml}
-            </div>
+            <div class="col-panel"><span class="sec-label">장비</span>${eqHtml}</div>
+            <div class="col-panel"><span class="sec-label">악세 · 인장 · 팔찌 · 성물</span>${accHtml}</div>
           </div>
 
-          <div class="col-panel">
-            <span class="sec-label">아크 그리드</span>
-            <div class="grid-wrap">${gridHtml}</div>
-          </div>
-
+          <div class="col-panel"><span class="sec-label">아크 그리드</span><div class="grid-wrap">${gridHtml}</div></div>
           <div class="col-panel">
             <span class="sec-label">보석</span>
             ${gemSummary ? `<div class="gem-summary">${gemSummary}</div>` : ""}
