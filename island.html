@@ -120,33 +120,12 @@
     --rw-coin-fg: #9AD2F5;
   }
 
-  html, body {
-    background: var(--page-bg);
-  }
+  html, body { background: var(--page-bg); }
 
-  .next-wrap {
-    text-align: center;
-    margin-bottom: 5px;
-  }
-  .next-label {
-    font-size: 8.5px;
-    font-weight: 800;
-    color: var(--next-label-fg);
-    letter-spacing: 0.8px;
-    margin-bottom: 1px;
-  }
-  .next-time {
-    font-size: 14.5px;
-    font-weight: 900;
-    color: var(--next-time-fg);
-    letter-spacing: -0.3px;
-  }
-  .next-time small {
-    font-size: 9px;
-    font-weight: 800;
-    color: var(--next-small-fg);
-    margin: 0 1.5px;
-  }
+  .next-wrap { text-align: center; margin-bottom: 5px; }
+  .next-label { font-size: 8.5px; font-weight: 800; color: var(--next-label-fg); letter-spacing: 0.8px; margin-bottom: 1px; }
+  .next-time { font-size: 14.5px; font-weight: 900; color: var(--next-time-fg); letter-spacing: -0.3px; }
+  .next-time small { font-size: 9px; font-weight: 800; color: var(--next-small-fg); margin: 0 1.5px; }
 
   .island-box {
     width: 100%;
@@ -162,19 +141,8 @@
     gap: 5px;
   }
 
-  .dow-title {
-    font-size: 10px;
-    font-weight: 800;
-    color: var(--dow-fg);
-    letter-spacing: 0.5px;
-  }
-
-  .island-list {
-    width: 100%;
-    display: flex;
-    flex-direction: column;
-    gap: 4.5px;
-  }
+  .dow-title { font-size: 10px; font-weight: 800; color: var(--dow-fg); letter-spacing: 0.5px; }
+  .island-list { width: 100%; display: flex; flex-direction: column; gap: 4.5px; }
 
   .i-card {
     background: var(--card-bg);
@@ -183,14 +151,7 @@
     padding: 6px 5px;
     text-align: center;
   }
-  .i-name {
-    font-size: 10px;
-    font-weight: 800;
-    color: var(--name-fg);
-    margin-bottom: 3px;
-    word-break: keep-all;
-    line-height: 1.2;
-  }
+  .i-name { font-size: 10px; font-weight: 800; color: var(--name-fg); margin-bottom: 3px; word-break: keep-all; line-height: 1.2; }
   .i-reward {
     display: inline-block;
     font-size: 8.5px;
@@ -204,82 +165,33 @@
   .i-reward.card { background: var(--rw-card-bg); color: var(--rw-card-fg); }
   .i-reward.coin { background: var(--rw-coin-bg); color: var(--rw-coin-fg); }
 
-  .empty-txt {
-    font-size: 10px;
-    color: var(--empty-fg);
-    padding: 12px 0;
-    text-align: center;
-  }
+  .empty-txt { font-size: 10px; color: var(--empty-fg); padding: 12px 0; text-align: center; }
 
   .sub-contents {
     width: 100%;
     margin-top: 1px;
     padding-top: 5.5px;
     border-top: 1px dashed var(--sub-border);
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 4.5px;
+    display: flex;
   }
   .sub-pill {
+    width: 100%;
     background: var(--pill-bg);
     border: 1px solid var(--pill-border);
     border-radius: 9px;
-    padding: 4px 3px;
+    padding: 4.5px 6px;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 3px;
+    gap: 5px;
     font-size: 9px;
     font-weight: 800;
     color: var(--pill-fg);
   }
-  .sub-pill.active {
-    background: var(--pill-active-bg);
-    border-color: var(--pill-active-border);
-  }
-  .sub-state {
-    font-size: 8.5px;
-    font-weight: 900;
-    padding: 1px 4.5px;
-    border-radius: 5px;
-  }
-  .sub-state.on {
-    background: var(--on-bg);
-    color: var(--on-fg);
-  }
-  .sub-state.off {
-    background: var(--off-bg);
-    color: var(--off-fg);
-  }
-
-  @media (max-width: 480px) {
-    body {
-      padding: 2px;
-    }
-    .next-wrap {
-      margin-bottom: 4px;
-    }
-    .next-time {
-      font-size: 13.5px;
-    }
-    .island-box {
-      max-width: 100%;
-      border-radius: 16px;
-      padding: 8px 7px 7px;
-      gap: 4px;
-    }
-    .i-card {
-      border-radius: 10px;
-      padding: 5px 4px;
-    }
-    .i-name {
-      font-size: 9.5px;
-    }
-    .sub-pill {
-      padding: 3.5px 2px;
-      font-size: 8.5px;
-    }
-  }
+  .sub-pill.active { background: var(--pill-active-bg); border-color: var(--pill-active-border); }
+  .sub-state { font-size: 8.5px; font-weight: 900; padding: 1px 5px; border-radius: 5px; }
+  .sub-state.on { background: var(--on-bg); color: var(--on-fg); }
+  .sub-state.off { background: var(--off-bg); color: var(--off-fg); }
 </style>
 </head>
 <body>
@@ -289,19 +201,15 @@
   </div>
 
   <div class="island-box">
-    <div class="dow-title" id="dowTitle">THU</div>
+    <div class="dow-title" id="dowTitle">FRI</div>
     <div class="island-list" id="islandList">
       <div class="empty-txt">불러오는 중...</div>
     </div>
 
     <div class="sub-contents">
       <div class="sub-pill" id="pillBoss">
-        <span>필보</span>
+        <span>월드보스</span>
         <span class="sub-state off" id="stateBoss">-</span>
-      </div>
-      <div class="sub-pill" id="pillGate">
-        <span>카게</span>
-        <span class="sub-state off" id="stateGate">-</span>
       </div>
     </div>
   </div>
@@ -394,14 +302,25 @@
       const raw = await res.json();
 
       const islands = Array.isArray(raw) ? raw : (raw.islands || []);
-      const fieldBoss = Array.isArray(raw) ? [] : (raw.fieldBoss || []);
-      const chaosGate = Array.isArray(raw) ? [] : (raw.chaosGate || []);
+      const worldBoss = Array.isArray(raw) ? [] : (raw.worldBoss || []);
 
       const kst = getKstNow();
       const todayKey = getLoaDateStr(kst);
 
       const todayIslands = [];
       let earliestUpcoming = null;
+
+      const collectUpcoming = (items) => {
+        (items || []).forEach(item => {
+          const times = item.StartTimes || [];
+          times.forEach(t => {
+            const dt = new Date(t);
+            if (!isNaN(dt.getTime()) && dt > kst && (!earliestUpcoming || dt < earliestUpcoming)) {
+              earliestUpcoming = dt;
+            }
+          });
+        });
+      };
 
       islands.forEach(item => {
         const times = item.StartTimes || [];
@@ -411,13 +330,11 @@
 
         if (todayTimes.length > 0) {
           todayIslands.push(item);
-          todayTimes.forEach(dt => {
-            if (dt > kst && (!earliestUpcoming || dt < earliestUpcoming)) {
-              earliestUpcoming = dt;
-            }
-          });
         }
       });
+
+      collectUpcoming(todayIslands);
+      if (!earliestUpcoming) collectUpcoming(worldBoss);
 
       nextStartDate = earliestUpcoming;
       updateCountdown();
@@ -438,19 +355,11 @@
         });
       }
 
-      const bossOn = hasTodaySchedule(fieldBoss, todayKey);
-      const gateOn = hasTodaySchedule(chaosGate, todayKey);
-
+      const bossOn = hasTodaySchedule(worldBoss, todayKey);
       const bossStateEl = document.getElementById("stateBoss");
-      const gateStateEl = document.getElementById("stateGate");
       bossStateEl.textContent = bossOn ? "O" : "X";
       bossStateEl.className = `sub-state ${bossOn ? "on" : "off"}`;
       document.getElementById("pillBoss").classList.toggle("active", bossOn);
-
-      gateStateEl.textContent = gateOn ? "O" : "X";
-      gateStateEl.className = `sub-state ${gateOn ? "on" : "off"}`;
-      document.getElementById("pillGate").classList.toggle("active", gateOn);
-
     } catch (e) {
       listEl.innerHTML = `<div class="empty-txt">출현 정보 없음</div>`;
     }
